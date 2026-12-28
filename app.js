@@ -1,5 +1,5 @@
 /**
- * PSSW One App — Navigation, Cached Module Viewport & Search
+ * PSSW One App — Editorial Gallery Filtering, Favorites & Cached Module Workspace
  */
 (function () {
   'use strict';
@@ -7,42 +7,35 @@
   const CONFIG = window.PSSW_ONEAPP_CONFIG;
   if (!CONFIG) return;
 
-  const STORAGE_RECENT = 'pssw_oneapp_recent_v1';
+  const STORAGE_FAVS = 'pssw_oneapp_favorites_v1';
   const STORAGE_EXTERNAL = 'pssw_oneapp_external_urls_v1';
+  const STORAGE_LAST = 'pssw_oneapp_last_module_v1';
 
-  const ICONS = {
-    home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>',
-    clipboard: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect><line x1="9" y1="12" x2="15" y2="12"></line><line x1="9" y1="16" x2="13" y2="16"></line></svg>',
-    chart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>',
-    brain: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 4.44-1.54"></path><path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-4.44-1.54"></path></svg>',
-    pediatric: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"></path><path d="M8 14s1.5 2 4 2 4-2 4-2"></path><line x1="9" y1="9" x2="9.01" y2="9"></line><line x1="15" y1="9" x2="15.01" y2="9"></line></svg>',
-    flask: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"></path><path d="M10 3v6.5L4.5 18A2 2 0 0 0 6.2 21h11.6a2 2 0 0 0 1.7-3L14 9.5V3"></path><line x1="7" y1="15" x2="17" y2="15"></line></svg>',
-    activity: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>',
-    external: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>'
-  };
-
-  // DOM References
-  const appShell = document.getElementById('appShell');
-  const sidebarNav = document.getElementById('sidebarNav');
-  const sidebarBackdrop = document.getElementById('sidebarBackdrop');
-  const toggleSidebarBtn = document.getElementById('toggleSidebarBtn');
+  // DOM
+  const galleryPage = document.getElementById('galleryPage');
+  const moduleWorkspace = document.getElementById('moduleWorkspace');
+  const thaiDateDisplay = document.getElementById('thaiDateDisplay');
+  const typeFilterList = document.getElementById('typeFilterList');
+  const topicFilterList = document.getElementById('topicFilterList');
+  const favoritesToggleBtn = document.getElementById('favoritesToggleBtn');
+  const favoritesLabel = document.getElementById('favoritesLabel');
   const moduleSearchInput = document.getElementById('moduleSearchInput');
-  const topbarTitle = document.getElementById('topbarTitle');
-  const topbarBadge = document.getElementById('topbarBadge');
+  const gallerySectionTitle = document.getElementById('gallerySectionTitle');
+  const galleryCount = document.getElementById('galleryCount');
+  const galleryGrid = document.getElementById('galleryGrid');
+  const externalSystemsList = document.getElementById('externalSystemsList');
+  const heroQuickStartBtn = document.getElementById('heroQuickStartBtn');
+
+  // Module Workspace DOM
+  const backGalleryBtn = document.getElementById('backGalleryBtn');
+  const moduleSwitcher = document.getElementById('moduleSwitcher');
   const reloadModuleBtn = document.getElementById('reloadModuleBtn');
   const openExternalTabBtn = document.getElementById('openExternalTabBtn');
-  const backHomeBtn = document.getElementById('backHomeBtn');
-  const homeView = document.getElementById('homeView');
-  const homeCategories = document.getElementById('homeCategories');
-  const recentSection = document.getElementById('recentSection');
-  const recentStrip = document.getElementById('recentStrip');
-  const externalSystemsList = document.getElementById('externalSystemsList');
   const frameStage = document.getElementById('frameStage');
   const frameLoader = document.getElementById('frameLoader');
   const frameLoaderText = document.getElementById('frameLoaderText');
-  const thaiDateDisplay = document.getElementById('thaiDateDisplay');
 
-  // Settings Modal
+  // Settings Modal DOM
   const settingsModal = document.getElementById('settingsModal');
   const settingsFields = document.getElementById('settingsFields');
   const settingsForm = document.getElementById('settingsForm');
@@ -52,36 +45,47 @@
   const cancelSettingsBtn = document.getElementById('cancelSettingsBtn');
 
   // State
-  const mountedFrames = new Map(); // moduleId -> HTMLIFrameElement
-  let activeModuleId = null;
+  const selectedTypes = new Set(); // empty = all types
+  let activeTopic = 'all';
+  let favoritesOnly = false;
   let searchQuery = '';
+  let activeModuleId = null;
+  const mountedFrames = new Map();
 
-  function getBadgeClass(badgeText) {
-    const t = (badgeText || '').toLowerCase();
-    if (t.includes('sheets') && !t.includes('ai')) return 'badge-sheets';
-    if (t.includes('firestore')) return 'badge-firestore';
-    if (t.includes('ai')) return 'badge-ai';
-    return 'badge-offline';
-  }
-
-  function getRecentIds() {
+  function getFavorites() {
     try {
-      const parsed = JSON.parse(localStorage.getItem(STORAGE_RECENT) || '[]');
-      return Array.isArray(parsed) ? parsed : [];
+      const arr = JSON.parse(localStorage.getItem(STORAGE_FAVS) || '[]');
+      return new Set(Array.isArray(arr) ? arr : []);
     } catch {
-      return [];
+      return new Set();
     }
   }
 
-  function recordRecent(moduleId) {
-    const list = getRecentIds().filter((id) => id !== moduleId);
-    list.unshift(moduleId);
+  let favoriteSet = getFavorites();
+
+  function saveFavorites() {
     try {
-      localStorage.setItem(STORAGE_RECENT, JSON.stringify(list.slice(0, 4)));
+      localStorage.setItem(STORAGE_FAVS, JSON.stringify([...favoriteSet]));
     } catch {
-      // ignore storage errors
+      // ignore
     }
-    renderRecent();
+  }
+
+  function toggleFavorite(moduleId) {
+    if (favoriteSet.has(moduleId)) {
+      favoriteSet.delete(moduleId);
+    } else {
+      favoriteSet.add(moduleId);
+    }
+    saveFavorites();
+    updateFavoritesButton();
+    renderGallery();
+  }
+
+  function updateFavoritesButton() {
+    favoritesLabel.textContent = `รายการโปรด (${favoriteSet.size})`;
+    favoritesToggleBtn.classList.toggle('active', favoritesOnly);
+    favoritesToggleBtn.setAttribute('aria-pressed', String(favoritesOnly));
   }
 
   function getSavedExternalUrls() {
@@ -96,164 +100,185 @@
     try {
       localStorage.setItem(STORAGE_EXTERNAL, JSON.stringify(map));
     } catch {
-      // ignore storage errors
+      // ignore
     }
-  }
-
-  function getFilteredModules() {
-    const q = searchQuery.trim().toLowerCase();
-    if (!q) return CONFIG.modules;
-    return CONFIG.modules.filter((m) => {
-      const hay = [m.name, m.shortName, m.description, m.badge, ...(m.keywords || [])]
-        .join(' ')
-        .toLowerCase();
-      return hay.includes(q);
-    });
   }
 
   function renderThaiDate() {
     if (!thaiDateDisplay) return;
     try {
-      const now = new Date();
       const formatted = new Intl.DateTimeFormat('th-TH-u-ca-buddhist', {
         weekday: 'long',
         day: 'numeric',
         month: 'long',
         year: 'numeric'
-      }).format(now);
+      }).format(new Date());
       thaiDateDisplay.textContent = formatted;
     } catch {
       thaiDateDisplay.textContent = new Date().toLocaleDateString('th-TH');
     }
   }
 
-  function renderSidebar() {
-    const filtered = getFilteredModules();
-    const frag = document.createDocumentFragment();
+  function renderTypeFilters() {
+    typeFilterList.innerHTML = '';
+    CONFIG.types.forEach((t) => {
+      const checked = selectedTypes.has(t.id);
+      const label = document.createElement('label');
+      label.className = `type-checkbox${checked ? ' checked' : ''}`;
 
-    // Home item
-    const homeSection = document.createElement('div');
-    homeSection.className = 'nav-section';
-    const homeBtn = document.createElement('button');
-    homeBtn.type = 'button';
-    homeBtn.className = 'nav-item' + (activeModuleId === null ? ' active' : '');
-    homeBtn.id = 'nav-home';
-    homeBtn.innerHTML = `<span class="nav-item-icon">${ICONS.home}</span><span class="nav-item-label">หน้าหลัก</span>`;
-    homeBtn.addEventListener('click', () => navigateTo(null));
-    homeSection.appendChild(homeBtn);
-    frag.appendChild(homeSection);
-
-    // Categories
-    CONFIG.categories.forEach((cat) => {
-      const catModules = filtered.filter((m) => m.category === cat.id);
-      if (catModules.length === 0) return;
-
-      const sec = document.createElement('div');
-      sec.className = 'nav-section';
-
-      const label = document.createElement('div');
-      label.className = 'nav-section-label';
-      label.textContent = cat.label;
-      sec.appendChild(label);
-
-      catModules.forEach((mod) => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        const isActive = activeModuleId === mod.id;
-        const isLoaded = mountedFrames.has(mod.id);
-        btn.className = `nav-item${isActive ? ' active' : ''}${isLoaded ? ' loaded' : ''}`;
-        btn.id = `nav-${mod.id}`;
-        btn.title = mod.name;
-        btn.innerHTML = `
-          <span class="nav-item-icon">${ICONS[mod.icon] || ICONS.clipboard}</span>
-          <span class="nav-item-label">${mod.shortName}</span>
-          <span class="nav-dot" aria-hidden="true"></span>
-        `;
-        btn.addEventListener('click', () => navigateTo(mod.id));
-        sec.appendChild(btn);
+      const input = document.createElement('input');
+      input.type = 'checkbox';
+      input.checked = checked;
+      input.addEventListener('change', () => {
+        if (input.checked) {
+          selectedTypes.add(t.id);
+        } else {
+          selectedTypes.delete(t.id);
+        }
+        renderTypeFilters();
+        renderGallery();
       });
 
-      frag.appendChild(sec);
-    });
+      const span = document.createElement('span');
+      span.textContent = t.label;
 
-    sidebarNav.innerHTML = '';
-    sidebarNav.appendChild(frag);
+      label.appendChild(input);
+      label.appendChild(span);
+      typeFilterList.appendChild(label);
+    });
   }
 
-  function renderRecent() {
-    const recentIds = getRecentIds();
-    const recentModules = recentIds
-      .map((id) => CONFIG.modules.find((m) => m.id === id))
-      .filter(Boolean);
+  function renderTopicFilters() {
+    topicFilterList.innerHTML = '';
+    CONFIG.topics.forEach((topic) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `topic-btn${activeTopic === topic.id ? ' active' : ''}`;
+      btn.innerHTML = `<span class="topic-arrow">→</span><span>${topic.label}</span>`;
+      btn.addEventListener('click', () => {
+        activeTopic = topic.id;
+        favoritesOnly = false;
+        updateFavoritesButton();
+        syncTopNavActive();
+        renderTopicFilters();
+        renderGallery();
+      });
+      topicFilterList.appendChild(btn);
+    });
+  }
 
-    if (recentModules.length === 0) {
-      recentSection.classList.add('hidden');
+  function syncTopNavActive() {
+    document.querySelectorAll('[data-nav-topic]').forEach((el) => {
+      el.classList.toggle('active', el.getAttribute('data-nav-topic') === activeTopic);
+    });
+  }
+
+  function getFilteredModules() {
+    const q = searchQuery.trim().toLowerCase();
+    return CONFIG.modules.filter((mod) => {
+      if (favoritesOnly && !favoriteSet.has(mod.id)) return false;
+      if (selectedTypes.size > 0 && !selectedTypes.has(mod.type)) return false;
+      if (activeTopic !== 'all' && mod.topic !== activeTopic) return false;
+      if (q) {
+        const hay = [mod.name, mod.shortName, mod.description, mod.badge, ...(mod.keywords || [])]
+          .join(' ')
+          .toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+  }
+
+  function renderGallery() {
+    const list = getFilteredModules();
+
+    if (favoritesOnly) {
+      gallerySectionTitle.textContent = 'รายการโปรดของคุณ';
+    } else if (activeTopic === 'all') {
+      gallerySectionTitle.textContent = 'เครื่องมือที่พร้อมใช้งาน';
+    } else {
+      const topicObj = CONFIG.topics.find((t) => t.id === activeTopic);
+      gallerySectionTitle.textContent = topicObj ? topicObj.label : 'เครื่องมือที่พร้อมใช้งาน';
+    }
+
+    galleryCount.textContent = `แสดง ${list.length} จาก ${CONFIG.modules.length} โมดูล`;
+    galleryGrid.innerHTML = '';
+
+    if (list.length === 0) {
+      const empty = document.createElement('p');
+      empty.style.color = 'var(--ink-muted)';
+      empty.style.gridColumn = '1 / -1';
+      empty.textContent = favoritesOnly
+        ? 'ยังไม่มีรายการโปรด — กดไอคอนหัวใจที่การ์ดเครื่องมือเพื่อบันทึกไว้ใช้งานด่วน'
+        : 'ไม่พบเครื่องมือที่ตรงกับตัวกรองที่เลือก';
+      galleryGrid.appendChild(empty);
       return;
     }
 
-    recentSection.classList.remove('hidden');
-    recentStrip.innerHTML = '';
-    recentModules.forEach((mod) => {
-      const chip = document.createElement('button');
-      chip.type = 'button';
-      chip.className = 'recent-chip';
-      chip.innerHTML = `${ICONS[mod.icon] || ICONS.clipboard}<span>${mod.shortName}</span>`;
-      chip.addEventListener('click', () => navigateTo(mod.id));
-      recentStrip.appendChild(chip);
-    });
-  }
+    list.forEach((mod) => {
+      const isFav = favoriteSet.has(mod.id);
+      const card = document.createElement('article');
+      card.className = 'template-card';
+      card.id = `card-${mod.id}`;
 
-  function renderHomeCategories() {
-    const filtered = getFilteredModules();
-    const frag = document.createDocumentFragment();
+      const chipsHtml = (mod.previewMetrics || [])
+        .map((m) => `<span class="preview-chip">${m}</span>`)
+        .join('');
 
-    CONFIG.categories.forEach((cat) => {
-      const catModules = filtered.filter((m) => m.category === cat.id);
-      if (catModules.length === 0) return;
-
-      const block = document.createElement('div');
-      block.className = 'category-block';
-
-      const head = document.createElement('div');
-      head.className = 'category-head';
-      head.innerHTML = `<h2 class="category-title">${cat.label}</h2><p class="category-desc">${cat.description}</p>`;
-      block.appendChild(head);
-
-      const grid = document.createElement('div');
-      grid.className = 'module-grid';
-
-      catModules.forEach((mod) => {
-        const card = document.createElement('button');
-        card.type = 'button';
-        card.className = 'module-card';
-        card.id = `card-${mod.id}`;
-        card.innerHTML = `
-          <div class="module-card-icon">${ICONS[mod.icon] || ICONS.clipboard}</div>
-          <div class="module-card-body">
-            <div class="module-card-top">
-              <h3 class="module-card-name">${mod.name}</h3>
-              <span class="badge ${getBadgeClass(mod.badge)}">${mod.badge}</span>
+      card.innerHTML = `
+        <div class="template-preview" tabindex="0" role="button" aria-label="เปิดใช้งาน ${mod.name}">
+          <div class="preview-canvas theme-${mod.theme}">
+            <div class="preview-topbar">
+              <span>${mod.previewHeader}</span>
+              <div class="preview-dots" aria-hidden="true"><span></span><span></span><span></span></div>
             </div>
-            <p class="module-card-desc">${mod.description}</p>
+            <div class="preview-center">
+              <div class="preview-title">${mod.previewTitle}</div>
+              <p class="preview-sub">${mod.previewSubtitle}</p>
+            </div>
+            <div class="preview-bottom">${chipsHtml}</div>
           </div>
-        `;
-        card.addEventListener('click', () => navigateTo(mod.id));
-        grid.appendChild(card);
+          <div class="preview-overlay">
+            <button type="button" class="overlay-btn-primary" data-open-id="${mod.id}">เปิดใช้งาน</button>
+            <a href="${mod.path}" target="_blank" rel="noopener" class="overlay-btn-secondary" data-external-link="true">เปิดแท็บใหม่</a>
+          </div>
+        </div>
+        <div class="template-meta">
+          <div class="template-meta-copy">
+            <h3>${mod.name}</h3>
+            <p>${mod.description}</p>
+          </div>
+          <div class="template-meta-right">
+            <span class="meta-tag">${mod.badge}</span>
+            <button type="button" class="fav-icon-btn${isFav ? ' is-fav' : ''}" data-fav-id="${mod.id}" aria-label="บันทึกรายการโปรด ${mod.name}" title="รายการโปรด">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+      `;
+
+      const previewEl = card.querySelector('.template-preview');
+      previewEl.addEventListener('click', (e) => {
+        if (e.target.closest('[data-external-link]')) return;
+        navigateTo(mod.id);
+      });
+      previewEl.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          navigateTo(mod.id);
+        }
       });
 
-      block.appendChild(grid);
-      frag.appendChild(block);
+      const favBtn = card.querySelector('[data-fav-id]');
+      favBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        toggleFavorite(mod.id);
+      });
+
+      galleryGrid.appendChild(card);
     });
-
-    if (!frag.childNodes.length) {
-      const empty = document.createElement('p');
-      empty.style.color = 'var(--ink-muted)';
-      empty.textContent = 'ไม่พบเครื่องมือที่ตรงกับคำค้นหา';
-      frag.appendChild(empty);
-    }
-
-    homeCategories.innerHTML = '';
-    homeCategories.appendChild(frag);
   }
 
   function renderExternalSystems() {
@@ -263,59 +288,55 @@
     (CONFIG.externalSystems || []).forEach((sys) => {
       const customUrl = (saved[sys.id] || sys.url || '').trim();
       const targetUrl = customUrl || sys.repoUrl;
-      const linkLabel = customUrl ? 'เปิดระบบ' : 'ดู Repo';
+      const label = customUrl ? 'เปิดระบบ ↗' : 'ดู Repo ↗';
 
-      const item = document.createElement('div');
-      item.className = 'external-item';
-      item.innerHTML = `
-        <div class="external-item-info">
+      const card = document.createElement('div');
+      card.className = 'external-card';
+      card.innerHTML = `
+        <div>
           <strong>${sys.name}</strong>
-          <span>${customUrl ? customUrl : sys.description + ' (ยังไม่ได้กำหนด URL จริง)'}</span>
+          <span>${customUrl || sys.description + ' (ยังไม่ได้กำหนด URL จริง)'}</span>
         </div>
-        <a href="${targetUrl}" target="_blank" rel="noopener" class="external-open-link">
-          ${linkLabel} ${ICONS.external}
-        </a>
+        <a href="${targetUrl}" target="_blank" rel="noopener" class="external-link">${label}</a>
       `;
-      externalSystemsList.appendChild(item);
+      externalSystemsList.appendChild(card);
     });
   }
 
-  function closeMobileSidebar() {
-    appShell.classList.remove('sidebar-open-mobile');
+  function populateSwitcher() {
+    moduleSwitcher.innerHTML = '';
+    CONFIG.modules.forEach((mod) => {
+      const opt = document.createElement('option');
+      opt.value = mod.id;
+      opt.textContent = `${mod.name} (${mod.badge})`;
+      moduleSwitcher.appendChild(opt);
+    });
   }
 
-  function showHome() {
+  function showGallery() {
     activeModuleId = null;
-    topbarTitle.textContent = 'หน้าหลัก';
-    topbarBadge.classList.add('hidden');
-    reloadModuleBtn.classList.add('hidden');
-    openExternalTabBtn.classList.add('hidden');
-    backHomeBtn.classList.add('hidden');
-
-    homeView.classList.remove('hidden');
-    frameStage.classList.add('hidden');
-    frameLoader.classList.add('hidden');
+    document.body.classList.remove('module-open');
+    galleryPage.classList.remove('hidden');
+    moduleWorkspace.classList.add('hidden');
     document.title = `${CONFIG.appName} — ${CONFIG.hospitalName}`;
-
-    renderSidebar();
-    closeMobileSidebar();
   }
 
   function showModule(mod) {
     activeModuleId = mod.id;
-    topbarTitle.textContent = mod.name;
-    topbarBadge.textContent = mod.badge;
-    topbarBadge.className = `badge ${getBadgeClass(mod.badge)}`;
-    reloadModuleBtn.classList.remove('hidden');
-    openExternalTabBtn.classList.remove('hidden');
-    openExternalTabBtn.href = mod.path;
-    backHomeBtn.classList.remove('hidden');
+    try {
+      localStorage.setItem(STORAGE_LAST, mod.id);
+    } catch {
+      // ignore
+    }
 
-    homeView.classList.add('hidden');
-    frameStage.classList.remove('hidden');
+    document.body.classList.add('module-open');
+    galleryPage.classList.add('hidden');
+    moduleWorkspace.classList.remove('hidden');
+
+    moduleSwitcher.value = mod.id;
+    openExternalTabBtn.href = mod.path;
     document.title = `${mod.shortName} · ${CONFIG.appName}`;
 
-    // Hide all mounted frames first
     mountedFrames.forEach((frame) => frame.classList.add('hidden'));
 
     let iframe = mountedFrames.get(mod.id);
@@ -339,10 +360,6 @@
       frameLoader.classList.add('hidden');
       iframe.classList.remove('hidden');
     }
-
-    recordRecent(mod.id);
-    renderSidebar();
-    closeMobileSidebar();
   }
 
   function navigateTo(moduleId) {
@@ -357,26 +374,15 @@
   function handleRoute() {
     const raw = (window.location.hash || '').replace(/^#\/?/, '').trim();
     if (!raw) {
-      showHome();
+      showGallery();
       return;
     }
     const mod = CONFIG.modules.find((m) => m.id === raw);
     if (mod) {
       showModule(mod);
     } else {
-      showHome();
+      showGallery();
     }
-  }
-
-  function reloadActiveModule() {
-    if (!activeModuleId) return;
-    const mod = CONFIG.modules.find((m) => m.id === activeModuleId);
-    const iframe = mountedFrames.get(activeModuleId);
-    if (!mod || !iframe) return;
-
-    frameLoaderText.textContent = `กำลังรีโหลด ${mod.shortName}...`;
-    frameLoader.classList.remove('hidden');
-    iframe.src = mod.path;
   }
 
   function openSettingsModal() {
@@ -389,7 +395,7 @@
       const val = saved[sys.id] || sys.url || '';
       group.innerHTML = `
         <label for="ext-url-${sys.id}">${sys.name}</label>
-        <input type="url" id="ext-url-${sys.id}" name="${sys.id}" value="${val}" placeholder="https://...">
+        <input type="url" id="ext-url-${sys.id}" value="${val}" placeholder="https://...">
         <div class="field-hint">เว้นว่างไว้เพื่อเปิดลิงก์ GitHub repository แทน</div>
       `;
       settingsFields.appendChild(group);
@@ -403,38 +409,51 @@
   }
 
   // Event Listeners
-  toggleSidebarBtn.addEventListener('click', () => {
-    if (window.innerWidth <= 900) {
-      appShell.classList.toggle('sidebar-open-mobile');
-    } else {
-      appShell.classList.toggle('sidebar-collapsed');
-    }
+  document.querySelectorAll('[data-nav-topic]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeTopic = btn.getAttribute('data-nav-topic') || 'all';
+      favoritesOnly = false;
+      updateFavoritesButton();
+      syncTopNavActive();
+      renderTopicFilters();
+      renderGallery();
+      document.querySelector('.gallery-main').scrollIntoView({ behavior: 'smooth' });
+    });
   });
 
-  sidebarBackdrop.addEventListener('click', closeMobileSidebar);
-  backHomeBtn.addEventListener('click', () => navigateTo(null));
-  reloadModuleBtn.addEventListener('click', reloadActiveModule);
+  heroQuickStartBtn.addEventListener('click', () => {
+    let lastId = null;
+    try {
+      lastId = localStorage.getItem(STORAGE_LAST);
+    } catch {
+      lastId = null;
+    }
+    const target = CONFIG.modules.find((m) => m.id === lastId) || CONFIG.modules[0];
+    if (target) navigateTo(target.id);
+  });
+
+  favoritesToggleBtn.addEventListener('click', () => {
+    favoritesOnly = !favoritesOnly;
+    updateFavoritesButton();
+    renderGallery();
+  });
 
   moduleSearchInput.addEventListener('input', (e) => {
     searchQuery = e.target.value || '';
-    renderSidebar();
-    renderHomeCategories();
+    renderGallery();
   });
 
-  document.addEventListener('keydown', (e) => {
-    if (e.key === '/' && document.activeElement !== moduleSearchInput && !e.ctrlKey && !e.metaKey && !e.altKey) {
-      const tag = (document.activeElement && document.activeElement.tagName || '').toLowerCase();
-      if (tag !== 'input' && tag !== 'textarea') {
-        e.preventDefault();
-        moduleSearchInput.focus();
-      }
-    } else if (e.key === 'Escape') {
-      if (!settingsModal.classList.contains('hidden')) {
-        closeSettingsModal();
-      } else if (document.activeElement === moduleSearchInput) {
-        moduleSearchInput.blur();
-      }
-    }
+  backGalleryBtn.addEventListener('click', () => navigateTo(null));
+  moduleSwitcher.addEventListener('change', (e) => navigateTo(e.target.value));
+
+  reloadModuleBtn.addEventListener('click', () => {
+    if (!activeModuleId) return;
+    const mod = CONFIG.modules.find((m) => m.id === activeModuleId);
+    const iframe = mountedFrames.get(activeModuleId);
+    if (!mod || !iframe) return;
+    frameLoaderText.textContent = `กำลังรีโหลด ${mod.shortName}...`;
+    frameLoader.classList.remove('hidden');
+    iframe.src = mod.path;
   });
 
   openSettingsBtn.addEventListener('click', openSettingsModal);
@@ -450,9 +469,7 @@
     const next = {};
     (CONFIG.externalSystems || []).forEach((sys) => {
       const input = document.getElementById(`ext-url-${sys.id}`);
-      if (input && input.value.trim()) {
-        next[sys.id] = input.value.trim();
-      }
+      if (input && input.value.trim()) next[sys.id] = input.value.trim();
     });
     saveExternalUrls(next);
     renderExternalSystems();
@@ -461,10 +478,13 @@
 
   window.addEventListener('hashchange', handleRoute);
 
-  // Initial Render
+  // Init
   renderThaiDate();
-  renderRecent();
-  renderHomeCategories();
+  populateSwitcher();
+  renderTypeFilters();
+  renderTopicFilters();
+  updateFavoritesButton();
+  renderGallery();
   renderExternalSystems();
   handleRoute();
 })();

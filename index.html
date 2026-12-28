@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PSSW One App — โรงพยาบาลโพธิ์ศรีสุวรรณ</title>
-  <meta name="description" content="ศูนย์รวมเครื่องมือเภสัชกรรมและตัวชี้วัด โรงพยาบาลโพธิ์ศรีสุวรรณ: ภาระงานเภสัชกร, KPI PCT 2570, จิตเวชคลินิก, คำนวณขนาดยาเด็ก, Phenytoin TDM และ Sodium Valproate TDM">
-  <meta name="theme-color" content="#0F5C4E">
+  <title>PSSW ONE APP — โรงพยาบาลโพธิ์ศรีสุวรรณ</title>
+  <meta name="description" content="ศูนย์รวมเครื่องมือเภสัชกรรมและตัวชี้วัด โรงพยาบาลโพธิ์ศรีสุวรรณ ในรูปแบบ One App">
+  <meta name="theme-color" content="#1B1B1B">
   <link rel="icon" type="image/svg+xml" href="assets/pssw-mark.svg">
   <link rel="manifest" href="manifest.json">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,145 +14,136 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="app-shell" id="appShell">
-    <!-- Sidebar Navigation -->
-    <aside class="sidebar" id="sidebar" aria-label="เมนูหลัก">
-      <div class="sidebar-header">
-        <a href="#/" class="brand-link" id="brandHomeLink">
-          <img src="assets/pssw-mark.svg" alt="โลโก้ PSSW One App" class="brand-mark">
-          <div class="brand-text">
-            <span class="brand-title">PSSW One App</span>
-            <span class="brand-subtitle">รพ.โพธิ์ศรีสุวรรณ</span>
+  <!-- Gallery Page View -->
+  <div id="galleryPage">
+    <!-- Dark Editorial Top Header & Hero -->
+    <header class="hero-band">
+      <div class="hero-inner">
+        <nav class="site-nav" aria-label="เมนูนำทางหลัก">
+          <a href="#/" class="brand-lockup" id="brandHomeLink">
+            <img src="assets/pssw-mark.svg" alt="โลโก้ PSSW One App" class="brand-mark">
+            <span>PSSW ONE APP</span>
+          </a>
+
+          <div class="nav-links">
+            <button type="button" class="nav-link-btn active" data-nav-topic="all">โมดูลทั้งหมด</button>
+            <button type="button" class="nav-link-btn" data-nav-topic="operations">งานประจำ</button>
+            <button type="button" class="nav-link-btn" data-nav-topic="kpi">ตัวชี้วัด KPI</button>
+            <button type="button" class="nav-link-btn" data-nav-topic="tdm">คลินิก &amp; TDM</button>
           </div>
+
+          <div class="nav-actions">
+            <button type="button" class="nav-text-btn" id="openSettingsBtn">ตั้งค่าลิงก์</button>
+            <button type="button" class="nav-cta-btn" id="heroQuickStartBtn">เริ่มใช้งาน</button>
+          </div>
+        </nav>
+
+        <div class="hero-copy-grid">
+          <h1 class="hero-headline">
+            ศูนย์รวมเครื่องมือ<br>รพ.โพธิ์ศรีสุวรรณ.
+          </h1>
+          <div class="hero-desc-col">
+            <p class="hero-desc">
+              เข้าถึงระบบภาระงานเภสัชกร ตัวชี้วัด KPI PCT และเครื่องมือคำนวณยาทางคลินิกได้จากหน้าเดียว สลับใช้งานข้ามโมดูลได้ทันทีโดยไม่เสียข้อมูลที่กำลังกรอกค้างไว้
+            </p>
+            <div class="hero-meta-row">
+              <span id="thaiDateDisplay"></span>
+              <span>·</span>
+              <span>6 โมดูลพร้อมใช้งาน</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- White Filter Matrix & Editorial Gallery -->
+    <main class="gallery-main">
+      <section class="filter-bar" aria-label="ตัวกรองเครื่องมือ">
+        <div>
+          <h2 class="filter-heading">ประเภท (TYPE)</h2>
+          <div class="type-list" id="typeFilterList"></div>
+        </div>
+
+        <div>
+          <h2 class="filter-heading">หมวดงาน (TOPIC)</h2>
+          <div class="topic-grid" id="topicFilterList"></div>
+        </div>
+
+        <div class="filter-right">
+          <button type="button" class="favorites-toggle" id="favoritesToggleBtn" aria-pressed="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+            </svg>
+            <span id="favoritesLabel">รายการโปรด (0)</span>
+          </button>
+
+          <div class="inline-search-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="search" id="moduleSearchInput" class="inline-search" placeholder="ค้นหาเครื่องมือ..." autocomplete="off" aria-label="ค้นหาเครื่องมือ">
+          </div>
+        </div>
+      </section>
+
+      <!-- Gallery Cards -->
+      <section aria-label="รายการเครื่องมือ">
+        <div class="gallery-section-head">
+          <h2 class="gallery-section-title" id="gallerySectionTitle">เครื่องมือที่พร้อมใช้งาน</h2>
+          <span class="gallery-count" id="galleryCount"></span>
+        </div>
+        <div class="gallery-grid" id="galleryGrid"></div>
+      </section>
+
+      <!-- External Backend Systems -->
+      <section class="external-section" aria-label="ระบบเชื่อมต่อภายนอก">
+        <div class="gallery-section-head">
+          <h2 class="gallery-section-title">ระบบเชื่อมต่อภายนอก (Backend แยก)</h2>
+          <button type="button" class="modal-btn" id="configureExternalBtn">กำหนด URL</button>
+        </div>
+        <div class="external-grid" id="externalSystemsList"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Full-Screen Module Workspace -->
+  <div class="module-workspace hidden" id="moduleWorkspace">
+    <header class="module-topbar">
+      <div class="module-topbar-left">
+        <button type="button" class="back-gallery-btn" id="backGalleryBtn">← แกลเลอรี</button>
+        <select id="moduleSwitcher" class="module-switcher" aria-label="สลับโมดูล"></select>
+      </div>
+      <div class="module-topbar-right">
+        <button type="button" class="dark-tool-btn" id="reloadModuleBtn" title="โหลดโมดูลนี้ใหม่">
+          ↻ <span>รีโหลด</span>
+        </button>
+        <a href="#" target="_blank" rel="noopener" class="dark-tool-btn" id="openExternalTabBtn" title="เปิดในแท็บใหม่">
+          ↗ <span>แท็บใหม่</span>
         </a>
       </div>
+    </header>
 
-      <div class="sidebar-search">
-        <div class="search-input-wrap">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="11" cy="11" r="8"></circle>
-            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-          </svg>
-          <input type="search" id="moduleSearchInput" class="search-input" placeholder="ค้นหาเครื่องมือ..." autocomplete="off" aria-label="ค้นหาเครื่องมือ">
-          <span class="search-kbd">/</span>
-        </div>
+    <div class="frame-stage" id="frameStage">
+      <div class="frame-loader hidden" id="frameLoader">
+        <div class="spinner"></div>
+        <span id="frameLoaderText">กำลังโหลดโมดูล...</span>
       </div>
-
-      <nav class="sidebar-nav" id="sidebarNav" aria-label="รายการโมดูล"></nav>
-
-      <div class="sidebar-footer">
-        <div class="sidebar-footer-row">
-          <span>6 โมดูลพร้อมใช้งาน</span>
-          <button type="button" class="footer-link-btn" id="openSettingsBtn" title="ตั้งค่าลิงก์ระบบภายนอก">
-            ตั้งค่าลิงก์
-          </button>
-        </div>
-      </div>
-    </aside>
-
-    <!-- Mobile Backdrop -->
-    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
-
-    <!-- Main Workspace -->
-    <div class="workspace">
-      <header class="topbar">
-        <div class="topbar-left">
-          <button type="button" class="icon-btn" id="toggleSidebarBtn" aria-label="เปิดหรือซ่อนเมนูด้านข้าง" title="เปิด/ซ่อนเมนู">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <line x1="3" y1="6" x2="21" y2="6"></line>
-              <line x1="3" y1="12" x2="21" y2="12"></line>
-              <line x1="3" y1="18" x2="21" y2="18"></line>
-            </svg>
-          </button>
-          <div class="topbar-title-group">
-            <span class="topbar-title" id="topbarTitle">หน้าหลัก</span>
-            <span class="badge hidden" id="topbarBadge"></span>
-          </div>
-        </div>
-
-        <div class="topbar-actions" id="topbarActions">
-          <button type="button" class="action-btn hidden" id="reloadModuleBtn" title="โหลดโมดูลนี้ใหม่">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <polyline points="23 4 23 10 17 10"></polyline>
-              <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
-            </svg>
-            <span class="btn-label">รีโหลด</span>
-          </button>
-          <a href="#" target="_blank" rel="noopener" class="action-btn hidden" id="openExternalTabBtn" title="เปิดโมดูลในแท็บใหม่">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-              <polyline points="15 3 21 3 21 9"></polyline>
-              <line x1="10" y1="14" x2="21" y2="3"></line>
-            </svg>
-            <span class="btn-label">แท็บใหม่</span>
-          </a>
-          <button type="button" class="action-btn hidden" id="backHomeBtn" title="กลับหน้าหลัก">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
-              <polyline points="9 22 9 12 15 12 15 22"></polyline>
-            </svg>
-            <span class="btn-label">หน้าหลัก</span>
-          </button>
-        </div>
-      </header>
-
-      <main class="content-stage" id="contentStage">
-        <!-- Home Overview -->
-        <section class="home-view" id="homeView" aria-label="หน้าหลักรวมเครื่องมือ">
-          <div class="home-container">
-            <div class="home-hero">
-              <div class="home-hero-copy">
-                <h1>ศูนย์รวมเครื่องมือ รพ.โพธิ์ศรีสุวรรณ</h1>
-                <p>เลือกใช้งานระบบภาระงานเภสัชกร ตัวชี้วัด PCT และเครื่องมือคลินิกเภสัชกรรมได้จากที่เดียว</p>
-              </div>
-              <div class="home-date-meta" id="thaiDateDisplay"></div>
-            </div>
-
-            <div class="recent-section hidden" id="recentSection">
-              <div class="recent-header">เปิดใช้งานล่าสุด</div>
-              <div class="recent-strip" id="recentStrip"></div>
-            </div>
-
-            <div id="homeCategories"></div>
-
-            <div class="external-block" id="externalSystemsBlock">
-              <div class="external-head">
-                <h2>ระบบเชื่อมต่อภายนอก (Backend แยก)</h2>
-                <button type="button" class="footer-link-btn" id="configureExternalBtn">กำหนด URL</button>
-              </div>
-              <div class="external-list" id="externalSystemsList"></div>
-            </div>
-          </div>
-        </section>
-
-        <!-- Cached Module Iframes Stage -->
-        <div class="frame-stage hidden" id="frameStage">
-          <div class="frame-loader hidden" id="frameLoader">
-            <div class="spinner"></div>
-            <span id="frameLoaderText">กำลังโหลดโมดูล...</span>
-          </div>
-        </div>
-      </main>
     </div>
   </div>
 
-  <!-- External System URL Configuration Modal -->
+  <!-- External System URL Modal -->
   <div class="modal-backdrop hidden" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle">
     <div class="modal-card">
       <div class="modal-header">
         <h3 id="settingsModalTitle">ตั้งค่าลิงก์ระบบเชื่อมต่อภายนอก</h3>
-        <button type="button" class="icon-btn" id="closeSettingsBtn" aria-label="ปิดหน้าต่าง">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="18" y1="6" x2="6" y2="18"></line>
-            <line x1="6" y1="6" x2="18" y2="18"></line>
-          </svg>
-        </button>
+        <button type="button" class="modal-close-btn" id="closeSettingsBtn" aria-label="ปิดหน้าต่าง">×</button>
       </div>
       <form id="settingsForm">
         <div class="modal-body" id="settingsFields"></div>
         <div class="modal-footer">
-          <button type="button" class="action-btn" id="cancelSettingsBtn">ยกเลิก</button>
-          <button type="submit" class="action-btn primary">บันทึก</button>
+          <button type="button" class="modal-btn" id="cancelSettingsBtn">ยกเลิก</button>
+          <button type="submit" class="modal-btn primary">บันทึก</button>
         </div>
       </form>
     </div>
