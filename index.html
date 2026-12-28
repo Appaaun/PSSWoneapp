@@ -3,106 +3,71 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PSSW ONE APP — โรงพยาบาลโพธิ์ศรีสุวรรณ</title>
-  <meta name="description" content="ศูนย์รวมเครื่องมือเภสัชกรรมและตัวชี้วัด โรงพยาบาลโพธิ์ศรีสุวรรณ ในรูปแบบ One App">
-  <meta name="theme-color" content="#1B1B1B">
+  <title>PSSW One App — โรงพยาบาลโพธิ์ศรีสุวรรณ</title>
+  <meta name="description" content="ศูนย์รวมเครื่องมือเภสัชกรรมและตัวชี้วัด โรงพยาบาลโพธิ์ศรีสุวรรณ ใช้งานง่ายในหน้าเดียว">
+  <meta name="theme-color" content="#F5F5F7">
   <link rel="icon" type="image/svg+xml" href="assets/pssw-mark.svg">
   <link rel="manifest" href="manifest.json">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Inter:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <!-- Gallery Page View -->
-  <div id="galleryPage">
-    <!-- Dark Editorial Top Header & Hero -->
-    <header class="hero-band">
-      <div class="hero-inner">
-        <nav class="site-nav" aria-label="เมนูนำทางหลัก">
-          <a href="#/" class="brand-lockup" id="brandHomeLink">
-            <img src="assets/pssw-mark.svg" alt="โลโก้ PSSW One App" class="brand-mark">
-            <span>PSSW ONE APP</span>
-          </a>
+  <!-- Main Hub View -->
+  <div id="hubPage">
+    <header class="glass-nav">
+      <div class="glass-nav-inner">
+        <a href="#/" class="brand-lockup" id="brandHomeLink">
+          <img src="assets/pssw-mark.svg" alt="โลโก้ PSSW One App" class="brand-mark">
+          <span>PSSW One App</span>
+        </a>
 
-          <div class="nav-links">
-            <button type="button" class="nav-link-btn active" data-nav-topic="all">โมดูลทั้งหมด</button>
-            <button type="button" class="nav-link-btn" data-nav-topic="operations">งานประจำ</button>
-            <button type="button" class="nav-link-btn" data-nav-topic="kpi">ตัวชี้วัด KPI</button>
-            <button type="button" class="nav-link-btn" data-nav-topic="tdm">คลินิก &amp; TDM</button>
-          </div>
-
-          <div class="nav-actions">
-            <button type="button" class="nav-text-btn" id="openSettingsBtn">ตั้งค่าลิงก์</button>
-            <button type="button" class="nav-cta-btn" id="heroQuickStartBtn">เริ่มใช้งาน</button>
-          </div>
-        </nav>
-
-        <div class="hero-copy-grid">
-          <h1 class="hero-headline">
-            ศูนย์รวมเครื่องมือ<br>รพ.โพธิ์ศรีสุวรรณ.
-          </h1>
-          <div class="hero-desc-col">
-            <p class="hero-desc">
-              เข้าถึงระบบภาระงานเภสัชกร ตัวชี้วัด KPI PCT และเครื่องมือคำนวณยาทางคลินิกได้จากหน้าเดียว สลับใช้งานข้ามโมดูลได้ทันทีโดยไม่เสียข้อมูลที่กำลังกรอกค้างไว้
-            </p>
-            <div class="hero-meta-row">
-              <span id="thaiDateDisplay"></span>
-              <span>·</span>
-              <span>6 โมดูลพร้อมใช้งาน</span>
-            </div>
-          </div>
+        <div class="nav-right">
+          <span class="date-caption" id="thaiDateDisplay"></span>
+          <button type="button" class="nav-pill-btn" id="openSettingsBtn">ตั้งค่าลิงก์</button>
         </div>
       </div>
     </header>
 
-    <!-- White Filter Matrix & Editorial Gallery -->
-    <main class="gallery-main">
-      <section class="filter-bar" aria-label="ตัวกรองเครื่องมือ">
-        <div>
-          <h2 class="filter-heading">ประเภท (TYPE)</h2>
-          <div class="type-list" id="typeFilterList"></div>
-        </div>
+    <main class="hub-main">
+      <section class="hub-hero">
+        <h1>เครื่องมือทั้งหมดในที่เดียว</h1>
+        <p>โรงพยาบาลโพธิ์ศรีสุวรรณ — เลือกใช้งานระบบภาระงาน ตัวชี้วัด และคำนวณยาได้ทันทีโดยไม่เสียข้อมูลที่กรอกค้างไว้</p>
 
-        <div>
-          <h2 class="filter-heading">หมวดงาน (TOPIC)</h2>
-          <div class="topic-grid" id="topicFilterList"></div>
-        </div>
-
-        <div class="filter-right">
-          <button type="button" class="favorites-toggle" id="favoritesToggleBtn" aria-pressed="false">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
-            </svg>
-            <span id="favoritesLabel">รายการโปรด (0)</span>
-          </button>
-
-          <div class="inline-search-wrap">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="11" cy="11" r="8"></circle>
-              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-            </svg>
-            <input type="search" id="moduleSearchInput" class="inline-search" placeholder="ค้นหาเครื่องมือ..." autocomplete="off" aria-label="ค้นหาเครื่องมือ">
-          </div>
+        <div class="search-row">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="search" id="moduleSearchInput" class="spotlight-input" placeholder="ค้นหา เช่น ภาระงาน, KPI, จิตเวช, ยาเด็ก, TDM..." autocomplete="off" aria-label="ค้นหาเครื่องมือ">
+          <span class="spotlight-kbd">/</span>
         </div>
       </section>
 
-      <!-- Gallery Cards -->
+      <!-- Apple Segmented Filter -->
+      <div class="controls-bar">
+        <div class="segmented-control" id="segmentedTabs" role="tablist" aria-label="หมวดหมู่เครื่องมือ"></div>
+      </div>
+
+      <!-- Recently Used Quick Dock -->
+      <section class="recent-block hidden" id="recentBlock" aria-label="ใช้งานล่าสุด">
+        <h2 class="section-label">ใช้งานล่าสุด</h2>
+        <div class="recent-row" id="recentRow"></div>
+      </section>
+
+      <!-- App Cards Grid -->
       <section aria-label="รายการเครื่องมือ">
-        <div class="gallery-section-head">
-          <h2 class="gallery-section-title" id="gallerySectionTitle">เครื่องมือที่พร้อมใช้งาน</h2>
-          <span class="gallery-count" id="galleryCount"></span>
-        </div>
-        <div class="gallery-grid" id="galleryGrid"></div>
+        <div class="apps-grid" id="appsGrid"></div>
       </section>
 
-      <!-- External Backend Systems -->
-      <section class="external-section" aria-label="ระบบเชื่อมต่อภายนอก">
-        <div class="gallery-section-head">
-          <h2 class="gallery-section-title">ระบบเชื่อมต่อภายนอก (Backend แยก)</h2>
-          <button type="button" class="modal-btn" id="configureExternalBtn">กำหนด URL</button>
+      <!-- External Systems Grouped List -->
+      <section class="external-block" aria-label="ระบบเชื่อมต่อภายนอก">
+        <div class="external-header">
+          <h2 class="section-label" style="margin: 0;">ระบบเชื่อมต่อภายนอก (Backend แยก)</h2>
+          <button type="button" class="text-link-btn" id="configureExternalBtn">กำหนด URL</button>
         </div>
-        <div class="external-grid" id="externalSystemsList"></div>
+        <div class="grouped-list" id="externalSystemsList"></div>
       </section>
     </main>
   </div>
@@ -110,15 +75,23 @@
   <!-- Full-Screen Module Workspace -->
   <div class="module-workspace hidden" id="moduleWorkspace">
     <header class="module-topbar">
-      <div class="module-topbar-left">
-        <button type="button" class="back-gallery-btn" id="backGalleryBtn">← แกลเลอรี</button>
-        <select id="moduleSwitcher" class="module-switcher" aria-label="สลับโมดูล"></select>
-      </div>
-      <div class="module-topbar-right">
-        <button type="button" class="dark-tool-btn" id="reloadModuleBtn" title="โหลดโมดูลนี้ใหม่">
+      <button type="button" class="back-btn" id="backHomeBtn" aria-label="กลับหน้าหลัก">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+        <span>หน้าหลัก</span>
+      </button>
+
+      <!-- Desktop 1-Click Quick Switcher -->
+      <div class="quick-tabs" id="quickTabs" role="navigation" aria-label="สลับโมดูลด่วน"></div>
+      <!-- Mobile Select Switcher -->
+      <select id="mobileSwitcher" class="mobile-switcher" aria-label="เลือกโมดูล"></select>
+
+      <div class="module-tools">
+        <button type="button" class="tool-icon-btn" id="reloadModuleBtn" title="โหลดโมดูลนี้ใหม่">
           ↻ <span>รีโหลด</span>
         </button>
-        <a href="#" target="_blank" rel="noopener" class="dark-tool-btn" id="openExternalTabBtn" title="เปิดในแท็บใหม่">
+        <a href="#" target="_blank" rel="noopener" class="tool-icon-btn" id="openExternalTabBtn" title="เปิดในแท็บใหม่">
           ↗ <span>แท็บใหม่</span>
         </a>
       </div>
@@ -127,23 +100,23 @@
     <div class="frame-stage" id="frameStage">
       <div class="frame-loader hidden" id="frameLoader">
         <div class="spinner"></div>
-        <span id="frameLoaderText">กำลังโหลดโมดูล...</span>
+        <span id="frameLoaderText">กำลังเปิดเครื่องมือ...</span>
       </div>
     </div>
   </div>
 
-  <!-- External System URL Modal -->
+  <!-- Settings Sheet Modal -->
   <div class="modal-backdrop hidden" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle">
-    <div class="modal-card">
+    <div class="modal-sheet">
       <div class="modal-header">
-        <h3 id="settingsModalTitle">ตั้งค่าลิงก์ระบบเชื่อมต่อภายนอก</h3>
-        <button type="button" class="modal-close-btn" id="closeSettingsBtn" aria-label="ปิดหน้าต่าง">×</button>
+        <h3 id="settingsModalTitle">ตั้งค่าลิงก์ระบบภายนอก</h3>
+        <button type="button" class="modal-close" id="closeSettingsBtn" aria-label="ปิดหน้าต่าง">×</button>
       </div>
       <form id="settingsForm">
         <div class="modal-body" id="settingsFields"></div>
         <div class="modal-footer">
-          <button type="button" class="modal-btn" id="cancelSettingsBtn">ยกเลิก</button>
-          <button type="submit" class="modal-btn primary">บันทึก</button>
+          <button type="button" class="sheet-btn" id="cancelSettingsBtn">ยกเลิก</button>
+          <button type="submit" class="sheet-btn primary">บันทึก</button>
         </div>
       </form>
     </div>
