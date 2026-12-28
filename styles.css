@@ -38,8 +38,8 @@
   --container-max: 1080px;
   --topbar-height: 54px;
 
-  --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text',
-    'IBM Plex Sans Thai', 'Helvetica Neue', sans-serif;
+  --font-sans: 'Google Sans', 'Noto Sans Thai', -apple-system, BlinkMacSystemFont,
+    'Helvetica Neue', sans-serif;
   --ease-apple: cubic-bezier(0.25, 0.1, 0.25, 1);
 }
 
