@@ -1,0 +1,17 @@
+{
+  "name": "PSSW One App — โรงพยาบาลโพธิ์ศรีสุวรรณ",
+  "short_name": "PSSW One App",
+  "description": "ศูนย์รวมเครื่องมือเภสัชกรรมและตัวชี้วัด โรงพยาบาลโพธิ์ศรีสุวรรณ",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#F7F9F8",
+  "theme_color": "#0F5C4E",
+  "icons": [
+    {
+      "src": "assets/pssw-mark.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

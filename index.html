@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PSSW One App — โรงพยาบาลโพธิ์ศรีสุวรรณ</title>
+  <meta name="description" content="ศูนย์รวมเครื่องมือเภสัชกรรมและตัวชี้วัด โรงพยาบาลโพธิ์ศรีสุวรรณ: ภาระงานเภสัชกร, KPI PCT 2570, จิตเวชคลินิก, คำนวณขนาดยาเด็ก, Phenytoin TDM และ Sodium Valproate TDM">
+  <meta name="theme-color" content="#0F5C4E">
+  <link rel="icon" type="image/svg+xml" href="assets/pssw-mark.svg">
+  <link rel="manifest" href="manifest.json">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Inter:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar" aria-label="เมนูหลัก">
+      <div class="sidebar-header">
+        <a href="#/" class="brand-link" id="brandHomeLink">
+          <img src="assets/pssw-mark.svg" alt="โลโก้ PSSW One App" class="brand-mark">
+          <div class="brand-text">
+            <span class="brand-title">PSSW One App</span>
+            <span class="brand-subtitle">รพ.โพธิ์ศรีสุวรรณ</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="sidebar-search">
+        <div class="search-input-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="search" id="moduleSearchInput" class="search-input" placeholder="ค้นหาเครื่องมือ..." autocomplete="off" aria-label="ค้นหาเครื่องมือ">
+          <span class="search-kbd">/</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebarNav" aria-label="รายการโมดูล"></nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-footer-row">
+          <span>6 โมดูลพร้อมใช้งาน</span>
+          <button type="button" class="footer-link-btn" id="openSettingsBtn" title="ตั้งค่าลิงก์ระบบภายนอก">
+            ตั้งค่าลิงก์
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Mobile Backdrop -->
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <!-- Main Workspace -->
+    <div class="workspace">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="icon-btn" id="toggleSidebarBtn" aria-label="เปิดหรือซ่อนเมนูด้านข้าง" title="เปิด/ซ่อนเมนู">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+          <div class="topbar-title-group">
+            <span class="topbar-title" id="topbarTitle">หน้าหลัก</span>
+            <span class="badge hidden" id="topbarBadge"></span>
+          </div>
+        </div>
+
+        <div class="topbar-actions" id="topbarActions">
+          <button type="button" class="action-btn hidden" id="reloadModuleBtn" title="โหลดโมดูลนี้ใหม่">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="23 4 23 10 17 10"></polyline>
+              <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+            </svg>
+            <span class="btn-label">รีโหลด</span>
+          </button>
+          <a href="#" target="_blank" rel="noopener" class="action-btn hidden" id="openExternalTabBtn" title="เปิดโมดูลในแท็บใหม่">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+              <polyline points="15 3 21 3 21 9"></polyline>
+              <line x1="10" y1="14" x2="21" y2="3"></line>
+            </svg>
+            <span class="btn-label">แท็บใหม่</span>
+          </a>
+          <button type="button" class="action-btn hidden" id="backHomeBtn" title="กลับหน้าหลัก">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+              <polyline points="9 22 9 12 15 12 15 22"></polyline>
+            </svg>
+            <span class="btn-label">หน้าหลัก</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="content-stage" id="contentStage">
+        <!-- Home Overview -->
+        <section class="home-view" id="homeView" aria-label="หน้าหลักรวมเครื่องมือ">
+          <div class="home-container">
+            <div class="home-hero">
+              <div class="home-hero-copy">
+                <h1>ศูนย์รวมเครื่องมือ รพ.โพธิ์ศรีสุวรรณ</h1>
+                <p>เลือกใช้งานระบบภาระงานเภสัชกร ตัวชี้วัด PCT และเครื่องมือคลินิกเภสัชกรรมได้จากที่เดียว</p>
+              </div>
+              <div class="home-date-meta" id="thaiDateDisplay"></div>
+            </div>
+
+            <div class="recent-section hidden" id="recentSection">
+              <div class="recent-header">เปิดใช้งานล่าสุด</div>
+              <div class="recent-strip" id="recentStrip"></div>
+            </div>
+
+            <div id="homeCategories"></div>
+
+            <div class="external-block" id="externalSystemsBlock">
+              <div class="external-head">
+                <h2>ระบบเชื่อมต่อภายนอก (Backend แยก)</h2>
+                <button type="button" class="footer-link-btn" id="configureExternalBtn">กำหนด URL</button>
+              </div>
+              <div class="external-list" id="externalSystemsList"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Cached Module Iframes Stage -->
+        <div class="frame-stage hidden" id="frameStage">
+          <div class="frame-loader hidden" id="frameLoader">
+            <div class="spinner"></div>
+            <span id="frameLoaderText">กำลังโหลดโมดูล...</span>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- External System URL Configuration Modal -->
+  <div class="modal-backdrop hidden" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="settingsModalTitle">ตั้งค่าลิงก์ระบบเชื่อมต่อภายนอก</h3>
+        <button type="button" class="icon-btn" id="closeSettingsBtn" aria-label="ปิดหน้าต่าง">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <form id="settingsForm">
+        <div class="modal-body" id="settingsFields"></div>
+        <div class="modal-footer">
+          <button type="button" class="action-btn" id="cancelSettingsBtn">ยกเลิก</button>
+          <button type="submit" class="action-btn primary">บันทึก</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

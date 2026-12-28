@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>โปรแกรมคำนวณขนาดยาเด็กน้อยน่ารัก โรงพยาบาลโพธิ์ศรีสุวรรณ (Firestore)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Mitr:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Mitr', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background-color: #FFF0F5; /* LavenderBlush - a soft pink */
+      color: #4B0082; /* Indigo - for text */
+      max-width: 700px;
+      margin: 20px auto;
+      padding: 25px;
+      border-radius: 25px; /* More rounded */
+      box-shadow: 0 10px 35px rgba(128, 0, 128, 0.15); /* Softer purple shadow */
+      border: 2px solid #FFC0CB; /* Pink border */
+    }
+    h1 {
+      text-align: center;
+      font-size: 1.8em; /* Slightly larger */
+      color: #8A2BE2; /* BlueViolet */
+      margin-bottom: 8px;
+      font-weight: 500;
+    }
+    h1::after {
+      content: "Version 2.7 (Firestore - Hide App/User IDs)"; /* Reverted Version */
+      display: block;
+      font-size: 0.65em;
+      color: #9370DB; /* MediumPurple */
+      margin-top: 3px;
+    }
+    label {
+      font-weight: 500; /* Slightly bolder */
+      margin-top: 18px;
+      display: block;
+      font-size: 1em;
+      color: #800080; /* Purple */
+    }
+    input, select {
+      width: 100%;
+      padding: 12px;
+      margin-top: 7px;
+      margin-bottom: 12px;
+      border: 1px solid #DDA0DD; /* Plum */
+      border-radius: 12px; /* More rounded */
+      font-size: 1em;
+      box-sizing: border-box;
+      background-color: #FAF0E6; /* Linen - for a soft input background */
+      color: #4B0082;
+    }
+    input::placeholder {
+      color: #9370DB; /* MediumPurple for placeholder */
+    }
+    button {
+      width: 100%;
+      background: linear-gradient(145deg, #FF69B4, #FF1493); /* DeepPink gradient */
+      color: white;
+      border: none;
+      padding: 14px;
+      font-size: 1.1em;
+      font-weight: 500;
+      border-radius: 15px; /* More rounded */
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin-top: 8px;
+      box-shadow: 0 4px 15px rgba(255, 20, 147, 0.3);
+    }
+    button:hover {
+      background: linear-gradient(145deg, #FF1493, #C71585); /* MediumVioletRed gradient */
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(199, 21, 133, 0.4);
+    }
+    .result {
+      background: #FFF5EE; /* SeaShell */
+      padding: 20px;
+      margin-top: 25px;
+      border: 1px solid #FFDAB9; /* PeachPuff border */
+      border-radius: 18px; /* More rounded */
+      box-shadow: 0 5px 20px rgba(139, 69, 19, 0.1); /* SaddleBrown shadow, very light */
+    }
+    .result h3 {
+      color: #C71585; /* MediumVioletRed */
+      text-align: center;
+      margin-bottom: 15px;
+    }
+    .formula {
+      font-style: italic;
+      margin-top: 12px;
+      color: #8B4513; /* SaddleBrown */
+      font-size: 0.9em;
+      text-align: center;
+    }
+    .footer {
+      text-align: center;
+      font-size: 0.9em;
+      margin-top: 35px;
+      color: #9370DB; /* MediumPurple */
+    }
+    .footer p {
+        margin-bottom: 10px;
+    }
+    .cartoon {
+      display: block;
+      margin: 0 auto 20px;
+      width: 90px; /* Slightly larger */
+      opacity: 1;
+      filter: drop-shadow(0 0 5px rgba(255,105,180,0.5)); /* Pink glow */
+    }
+    #staffFormContainer button {
+        background: linear-gradient(145deg, #BA55D3, #9932CC); /* MediumOrchid to DarkOrchid */
+        box-shadow: 0 4px 15px rgba(153, 50, 204, 0.3);
+    }
+    #staffFormContainer button:hover {
+        background: linear-gradient(145deg, #9932CC, #8A2BE2); /* DarkOrchid to BlueViolet */
+        box-shadow: 0 6px 20px rgba(138, 43, 226, 0.4);
+    }
+    #staffForm {
+      background-color: #E6E6FA; /* Lavender */
+      padding: 20px;
+      border-radius: 15px;
+      margin-top: 18px;
+      border: 1px dashed #9370DB; /* MediumPurple dashed border */
+    }
+    #staffForm button { /* Specific styling for buttons inside staff form */
+        background: linear-gradient(145deg, #4682B4, #5F9EA0); /* SteelBlue to CadetBlue */
+        box-shadow: 0 4px 15px rgba(70, 130, 180, 0.3);
+    }
+    #staffForm button:hover {
+        background: linear-gradient(145deg, #5F9EA0, #6495ED); /* CadetBlue to CornflowerBlue */
+        box-shadow: 0 6px 20px rgba(100, 149, 237, 0.4);
+    }
+    #staffForm button[onclick="resetDrugs()"] { /* Special color for reset button */
+        background: linear-gradient(145deg, #FA8072, #E9967A); /* Salmon to DarkSalmon */
+    }
+    #staffForm button[onclick="resetDrugs()"]:hover {
+        background: linear-gradient(145deg, #E9967A, #F08080); /* DarkSalmon to LightCoral */
+    }
+     #staffForm button[onclick="removeSelectedDrug()"] {
+        background: linear-gradient(145deg, #FFD700, #FFA500); /* Gold to Orange */
+        color: #333;
+    }
+    #staffForm button[onclick="removeSelectedDrug()"]:hover {
+        background: linear-gradient(145deg, #FFA500, #FF8C00); /* Orange to DarkOrange */
+    }
+
+    /* Custom Modal Styles */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      overflow: auto;
+      background-color: rgba(75, 0, 130, 0.3); /* Indigo transparent background */
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-content {
+      background-color: #FFFACD; /* LemonChiffon */
+      margin: auto;
+      padding: 30px;
+      border: 2px solid #FFB6C1; /* LightPink */
+      width: 85%;
+      max-width: 450px;
+      border-radius: 20px; /* More rounded */
+      text-align: center;
+      box-shadow: 0 8px 25px rgba(128,0,128, 0.2); /* Purple shadow */
+    }
+    .modal-content p {
+      font-size: 1.15em;
+      margin-bottom: 22px;
+      color: #800080; /* Purple */
+    }
+    .modal-buttons button {
+      width: auto;
+      padding: 12px 25px;
+      margin: 0 10px;
+      font-size: 1em;
+      font-weight: 500;
+      border-radius: 12px; /* Rounded buttons in modal */
+    }
+    #modalOkButton {
+        background: linear-gradient(145deg, #90EE90, #3CB371); /* LightGreen to MediumSeaGreen */
+        color: white;
+    }
+    #modalOkButton:hover {
+        background: linear-gradient(145deg, #3CB371, #2E8B57); /* MediumSeaGreen to SeaGreen */
+    }
+    #modalCancelButton {
+      background-color: #FF7F50; /* Coral */
+      color: white;
+    }
+     #modalCancelButton:hover {
+      background-color: #FF6347; /* Tomato */
+    }
+    #loadingIndicator {
+      text-align: center;
+      padding: 12px;
+      font-style: italic;
+      color: #DB7093; /* PaleVioletRed */
+      font-size: 1.1em;
+    }
+    #printButton {
+        background: linear-gradient(145deg, #ADD8E6, #87CEEB); /* LightBlue to SkyBlue */
+        box-shadow: 0 4px 15px rgba(135, 206, 235, 0.3);
+    }
+    #printButton:hover {
+        background: linear-gradient(145deg, #87CEEB, #00BFFF); /* SkyBlue to DeepSkyBlue */
+        box-shadow: 0 6px 20px rgba(0, 191, 255, 0.4);
+    }
+    /* .critical-error-message class is removed as it was part of v2.8/2.9 error handling */
+
+    @media print {
+      body {
+        box-shadow: none;
+        padding: 10px;
+        background: white;
+        margin: 0;
+        font-size: 10pt;
+        font-family: 'Sarabun', sans-serif; /* Fallback for print */
+      }
+      h1 { font-size: 1.4em; }
+      button, select, #staffFormContainer, .footer, .cartoon, #printButton {
+        display: none !important;
+      }
+      .result {
+        margin-top: 0;
+        box-shadow: none;
+        border: 1px solid #ccc;
+      }
+      label { margin-top: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Removed initializationErrorContainer div -->
+  <img src="https://cdn-icons-png.flaticon.com/512/4151/4151099.png" class="cartoon" alt="การ์ตูนเด็กน้อยน่ารัก" onerror="this.onerror=null; this.src='https://placehold.co/90x90/FFC0CB/4B0082?text=จ๊ะเอ๋';">
+  <h1>โปรแกรมคำนวณขนาดยาเด็กน้อย</h1>
+
+  <label for="weight">น้ำหนักน้อง (กิโลกรัม):</label>
+  <input type="number" id="weight" step="any" placeholder="เช่น 12.5 กก.">
+
+  <label for="drug">เลือกยาให้น้อง:</label>
+  <select id="drug">
+    <option value="">-- เลือกยานะคะ --</option>
+  </select>
+  <div id="loadingIndicator" style="display: none;">รอแป๊บนึงน้า กำลังโหลดรายการยา...</div>
+
+  <button onclick="calculate()">💊 คำนวณเลย! 🧸</button>
+  <div id="output" class="result" style="min-height: 100px;">
+     <p style="text-align:center; color:#DB7093; padding-top:20px;">กรอกน้ำหนักน้องแล้วเลือกยาเลยจ้า</p>
+  </div>
+  <button id="printButton" onclick="window.print()" style="margin-top: 10px;">🖨️ พิมพ์ผลลัพธ์น่ารักๆ</button>
+
+  <div id="staffFormContainer" class="footer">
+    <button onclick="toggleStaffForm()" style="margin-top: 20px;">🔑 เพิ่ม/จัดการยา (คุณหมอ/เภสัช)</button>
+    <div id="staffForm" style="display:none; margin-top: 15px; text-align: left;">
+      <label for="authorNameInput">ชื่อผู้กรอกข้อมูล:</label>
+      <input type="text" id="authorNameInput" placeholder="ชื่อคุณหมอ/เภสัชกร" />
+
+      <label for="newName">ชื่อยาและความแรง:</label>
+      <input type="text" id="newName" placeholder="เช่น Paracetamol 120mg/5ml หรือ Cefazolin 1g (V)" />
+
+      <label for="newFormulationType">รูปแบบยา:</label>
+      <select id="newFormulationType">
+        <option value="syrup">ยาน้ำเชื่อม (Syrup)</option>
+        <option value="inj">ยาฉีด (Injection)</option>
+        <option value="tablet">ยาเม็ด (Tablet)</option>
+      </select>
+
+      <label for="newDoseType">ประเภทขนาดมาตรฐาน:</label>
+      <select id="newDoseType">
+        <option value="dose">mg/kg/dose</option>
+        <option value="day">mg/kg/day</option>
+      </select>
+
+      <label for="doseMin">ขนาดต่ำสุด (mg/kg):</label>
+      <input type="number" id="doseMin" step="any" placeholder="เช่น 0.25" />
+
+      <label for="doseMax">ขนาดสูงสุด (mg/kg):</label>
+      <input type="number" id="doseMax" step="any" placeholder="เช่น 0.4" />
+
+      <label for="conc">ความเข้มข้น (mg ต่อ 5 mL, mg ต่อเม็ด, หรือ mg ต่อ mL สำหรับยาฉีด):</label>
+      <input type="number" id="conc" step="any" placeholder="เช่น 5 (ยาน้ำ), 10 (ยาเม็ด), 100 (ยาฉีด 100mg/mL)" />
+
+      <label for="freq">ความถี่ในการให้ยา:</label>
+      <input type="text" id="freq" placeholder="เช่น TID, q6hr, OD" />
+
+      <button onclick="addDrug()">➕ เพิ่มยาเข้าระบบ</button>
+      <button onclick="removeSelectedDrug()" style="margin-top: 10px;">➖ ลบยาที่เลือก</button>
+      <button onclick="resetDrugs()" style="margin-top: 20px;">🗑️ ล้างยาทั้งหมด</button>
+    </div>
+    <p style="margin-top:20px;">พัฒนาด้วยใจรัก โดย เภสัชกรเมธี แสนการุณ 💖</p>
+    <!-- App ID and User ID display removed (as per v2.7) -->
+    <!-- 
+    <div class="info-bar">
+      App ID: <span id="appIdDisplay">N/A</span> | User ID: <span id="userIdDisplay">N/A</span>
+    </div>
+     -->
+  </div>
+
+  <!-- Custom Modal -->
+  <div id="customModal" class="modal">
+    <div class="modal-content">
+      <p id="modalMessage"></p>
+      <div id="modalInputContainer"></div> <!-- Container for dynamic input -->
+      <div class="modal-buttons">
+        <button id="modalOkButton">โอเคจ้า</button>
+        <button id="modalCancelButton" style="display:none;">ไม่เอาดีกว่า</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    // Firebase SDK imports
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, collection, addDoc, serverTimestamp, onSnapshot, query, where, getDocs, deleteDoc, doc, setLogLevel, writeBatch } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // These would be provided by the Canvas environment or fallback for local dev
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'posri-drug-calculator-dev-fallback';
+    
+    // Firebase Configuration as in v2.7 (with fallback for local development)
+    const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : {
+      apiKey: "AIzaSyAqq_A4Gb5J0JAywvqdELEuxh0YsOD2r20", // For local dev, replace with your actual Firebase config
+      authDomain: "peddyapp-23853.firebaseapp.com",
+      projectId: "peddyapp-23853",
+      storageBucket: "peddyapp-23853.firebasestorage.app",
+      messagingSenderId: "1057628892956",
+      appId: "1:1057628892956:web:42c1cd1e09c81509fb94d9"
+    };
+    
+    // Initialize Firebase
+    const firebaseApp = initializeApp(firebaseConfig);
+    const auth = getAuth(firebaseApp);
+    const db = getFirestore(firebaseApp);
+    setLogLevel('debug'); // Enable Firestore debug logging
+    console.log("Firebase initialized with v2.7 style config.");
+
+
+    const initialAuthToken = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
+    let currentUserId = null;
+    let initialDrugsPopulated = false;
+
+    let syrups = {};
+    let injectables = {};
+
+    const drugSelect = document.getElementById("drug");
+    const loadingIndicator = document.getElementById("loadingIndicator");
+    const drugsCollectionPath = `/artifacts/${appId}/public/data/posri_drugs_v1`;
+    const drugsCollectionRef = collection(db, drugsCollectionPath);
+
+
+    const customModalElement = document.getElementById('customModal');
+    const modalMessageElement = document.getElementById('modalMessage');
+    const modalInputContainer = document.getElementById('modalInputContainer');
+    const modalOkButton = document.getElementById('modalOkButton');
+    const modalCancelButton = document.getElementById('modalCancelButton');
+    let modalConfirmCallback = null;
+
+    function showModal(message, type = 'alert', options = {}) {
+      const {
+        confirmCallback = null, requiresInput = false, inputType = 'text',
+        inputPlaceholder = 'กรอกตรงนี้นะ', okText = 'โอเคจ้า', cancelText = 'ไม่เอาดีกว่า'
+      } = options;
+
+      modalMessageElement.textContent = message;
+      modalConfirmCallback = confirmCallback;
+      modalInputContainer.innerHTML = '';
+
+      if (requiresInput) {
+        const inputElement = document.createElement('input');
+        inputElement.type = inputType;
+        inputElement.id = "modalDynamicInput";
+        inputElement.placeholder = inputPlaceholder;
+        inputElement.style.cssText = "width: 80%; padding: 10px; border: 1px solid #DDA0DD; border-radius: 10px; font-size: 1em; background-color: #FFF5EE; margin-top: 10px; margin-bottom: 15px;";
+        modalInputContainer.appendChild(inputElement);
+        setTimeout(() => inputElement.focus(), 0);
+      }
+
+      modalOkButton.textContent = okText;
+      modalCancelButton.textContent = cancelText;
+      modalCancelButton.style.display = (type === 'confirm' || requiresInput) ? 'inline-block' : 'none';
+      customModalElement.style.display = 'flex';
+    }
+
+    function hideModal() {
+      customModalElement.style.display = 'none';
+      modalInputContainer.innerHTML = '';
+      modalConfirmCallback = null;
+    }
+
+    modalOkButton.addEventListener('click', () => {
+      let inputValue = null;
+      const dynamicInput = document.getElementById("modalDynamicInput");
+      if (dynamicInput) {
+        inputValue = dynamicInput.value;
+      }
+      if (modalConfirmCallback) {
+        modalConfirmCallback(inputValue);
+      }
+      // Simplified hide logic for v2.7 style
+      hideModal();
+    });
+    modalCancelButton.addEventListener('click', hideModal);
+
+    const predefinedDrugs = [
+        // Syrups from previous version
+        { name: "Amoxycillin Syr 125mg/5ml", formulationType: "syrup", doseType: "day", doseMin: 20, doseMax: 40, conc: 125, freq: "tid", author: "ข้อมูลเริ่มต้นจาก PDF" },
+        { name: "Amoxicillin/Clavulanate Syr 200mg+28.5mg/5ml", formulationType: "syrup", doseType: "day", doseMin: 40, doseMax: 40, conc: 200, freq: "tid", author: "ข้อมูลเริ่มต้นจาก PDF" },
+        { name: "Chlopheniramine Syr 2mg/5ml", formulationType: "syrup", doseType: "day", doseMin: 0.35, doseMax: 0.35, conc: 2, freq: "tid", author: "ข้อมูลเริ่มต้นจาก PDF" },
+        { name: "Co-trimoxazole (TMP 40mg/SMX 200mg)/5ml", formulationType: "syrup", doseType: "day", doseMin: 6, doseMax: 12, conc: 40, freq: "bid", author: "ข้อมูลเริ่มต้นจาก PDF" },
+        { name: "Cephalexin syr 125mg/5ml", formulationType: "syrup", doseType: "day", doseMin: 25, doseMax: 50, conc: 125, freq: "q6-8hr", author: "ข้อมูลเริ่มต้นจาก PDF" },
+        { name: "Domperidone Syr 5mg/5ml", formulationType: "syrup", doseType: "dose", doseMin: 0.2, doseMax: 0.4, conc: 5, freq: "tid ac", author: "ข้อมูลเริ่มต้นจาก PDF" },
+        { name: "Erythromycin syr 125mg/5ml", formulationType: "syrup", doseType: "day", doseMin: 20, doseMax: 50, conc: 125, freq: "qid", author: "ข้อมูลเริ่มต้นจาก PDF" },
+        { name: "Ferrous sulphate (Pediron) 15mg elemental Fe/0.6ml (Prophylaxis)", formulationType: "syrup", doseType: "dose", doseMin: 1, doseMax: 2, conc: 125, freq: "OD", author: "ข้อมูลเริ่มต้นจาก PDF" },
+        { name: "Ferrous sulphate (Pediron) 15mg elemental Fe/0.6ml (Treatment)", formulationType: "syrup", doseType: "dose", doseMin: 3, doseMax: 6, conc: 125, freq: "tid", author: "ข้อมูลเริ่มต้นจาก PDF" },
+        { name: "Ibuprofen Syr 100mg/5mL", formulationType: "syrup", doseType: "dose", doseMin: 5, doseMax: 10, conc: 100, freq: "tid", author: "ข้อมูลเริ่มต้นจาก PDF" },
+        { name: "Paracetamol Syr 120mg/5ml", formulationType: "syrup", doseType: "dose", doseMin: 10, doseMax: 15, conc: 120, freq: "q6hr", author: "ข้อมูลเริ่มต้นจาก PDF" },
+        { name: "Salbutamol Syr 2mg/5mL", formulationType: "syrup", doseType: "dose", doseMin: 0.1, doseMax: 0.1, conc: 2, freq: "q6hr", author: "ข้อมูลเริ่มต้นจาก PDF" },
+        { name: "Augmentin (V) (โปรดระบุความเข้มข้น)", formulationType: "inj", doseType: "day", doseMin: 90, doseMax: 90, conc: 0, freq: "q12hr", author: "ข้อมูลเริ่มต้นจากรูปภาพ (ยาฉีด)" },
+        { name: "Cefazolin (V) (โปรดระบุความเข้มข้น)", formulationType: "inj", doseType: "day", doseMin: 50, doseMax: 100, conc: 0, freq: "q6-8hr", author: "ข้อมูลเริ่มต้นจากรูปภาพ (ยาฉีด)" },
+        { name: "Ceftriaxone (V) (โปรดระบุความเข้มข้น)", formulationType: "inj", doseType: "day", doseMin: 50, doseMax: 75, conc: 0, freq: "q12-24hr", author: "ข้อมูลเริ่มต้นจากรูปภาพ (ยาฉีด)" },
+        { name: "Ceftriaxone High Dose (V) (โปรดระบุความเข้มข้น)", formulationType: "inj", doseType: "day", doseMin: 100, doseMax: 100, conc: 0, freq: "q12hr", author: "ข้อมูลเริ่มต้นจากรูปภาพ (ยาฉีด)" },
+        { name: "Cefotaxime (V) (โปรดระบุความเข้มข้น)", formulationType: "inj", doseType: "day", doseMin: 100, doseMax: 300, conc: 0, freq: "q6-8hr", author: "ข้อมูลเริ่มต้นจากรูปภาพ (ยาฉีด)" },
+        { name: "Cefepime (V) (โปรดระบุความเข้มข้น)", formulationType: "inj", doseType: "day", doseMin: 150, doseMax: 150, conc: 0, freq: "q8hr", author: "ข้อมูลเริ่มต้นจากรูปภาพ (ยาฉีด)" },
+        { name: "Piperacillin/Tazobactam (Pip/Tazo) (V) (โปรดระบุความเข้มข้น)", formulationType: "inj", doseType: "day", doseMin: 300, doseMax: 300, conc: 0, freq: "q6-8hr", author: "ข้อมูลเริ่มต้นจากรูปภาพ (ยาฉีด)" },
+        { name: "Meropenem (V) (โปรดระบุความเข้มข้น)", formulationType: "inj", doseType: "day", doseMin: 60, doseMax: 120, conc: 0, freq: "q8hr", author: "ข้อมูลเริ่มต้นจากรูปภาพ (ยาฉีด)" },
+        { name: "Imipenem/Cilastatin (V) (โปรดระบุความเข้มข้น)", formulationType: "inj", doseType: "day", doseMin: 60, doseMax: 100, conc: 0, freq: "q6-8hr", author: "ข้อมูลเริ่มต้นจากรูปภาพ (ยาฉีด)" },
+        { name: "Amikacin (V) (โปรดระบุความเข้มข้น)", formulationType: "inj", doseType: "day", doseMin: 15, doseMax: 15, conc: 0, freq: "q24hr", author: "ข้อมูลเริ่มต้นจากรูปภาพ (ยาฉีด)" },
+        { name: "Gentamicin (V) (โปรดระบุความเข้มข้น)", formulationType: "inj", doseType: "day", doseMin: 5, doseMax: 7, conc: 0, freq: "q24hr", author: "ข้อมูลเริ่มต้นจากรูปภาพ (ยาฉีด)" },
+        { name: "Clindamycin (V) (โปรดระบุความเข้มข้น)", formulationType: "inj", doseType: "day", doseMin: 25, doseMax: 40, conc: 0, freq: "q8hr", author: "ข้อมูลเริ่มต้นจากรูปภาพ (ยาฉีด)" },
+        { name: "Vancomycin (V) (โปรดระบุความเข้มข้น)", formulationType: "inj", doseType: "day", doseMin: 40, doseMax: 60, conc: 0, freq: "q6-8hr", author: "ข้อมูลเริ่มต้นจากรูปภาพ (ยาฉีด)" },
+        { name: "Tigecycline (V) (โปรดระบุความเข้มข้น)", formulationType: "inj", doseType: "day", doseMin: 2.4, doseMax: 2.4, conc: 0, freq: "q12hr", author: "ข้อมูลเริ่มต้นจากรูปภาพ (ยาฉีด)" },
+        { name: "Colistin (V) (Maint.) (โปรดระบุความเข้มข้น)", formulationType: "inj", doseType: "day", doseMin: 5, doseMax: 5, conc: 0, freq: "q12hr", author: "ข้อมูลเริ่มต้นจากรูปภาพ (ยาฉีด)" },
+        { name: "Diazepam (V) (โปรดระบุความเข้มข้น)", formulationType: "inj", doseType: "dose", doseMin: 0.3, doseMax: 0.3, conc: 0, freq: "PRN", author: "ข้อมูลเริ่มต้นจากรูปภาพ (ยาฉีด)" },
+        { name: "Phenytoin (V) (Maint.) (โปรดระบุความเข้มข้น)", formulationType: "inj", doseType: "day", doseMin: 5, doseMax: 10, conc: 0, freq: "BID-TID", author: "ข้อมูลเริ่มต้นจากรูปภาพ (ยาฉีด)" },
+        { name: "Phenobarbital (V) (Maint.) (โปรดระบุความเข้มข้น)", formulationType: "inj", doseType: "day", doseMin: 3, doseMax: 8, conc: 0, freq: "OD-BID", author: "ข้อมูลเริ่มต้นจากรูปภาพ (ยาฉีด)" },
+        { name: "Valproic acid (Depakene) (V) (Maint.) (โปรดระบุความเข้มข้น)", formulationType: "inj", doseType: "day", doseMin: 20, doseMax: 60, conc: 0, freq: "BID-TID", author: "ข้อมูลเริ่มต้นจากรูปภาพ (ยาฉีด)" },
+        { name: "Levetiracetam (Keppra) (V) (Maint.) (โปรดระบุความเข้มข้น)", formulationType: "inj", doseType: "day", doseMin: 20, doseMax: 80, conc: 0, freq: "BID", author: "ข้อมูลเริ่มต้นจากรูปภาพ (ยาฉีด)" }
+    ];
+
+    async function populateInitialDrugs() {
+        if (initialDrugsPopulated || !currentUserId || !drugsCollectionRef) {
+            console.log("Skipping initial drug population: already populated, not authenticated, or drugsCollectionRef is null.");
+            return;
+        }
+        console.log("Attempting to populate initial drugs...");
+        const batch = writeBatch(db);
+        let drugsAddedCount = 0;
+
+        for (const drug of predefinedDrugs) {
+            const q = query(drugsCollectionRef, where("name", "==", drug.name), where("formulationType", "==", drug.formulationType));
+            try {
+                const querySnapshot = await getDocs(q);
+                if (querySnapshot.empty) {
+                    const drugDocument = {
+                        ...drug, 
+                        author: drug.author || "ข้อมูลเริ่มต้น",
+                        createdAt: serverTimestamp(),
+                        addedBy: "system_initial_data"
+                    };
+                    const newDrugRef = doc(collection(db, drugsCollectionPath));
+                    batch.set(newDrugRef, drugDocument);
+                    drugsAddedCount++;
+                    console.log(`Drug "${drug.name}" queued for batch addition.`);
+                } else {
+                    console.log(`Drug "${drug.name}" (${drug.formulationType}) already exists. Skipping.`);
+                }
+            } catch (error) {
+                console.error(`Error checking or queuing drug ${drug.name}:`, error);
+            }
+        }
+
+        if (drugsAddedCount > 0) {
+            try {
+                await batch.commit();
+                console.log(`${drugsAddedCount} initial drugs successfully added in a batch.`);
+                showModal(`${drugsAddedCount} รายการยาเริ่มต้นถูกเพิ่มเข้าระบบแล้วค่ะ!`, 'alert');
+            } catch (error) {
+                console.error("Error committing batch for initial drugs:", error);
+                showModal("เกิดข้อผิดพลาดในการเพิ่มยาเริ่มต้นบางรายการ", 'alert');
+            }
+        } else {
+            console.log("No new initial drugs to add or all predefined drugs already exist.");
+        }
+        initialDrugsPopulated = true;
+    }
+
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        console.log("User is signed in:", user.uid);
+        currentUserId = user.uid;
+        // document.getElementById('userIdDisplay').textContent = currentUserId; // Removed in v2.7
+        loadDrugs();
+        populateInitialDrugs();
+      } else {
+        console.log("User is signed out. Attempting to sign in.");
+        currentUserId = null;
+        initialDrugsPopulated = false; 
+        // document.getElementById('userIdDisplay').textContent = "กำลังเชื่อมต่อ..."; // Removed in v2.7
+        if (initialAuthToken) {
+          signInWithCustomToken(auth, initialAuthToken)
+            .catch((error) => {
+              console.error("Error signing in with custom token:", error);
+              showModal(`อุ๊ย! ต่อระบบไม่ได้: ${error.message}`, 'alert');
+              signInAnonymously(auth).catch(err => {
+                 console.error("Error signing in anonymously after custom token fail:", err);
+                 showModal(`อุ๊ย! ต่อระบบแบบไม่รู้ชื่อก็ไม่ได้: ${err.message}`, 'alert');
+              });
+            });
+        } else {
+          signInAnonymously(auth)
+            .catch((error) => {
+              console.error("Error signing in anonymously:", error);
+              showModal(`อุ๊ย! ต่อระบบแบบไม่รู้ชื่อไม่ได้: ${error.message}`, 'alert');
+            });
+        }
+      }
+    });
+
+    function getFormulationDisplayString(formulationType) {
+        switch (formulationType) {
+            case "syrup": return "ยาน้ำเชื่อม";
+            case "inj": return "ยาฉีด";
+            case "tablet": return "ยาเม็ด";
+            default: return formulationType;
+        }
+    }
+
+    function loadDrugs() {
+      if (!drugsCollectionRef) { 
+        console.error("drugsCollectionRef is null. Cannot load drugs. Firebase might not be initialized."); 
+        loadingIndicator.style.display = 'none';
+        return; 
+      }
+      loadingIndicator.style.display = 'block';
+      drugSelect.innerHTML = '<option value="">-- เลือกยานะคะ --</option>';
+      syrups = {};
+      injectables = {};
+
+      const q = query(drugsCollectionRef);
+      
+      onSnapshot(q, (querySnapshot) => {
+        drugSelect.innerHTML = '<option value="">-- เลือกยานะคะ --</option>';
+        syrups = {};
+        injectables = {};
+        
+        if (querySnapshot.empty) {
+            console.log("ไม่เจอยาในระบบเลยค่ะ");
+            loadingIndicator.style.display = 'none';
+            return;
+        }
+
+        querySnapshot.forEach((docSnap) => {
+          const d = docSnap.data();
+          const docId = docSnap.id;
+          const processedDrug = {
+            id: docId, min: d.doseMin, max: d.doseMax,
+            divide: d.formulationType === 'syrup' ? 3 : (d.freq && (d.freq.toLowerCase().includes('tid') || d.freq.toLowerCase().includes('q8hr') || d.freq.toLowerCase().includes('q6-8hr')) ? 3 : (d.freq && d.freq.toLowerCase().includes('qid')) ? 4 : (d.freq && d.freq.toLowerCase().includes('bid')) ? 2 : 1),
+            freq: d.freq, doseType: d.doseType, conc: d.conc,
+            formulaText: d.doseType === 'day'
+              ? "(น้ำหนัก × ขนาดยา ÷ จำนวนครั้งต่อวัน) ÷ (ความเข้มข้น / ปริมาตรตัวทำละลาย)"
+              : "(น้ำหนัก × ขนาดยา) ÷ (ความเข้มข้น / ปริมาตรตัวทำละลาย)",
+            name: d.name, formulationType: d.formulationType, author: d.author
+          };
+          
+          if (d.formulationType === "syrup") syrups[d.name] = processedDrug;
+          else injectables[d.name] = processedDrug;
+
+          const option = document.createElement("option");
+          option.value = d.name;
+          option.text = `${d.name} (${getFormulationDisplayString(d.formulationType)})`;
+          option.dataset.id = docId;
+          drugSelect.appendChild(option);
+        });
+        loadingIndicator.style.display = 'none';
+        console.log("โหลดรายการยาเรียบร้อยแล้วค่ะ:", syrups, injectables);
+      }, (error) => {
+        console.error("เกิดปัญหาตอนโหลดรายการยา: ", error);
+        showModal(`แง้! โหลดรายการยาไม่ได้: ${error.message}`, 'alert');
+        loadingIndicator.style.display = 'none';
+      });
+    }
+
+    window.addDrug = async function() {
+      if (!drugsCollectionRef || !currentUserId) {
+        showModal("เพิ่มยาไม่ได้จ้า: ระบบยังไม่พร้อม หรือยังไม่ได้เข้าระบบ", 'alert');
+        return;
+      }
+      const name = document.getElementById("newName").value.trim();
+      const formulationType = document.getElementById("newFormulationType").value;
+      const doseType = document.getElementById("newDoseType").value;
+      const doseMin = parseFloat(document.getElementById("doseMin").value);
+      const doseMax = parseFloat(document.getElementById("doseMax").value);
+      const conc = parseFloat(document.getElementById("conc").value); 
+      const freq = document.getElementById("freq").value.trim();
+      const author = document.getElementById("authorNameInput").value.trim() || "ไม่ระบุชื่อ";
+
+      if (!name || isNaN(doseMin) || isNaN(doseMax) || !freq || isNaN(conc) || !formulationType || !doseType) {
+        showModal("กรอกข้อมูลยาให้ครบถ้วน ถูกต้องด้วยน้า", 'alert'); return;
+      }
+      if (doseMin < 0 || doseMax < 0 || conc <= 0) {
+        showModal("ขนาดยาต้องไม่ติดลบ และความเข้มข้นต้องมากกว่า 0 น้า", 'alert'); return;
+      }
+      if (doseMin > doseMax) {
+        showModal("ขนาดยาต่ำสุดต้องไม่เยอะกว่าขนาดสูงสุดสิคะ", 'alert'); return;
+      }
+
+      const q = query(drugsCollectionRef, where("name", "==", name), where("formulationType", "==", formulationType));
+      try {
+        const querySnapshot = await getDocs(q);
+        if (!querySnapshot.empty) {
+          showModal(`ยา "${name}" (${getFormulationDisplayString(formulationType)}) นี้มีในระบบแล้วค่ะ ลองชื่ออื่นหรือตรวจสอบความแรงนะคะ`, 'alert'); return;
+        }
+      } catch (error) {
+        console.error("Error checking for duplicate drug:", error);
+        showModal(`อุ๊ย! เช็คชื่อยาซ้ำไม่ได้: ${error.message}`, 'alert'); return;
+      }
+      
+      const drugDocument = {
+        name, formulationType, doseType, doseMin, doseMax, conc, freq, author,
+        createdAt: serverTimestamp(), addedBy: currentUserId
+      };
+
+      try {
+        const docRef = await addDoc(drugsCollectionRef, drugDocument);
+        console.log("เพิ่มยา ID นี้แล้ว: ", docRef.id);
+        showModal(`เพิ่มยา "${name}" โดย ${author} เรียบร้อยแล้วค่ะ! น่ารักฝุดๆ`, 'alert');
+        document.getElementById("newName").value = ""; document.getElementById("doseMin").value = "";
+        document.getElementById("doseMax").value = ""; document.getElementById("conc").value = "";
+        document.getElementById("freq").value = "";
+      } catch (error) {
+        console.error("Error adding document: ", error);
+        showModal(`แง้! เพิ่มยาไม่ได้: ${error.message}`, 'alert');
+      }
+    }
+
+    window.removeSelectedDrug = async function() {
+      if (!drugsCollectionRef) { console.error("drugsCollectionRef is null. Cannot remove drug."); return; }
+      const selectedOption = drugSelect.options[drugSelect.selectedIndex];
+      if (!selectedOption || !selectedOption.value) {
+        showModal("เลือกยาที่อยากลบจากรายการข้างบนก่อนนะคะ", 'alert'); return;
+      }
+      const drugNameToDelete = selectedOption.value;
+      const drugIdToDelete = selectedOption.dataset.id;
+
+      if (!drugIdToDelete) {
+        showModal("อุ๊ย! ไม่เจอ ID ยาที่เลือก ลบไม่ได้จ้า (อาจจะยังไม่ได้เซฟ?)", 'alert'); return;
+      }
+      
+      showModal(`แน่ใจน้าว่าจะลบยา "${drugNameToDelete}"? ลบแล้วหายเลยน้า`, 'confirm', {
+          confirmCallback: async () => {
+            try {
+              await deleteDoc(doc(db, drugsCollectionPath, drugIdToDelete));
+              console.log("ลบยาแล้ว: ", drugNameToDelete);
+              showModal(`ลบยา "${drugNameToDelete}" เรียบร้อยแล้วค่ะ บ๊ายบาย~`, 'alert');
+              document.getElementById("output").innerHTML = '<p style="text-align:center; color:#DB7093; padding-top:20px;">กรอกน้ำหนักน้องแล้วเลือกยาเลยจ้า</p>';
+            } catch (error) {
+              console.error("Error deleting drug: ", error);
+              showModal(`แง้! ลบยาไม่ได้: ${error.message}`, 'alert');
+            }
+          }
+      });
+    }
+
+    window.resetDrugs = function() {
+       if (!drugsCollectionRef) { console.error("drugsCollectionRef is null. Cannot reset drugs."); return; }
+       showModal("แน่ใจจริงๆ เหรอคะว่าจะล้างยาทั้งหมด? มันเอากลับมาไม่ได้น้าาา", 'confirm', {
+            confirmCallback: async () => {
+                loadingIndicator.style.display = 'block';
+                loadingIndicator.textContent = 'กำลังล้างยาทั้งหมด... แป๊บนึงน้า';
+                try {
+                    const querySnapshot = await getDocs(drugsCollectionRef);
+                    if (querySnapshot.empty) {
+                        showModal("ไม่มียาให้ล้างเลยค่ะ ว่างเปล่า~", "alert");
+                        loadingIndicator.style.display = 'none';
+                        loadingIndicator.textContent = 'รอแป๊บนึงน้า กำลังโหลดรายการยา...';
+                        return;
+                    }
+                    const batch = writeBatch(db);
+                    querySnapshot.forEach((docSnap) => {
+                        batch.delete(doc(db, drugsCollectionPath, docSnap.id));
+                    });
+                    await batch.commit();
+                    console.log("ล้างยาทั้งหมดจาก Firestore แล้วค่ะ");
+                    showModal("ล้างยาทั้งหมดเรียบร้อยแล้วค่ะ! สะอาดเอี่ยม!", 'alert');
+                } catch (error) {
+                    console.error("Error resetting drugs: ", error);
+                    showModal(`แง้! ล้างยาทั้งหมดไม่ได้: ${error.message}`, 'alert');
+                } finally {
+                    loadingIndicator.style.display = 'none';
+                    loadingIndicator.textContent = 'รอแป๊บนึงน้า กำลังโหลดรายการยา...';
+                }
+            }
+       });
+    }
+
+    window.calculate = function() {
+      if (!drugsCollectionRef) { 
+          showModal("ระบบฐานข้อมูลยังไม่พร้อมใช้งานค่ะ กรุณาลองอีกครั้งภายหลัง หรือติดต่อผู้ดูแล", "alert");
+          return;
+      }
+      const weight = parseFloat(document.getElementById("weight").value);
+      const drugName = drugSelect.value;
+
+      if (isNaN(weight) || weight <= 0) {
+        showModal("กรอกน้ำหนักน้องเป็นตัวเลขที่มากกว่า 0 ด้วยน้า", 'alert'); return;
+      }
+      if (!drugName) {
+        showModal("เลือกยาให้น้องก่อนนะคะ", 'alert'); return;
+      }
+
+      let data = syrups[drugName] || injectables[drugName]; 
+      if (!data) {
+        showModal("เอ๊ะ! ไม่เจอยานี้ หรือยังโหลดไม่เสร็จ ลองอีกทีน้า", 'alert'); return;
+      }
+
+      const minTotalDosePerTimeOrDay = weight * data.min;
+      const maxTotalDosePerTimeOrDay = weight * data.max;
+      
+      let minPerDoseMg, maxPerDoseMg;
+      let dosesPerDay = data.divide;
+
+      if (data.doseType === "day") {
+        minPerDoseMg = minTotalDosePerTimeOrDay / dosesPerDay;
+        maxPerDoseMg = maxTotalDosePerTimeOrDay / dosesPerDay;
+      } else { 
+        minPerDoseMg = minTotalDosePerTimeOrDay;
+        maxPerDoseMg = maxTotalDosePerTimeOrDay;
+      }
+
+      let calculatedAmountMin = 0, calculatedAmountMax = 0;
+      let roundedAmountMin = 0, roundedAmountMax = 0;
+      let tspMin = 0, tspMax = 0;
+      let unit = "หน่วย"; 
+      let secondaryUnit = "";
+      let doseResultText = "";
+      let concentrationNote = "";
+
+
+      if (data.formulationType === "tablet") {
+        if (data.conc <= 0) {
+             showModal(`ความเข้มข้นยา ${data.name} (${data.conc} mg/เม็ด) ไม่ถูกน้า หรือยังไม่ได้ระบุ`, 'alert'); return;
+        }
+        calculatedAmountMin = minPerDoseMg / data.conc;
+        calculatedAmountMax = maxPerDoseMg / data.conc;
+        
+        roundedAmountMin = Math.round(calculatedAmountMin * 4) / 4;
+        roundedAmountMax = Math.round(calculatedAmountMax * 4) / 4;
+        if (roundedAmountMax < roundedAmountMin && calculatedAmountMax >= calculatedAmountMin) roundedAmountMax = roundedAmountMin;
+
+        unit = "เม็ด"; secondaryUnit = "";
+        doseResultText = `<p><strong>ให้น้องประมาณ:</strong> ${roundedAmountMin} - ${roundedAmountMax} ${unit}</p>`;
+        concentrationNote = `(ความเข้มข้น: ${data.conc} mg/เม็ด)`;
+
+      } else if (data.formulationType === "syrup") {
+        if (data.conc <= 0) {
+             showModal(`ความเข้มข้นยา ${data.name} (${data.conc} mg/5mL) ไม่ถูกน้า หรือยังไม่ได้ระบุ`, 'alert'); return;
+        }
+        calculatedAmountMin = minPerDoseMg / (data.conc / 5); 
+        calculatedAmountMax = maxPerDoseMg / (data.conc / 5);
+
+        roundedAmountMin = Math.round(calculatedAmountMin * 2) / 2;
+        roundedAmountMax = Math.round(calculatedAmountMax * 2) / 2;
+        if (roundedAmountMax < roundedAmountMin && calculatedAmountMax >= calculatedAmountMin) roundedAmountMax = roundedAmountMin;
+
+        let calculatedTspMin = roundedAmountMin / 5;
+        let calculatedTspMax = roundedAmountMax / 5;
+        tspMin = Math.round(calculatedTspMin * 4) / 4;
+        tspMax = Math.round(calculatedTspMax * 4) / 4;
+        if (tspMax < tspMin && calculatedTspMax >= calculatedTspMin) tspMax = tspMin;
+        
+        unit = "mL"; secondaryUnit = "ช้อนชา";
+        doseResultText = `<p><strong>ให้น้องประมาณ:</strong> ${roundedAmountMin} - ${roundedAmountMax} ${unit} ${secondaryUnit ? `(${tspMin} - ${tspMax} ${secondaryUnit})` : ''}</p>`;
+        concentrationNote = `(ความเข้มข้น: ${data.conc} mg/5mL)`;
+
+      } else if (data.formulationType === "inj") {
+        if (data.conc <= 0) {
+            doseResultText = `<p style="color: red;"><strong>ปริมาณ (mL):</strong> ไม่สามารถคำนวณได้ กรุณาระบุความเข้มข้น (mg/mL) ของยาฉีดนี้ก่อน</p>`;
+            concentrationNote = `(ความเข้มข้น: ยังไม่ได้ระบุ mg/mL)`;
+        } else {
+            calculatedAmountMin = minPerDoseMg / data.conc; 
+            calculatedAmountMax = maxPerDoseMg / data.conc;
+
+            roundedAmountMin = Math.round(calculatedAmountMin * 100) / 100; 
+            roundedAmountMax = Math.round(calculatedAmountMax * 100) / 100;
+            if (roundedAmountMax < roundedAmountMin && calculatedAmountMax >= calculatedAmountMin) roundedAmountMax = roundedAmountMin;
+            
+            unit = "mL"; secondaryUnit = ""; 
+            doseResultText = `<p><strong>ให้น้องประมาณ:</strong> ${roundedAmountMin} - ${roundedAmountMax} ${unit}</p>`;
+            concentrationNote = `(ความเข้มข้น: ${data.conc} mg/mL)`;
+        }
+      }
+      
+      const outputDiv = document.getElementById("output");
+      outputDiv.innerHTML = `
+        <h3>ผลการคำนวณยาให้น้อง 🧸</h3>
+        <p><strong>ชื่อยา:</strong> ${data.name} (${getFormulationDisplayString(data.formulationType)})</p>
+        <p><strong>น้ำหนักน้อง:</strong> ${weight} กก.</p>
+        <p><strong>ช่วงขนาดยาที่แนะนำ:</strong> ${data.min} - ${data.max} mg/kg/${data.doseType}</p>
+        <p><strong>ความถี่ที่แนะนำ:</strong> ${data.freq}</p>
+        <p><strong>ขนาดยาต่อครั้ง (คำนวณ):</strong> ${Math.round(minPerDoseMg * 100) / 100} - ${Math.round(maxPerDoseMg * 100) / 100} mg</p>
+        ${doseResultText}
+        <div class="formula">
+            ${data.formulationType === 'syrup' ? `สูตรที่ใช้ (ยาน้ำ): (น้ำหนัก × ขนาดยาต่อครั้ง) ÷ (${data.conc}mg ÷ 5mL)` : ''}
+            ${data.formulationType === 'tablet' ? `สูตรที่ใช้ (ยาเม็ด): (ขนาดยาต่อครั้ง mg) ÷ (${data.conc}mg/เม็ด)` : ''}
+            ${data.formulationType === 'inj' ? `สูตรที่ใช้ (ยาฉีด): (ขนาดยาต่อครั้ง mg) ÷ (${data.conc > 0 ? data.conc + 'mg/mL' : 'ความเข้มข้นที่ระบุ'})` : ''}
+            <br/>หมายเหตุ: ${concentrationNote}
+        </div>
+      `;
+    }
+    
+    window.toggleStaffForm = function() {
+        if (!drugsCollectionRef) { 
+            showModal("ระบบฐานข้อมูลยังไม่พร้อมใช้งานค่ะ กรุณาลองอีกครั้งภายหลัง หรือติดต่อผู้ดูแล", "alert");
+            return;
+        }
+        const staffForm = document.getElementById('staffForm');
+        if (staffForm.style.display === 'block') {
+            staffForm.style.display = 'none';
+        } else {
+            showModal(
+                "กรุณาใส่รหัสลับของคุณหมอ/เภสัช:", 'confirm',
+                {
+                    requiresInput: true, inputType: 'password', inputPlaceholder: 'รหัสลับจ้า',
+                    confirmCallback: (enteredPassword) => {
+                        if (enteredPassword === "69") {
+                            staffForm.style.display = 'block';
+                            hideModal(); 
+                        } else if (enteredPassword !== null) { 
+                            hideModal(); 
+                            setTimeout(() => showModal("อุ๊ปส์! รหัสลับไม่ถูกน้า ลองใหม่ค่ะ", 'alert'), 10); 
+                        } else { 
+                            hideModal(); 
+                        }
+                    }
+                }
+            );
+        }
+    }
+
+    if (!drugsCollectionRef) { // Check after all script setup
+        console.warn("Firebase is not initialized or drugsCollectionRef is null. Some app features might be disabled or not work correctly.");
+    }
+
+  </script>
+</body>
+</html>

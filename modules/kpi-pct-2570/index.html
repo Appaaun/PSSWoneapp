@@ -1,0 +1,777 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>KPI PCT ปีงบ 2570</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Noto+Serif+Thai:wght@600&display=swap">
+<style>
+/* Layout: sticky masthead + tabs, one filter row, content in a 1180px column. Status colour is the only loud colour; teal accent is for chrome. */
+:root{
+  --bg:#f4f6f5; --surface:#ffffff; --surface2:#eef2f0; --ink:#14211f; --ink2:#4a5b57; --ink3:#7a8a86;
+  --line:#dce3e0; --accent:#0f6b62; --accent-ink:#ffffff; --accent-soft:#dcefeb;
+  --good:#1d7f48; --good-bg:#dff3e7; --bad:#b4281c; --bad-bg:#fbe3df; --miss:#8a6a0f; --miss-bg:#f7edcf;
+  --none:#5d6e6a; --none-bg:#e6ebe9; --grid:#e3e9e6; --line-green:#06a94d;
+  --font:"IBM Plex Sans Thai","Noto Sans Thai",system-ui,sans-serif; --display:"Noto Serif Thai","IBM Plex Sans Thai",serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0f1715; --surface:#172220; --surface2:#1d2b28; --ink:#e6eeec; --ink2:#a5b6b1; --ink3:#7b8d88;
+  --line:#2a3b37; --accent:#4fc4b4; --accent-ink:#062a25; --accent-soft:#1b3a35;
+  --good:#5fd08b; --good-bg:#17382a; --bad:#ff8d80; --bad-bg:#43211d; --miss:#e9c25a; --miss-bg:#3b3015;
+  --none:#9db0ab; --none-bg:#25332f; --grid:#243430; color-scheme:dark}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:14px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 40px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+.wrap{max-width:1180px;margin:0 auto}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);padding-block:14px 0;border-bottom:1px solid var(--line)}
+.titlebar{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:flex-end;justify-content:space-between}
+h1{font-family:var(--display);font-size:22px;line-height:1.25;margin:0;text-wrap:balance;font-weight:600}
+.sub{color:var(--ink2);font-size:13px;margin-top:2px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.live{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;color:var(--ink2);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px 11px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--ink3)}
+.live.on .dot{background:var(--good);animation:pulse 2s infinite}
+.live.err .dot{background:var(--bad)}
+@keyframes pulse{50%{opacity:.45}}
+@media (prefers-reduced-motion:reduce){.live.on .dot{animation:none}}
+nav.tabs{display:flex;gap:2px;margin-top:10px;overflow-x:auto}
+nav.tabs button{background:none;border:0;border-bottom:3px solid transparent;padding:9px 14px;color:var(--ink2);font-weight:500;white-space:nowrap}
+nav.tabs button[aria-selected="true"]{color:var(--accent);border-bottom-color:var(--accent)}
+.banner{margin-top:12px;padding:9px 12px;border-radius:8px;background:var(--miss-bg);color:var(--ink);font-size:13px;border:1px solid var(--line)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-block:14px 6px;align-items:center}
+.filters select,.filters input{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:7px 10px;min-width:0;max-width:100%}
+.filters input[type=search]{flex:1 1 180px}
+.months{display:flex;gap:6px;overflow-x:auto;padding-block:8px 4px;margin-top:6px}
+.months button{flex:0 0 auto;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:6px 11px;color:var(--ink2);font-variant-numeric:tabular-nums;position:relative}
+.months button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:600}
+.months button.now::after{content:"";position:absolute;top:4px;right:4px;width:5px;height:5px;border-radius:50%;background:currentColor}
+.sec{margin-top:22px}
+.sec>h2{font-size:15px;margin:0 0 10px;font-weight:600;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.sec>h2 small{font-weight:400;color:var(--ink3);font-size:12.5px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.fig{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-width:0}
+.fig .l{color:var(--ink2);font-size:12.5px}
+.fig .n{font-size:30px;font-weight:600;line-height:1.15;font-variant-numeric:tabular-nums}
+.fig .n small{font-size:14px;font-weight:500;color:var(--ink3)}
+.fig.good .n{color:var(--good)}.fig.bad .n{color:var(--bad)}.fig.miss .n{color:var(--miss)}
+.stack{display:flex;gap:2px;height:14px;margin-top:12px;border-radius:4px;overflow:hidden}
+.stack i{display:block;min-width:0}
+.c-pass{background:var(--good)}.c-fail{background:var(--bad)}.c-miss{background:var(--miss)}.c-none{background:var(--none)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:var(--ink2);margin-top:10px}
+.legend span{display:inline-flex;gap:6px;align-items:center}
+.legend b{width:10px;height:10px;border-radius:2px;display:inline-block}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media (max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+.bars{display:grid;gap:10px}
+.bar{display:grid;grid-template-columns:54px minmax(0,1fr) 64px;gap:10px;align-items:center}
+.bar .k{font-weight:600;font-size:13px}
+.bar .v{text-align:right;color:var(--ink2);font-size:12.5px;font-variant-numeric:tabular-nums}
+.bar .stack{margin:0;height:16px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:500;color:var(--ink2);font-size:12.5px;white-space:nowrap}
+td.num,th.num{text-align:right}
+tr.click{cursor:pointer}tr.click:hover td{background:var(--surface2)}
+.pill{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:500;white-space:nowrap}
+.pill.pass{background:var(--good-bg);color:var(--good)}.pill.fail{background:var(--bad-bg);color:var(--bad)}
+.pill.miss{background:var(--miss-bg);color:var(--miss)}.pill.none{background:var(--none-bg);color:var(--none)}.pill.na{color:var(--ink3)}
+.list{display:grid;max-height:380px;overflow:auto}
+.list .it{padding:9px 2px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px}
+.list .it .nm{min-width:0;overflow-wrap:anywhere}
+.list .it .mt{color:var(--ink3);font-size:12.5px;grid-column:1}
+.empty{color:var(--ink3);padding:18px 4px;text-align:center}
+.btn{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:6px 12px}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:500}
+.btn:hover{border-color:var(--accent)}
+.btn:disabled{opacity:.6;cursor:default}
+body.out .tools, body.out nav.tabs, body.out #months, body.out .filters, body.out #view, body.out .foot, body.out #banner{display:none!important}
+body:not(.out) #loginView{display:none}
+#loginView{max-width:420px;margin:40px auto 0}
+#loginView form{display:grid;gap:12px}
+#loginView label,.form label{display:grid;gap:4px;font-size:12.5px;color:var(--ink2)}
+#loginView input,.form input,.form select{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 10px;width:100%}
+#loginView h2{font-size:17px;margin:0}
+#loginView p{margin:0;color:var(--ink2);font-size:13px}
+.msg{font-size:12.5px;color:var(--bad)}
+.ok-msg{font-size:12.5px;color:var(--good)}
+.usermenu{position:relative}
+.usermenu summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:12.5px}
+.usermenu summary::-webkit-details-marker{display:none}
+.usermenu .menu{position:absolute;right:0;top:calc(100% + 6px);z-index:40;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:6px;display:grid;min-width:180px;box-shadow:0 8px 24px rgba(0,0,0,.12)}
+.usermenu .menu button{background:none;border:0;text-align:left;padding:8px 10px;border-radius:6px}
+.usermenu .menu button:hover{background:var(--surface2)}
+.role{font-size:11px;font-weight:600;border-radius:999px;padding:1px 8px;background:var(--accent-soft);color:var(--accent)}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;align-items:end}
+.form .wide{grid-column:1/-1}
+.form .acts{display:flex;gap:8px;flex-wrap:wrap;grid-column:1/-1}
+.role.warn{background:var(--miss-bg);color:var(--miss)}
+.hint{font-size:12.5px;color:var(--ink2);margin:10px 0 0}
+.share{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;justify-content:space-between;margin-top:10px}
+.share .txt{min-width:0;flex:1 1 260px}
+.share .txt b{display:block;font-size:14px}
+.share .txt span{color:var(--ink2);font-size:12.5px}
+.share .acts{display:flex;gap:8px;flex-wrap:wrap}
+.btn.line{background:var(--line-green);border-color:var(--line-green);color:#fff;font-weight:600;text-decoration:none;display:inline-flex;align-items:center}
+.btn.line:hover{filter:brightness(.95)}
+.share details{flex-basis:100%;font-size:12.5px;color:var(--ink2)}
+.share summary{cursor:pointer;width:max-content}
+.share pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:8px 0 0;font:inherit;font-size:13px;color:var(--ink);max-height:280px;overflow:auto}
+.link{background:none;border:0;color:var(--accent);padding:0;text-decoration:underline;text-underline-offset:3px}
+.unlock{display:flex;flex-wrap:wrap;gap:10px;align-items:end;background:var(--accent-soft);border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:14px}
+.unlock label{display:grid;gap:4px;font-size:12.5px;color:var(--ink2);flex:1 1 160px}
+.unlock input{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:7px 10px;width:100%}
+.unlock .msg{flex-basis:100%;font-size:12.5px;color:var(--bad)}
+.unlock .hint{flex-basis:100%;font-size:12.5px;color:var(--ink2);margin:0}
+.who{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px;font-size:13px;color:var(--ink2)}
+.grp{margin-top:18px;font-weight:600;font-size:13px;color:var(--accent)}
+.act{margin:10px 0 4px;color:var(--ink2);font-size:12.5px;overflow-wrap:anywhere;padding-left:10px;border-left:3px solid var(--line)}
+.rowk{display:grid;grid-template-columns:minmax(0,1fr) 120px 150px 112px 36px;gap:8px 12px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:6px}
+.rowk .nm{min-width:0;overflow-wrap:anywhere}
+.rowk .ow{color:var(--ink3);font-size:12px}
+.rowk .tg{font-size:12.5px;color:var(--ink2)}
+.rowk .in{display:flex;align-items:center;gap:6px}
+.rowk input[type=number],.rowk select{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 8px;text-align:right;font-variant-numeric:tabular-nums}
+.rowk select{text-align:left}
+.rowk input:disabled,.rowk select:disabled{opacity:.55}
+.rowk .u{color:var(--ink3);font-size:12.5px;white-space:nowrap}
+.rowk .more{background:none;border:1px solid var(--line);border-radius:8px;width:34px;height:32px;color:var(--ink2)}
+.detail{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.detail label{display:grid;gap:4px;font-size:12.5px;color:var(--ink2)}
+.detail input,.detail textarea{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 8px;width:100%}
+.detail .wide{grid-column:1/-1}
+.detail .meta{grid-column:1/-1;color:var(--ink3);font-size:12px}
+@media (max-width:760px){.rowk{grid-template-columns:minmax(0,1fr) 112px}.rowk .tg,.rowk .in{grid-column:1}.rowk .st{grid-column:2;grid-row:1/3;justify-self:end}.rowk .more{grid-column:2;grid-row:3;justify-self:end}}
+.mx{min-width:980px}
+.mx th,.mx td{padding:6px 8px;font-size:12.5px}
+.mx td.nm{min-width:260px;max-width:340px;position:sticky;left:0;background:var(--surface);z-index:1;overflow-wrap:anywhere}
+.mx th.nm{position:sticky;left:0;background:var(--surface);z-index:2}
+.mx tr.g td{background:var(--surface2);font-weight:600;color:var(--accent)}
+.cell{display:inline-block;min-width:44px;text-align:center;border-radius:6px;padding:2px 6px}
+.cell.pass{background:var(--good-bg);color:var(--good)}.cell.fail{background:var(--bad-bg);color:var(--bad)}
+.cell.miss{background:var(--miss-bg);color:var(--miss)}.cell.none{background:var(--none-bg);color:var(--none)}.cell.na{color:var(--ink3)}
+svg text{fill:var(--ink2);font-family:var(--font)}
+.tip{position:fixed;z-index:50;background:var(--ink);color:var(--bg);padding:5px 9px;border-radius:6px;font-size:12px;pointer-events:none;max-width:260px}
+.foot{margin-top:28px;color:var(--ink3);font-size:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="titlebar">
+    <div>
+      <h1>KPI ทีม PCT ปีงบประมาณ 2570</h1>
+      <div class="sub">โรงพยาบาลโพธิ์ศรีสุวรรณ · ตุลาคม 2569 – กันยายน 2570 · <span id="count"></span></div>
+    </div>
+    <div class="tools">
+      <button class="btn primary" id="xl">ดาวน์โหลด Excel</button>
+      <details class="usermenu" id="userMenu"><summary id="whoami"></summary><div class="menu">
+        <button type="button" id="goAccount">เปลี่ยนรหัสผ่าน</button>
+        <button type="button" id="logoutBtn">ออกจากระบบ</button></div></details>
+      <div class="live" id="live"><span class="dot"></span><span id="livetxt">กำลังโหลดข้อมูล…</span></div>
+    </div>
+  </div>
+  <nav class="tabs" role="tablist" id="tabs">
+    <button role="tab" data-tab="dash" aria-selected="true">Dashboard</button>
+    <button role="tab" data-tab="entry" aria-selected="false">กรอกข้อมูล</button>
+    <button role="tab" data-tab="matrix" aria-selected="false">ตารางรายปี</button>
+    <button role="tab" data-tab="users" aria-selected="false" id="tabUsers" hidden>ผู้ใช้</button>
+  </nav>
+</header>
+
+<section id="loginView" class="panel">
+  <form id="loginForm" autocomplete="on">
+    <h2>เข้าสู่ระบบ</h2>
+    <p>ชื่อผู้ใช้คือชื่อจริงของคุณ ไม่ต้องใส่คำนำหน้า · รหัสผ่านเริ่มต้น 1234</p>
+    <label>ชื่อผู้ใช้<input id="lgUser" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="เช่น ณัฐฐา" required></label>
+    <label>รหัสผ่าน<input id="lgPass" type="password" autocomplete="current-password" required></label>
+    <button class="btn primary" id="lgBtn" type="submit">เข้าสู่ระบบ</button>
+    <div class="msg" id="lgMsg" role="alert"></div>
+  </form>
+</section>
+<div id="banner"></div>
+<div class="months" id="months" role="group" aria-label="เลือกเดือน"></div>
+<div class="filters">
+  <select id="fOwner" aria-label="ผู้รับผิดชอบ"></select>
+  <select id="fTopic" aria-label="หัวข้อ"></select>
+  <input id="fQ" type="search" placeholder="ค้นหาตัวชี้วัด…" aria-label="ค้นหาตัวชี้วัด">
+  <select id="fStat" aria-label="สถานะ">
+    <option value="all">ทุกสถานะ</option><option value="miss">ยังไม่กรอก</option>
+    <option value="fail">ไม่ผ่านเป้า</option><option value="pass">ผ่านเป้า</option>
+  </select>
+</div>
+<main id="view"></main>
+<div class="foot">ข้อมูลเก็บใน Google Sheet ของทีม PCT · หน้านี้ดึงข้อมูลใหม่ทุก 15 วินาที</div>
+</div>
+<div class="tip" id="tip" hidden></div>
+<noscript>หน้านี้ต้องเปิด JavaScript</noscript>
+
+<script src="config.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script>
+const K = [{"t": "III-1", "item": "63,64", "act": "การพัฒนาระบบคัดแยกประเภทผู้ป่วยทั่วไปและผู้ป่วยกลุ่มดื้อยาที่มาติดตามอาการตามนัด เช่นผู้ป่วยติดเชื้อดื้อยา pneumonia MDR TB ทำสัญลักษณ์เป็นสติกเกอร์สีติดที่บัตรนัดและระบบ Alert ในระบบ Himpro เพื่อจัดแยกโซน (สีแดง=MDR , สีเหลือง=TB)", "name": "ผู้ป่วยโรคติดต่อได้อยู่ในบริเวณ Zoning ที่จัดไว้", "unit": "pct", "op": ">=", "val": 100, "freq": "m", "owners": ["นางประพัฒน์สร พิมพ์ณุวงศ์"], "id": "q001"}, {"t": "III-1", "item": "63,64", "act": "การพัฒนาระบบคัดแยกประเภทผู้ป่วยทั่วไปและผู้ป่วยกลุ่มดื้อยาที่มาติดตามอาการตามนัด เช่นผู้ป่วยติดเชื้อดื้อยา pneumonia MDR TB ทำสัญลักษณ์เป็นสติกเกอร์สีติดที่บัตรนัดและระบบ Alert ในระบบ Himpro เพื่อจัดแยกโซน (สีแดง=MDR , สีเหลือง=TB)", "name": "การติดเชื้อดื้อยาหรือโรคติดต่อในโรงพยาบาล (ผู้ป่วยที่ OPD)", "unit": "pct", "op": "<=", "val": 0, "freq": "m", "owners": ["นางประพัฒน์สร พิมพ์ณุวงศ์"], "id": "q002"}, {"t": "III-1", "item": "63,64", "act": "การพัฒนาระบบการคัดแยกผู้ป่วย Triage และ Fast track ของโรงพยาบาล (Sepsis /Stroke FAST Track/ STEMI และจิตเวชก้าวร้าว)", "name": "under Triage", "unit": "pct", "op": "<", "val": 5, "freq": "m", "owners": ["นางสาวพูลสุข นิลกิจ"], "id": "q003"}, {"t": "III-1", "item": "63,64", "act": "การพัฒนาระบบการคัดแยกผู้ป่วย Triage และ Fast track ของโรงพยาบาล (Sepsis /Stroke FAST Track/ STEMI และจิตเวชก้าวร้าว)", "name": "over triage ในกลุ่มโรคทั่วไป", "unit": "pct", "op": "<", "val": 15, "freq": "m", "owners": ["นางสาวพูลสุข นิลกิจ"], "id": "q004"}, {"t": "III-1", "item": "63,64", "act": "การพัฒนาระบบการคัดแยกผู้ป่วย Triage และ Fast track ของโรงพยาบาล (Sepsis /Stroke FAST Track/ STEMI และจิตเวชก้าวร้าว)", "name": "อัตราการ triage ของกลุ่มโรคเป้าหมาย (Fast track)", "unit": "pct", "op": ">=", "val": 100, "freq": "m", "owners": ["นางสาวพูลสุข นิลกิจ"], "id": "q005"}, {"t": "III-1", "item": "63,64", "act": "พัฒนาระบบรับข้อเสนอแนะของผู้รับบริการ เช่น Qr code แล้วนำมาวิเคราะห์และพัฒนารูปแบบการให้บริการโดยทีม PCT และงานประกันสุขภาพ เช่น ระบบการจองคิว", "name": "อุปสรรคในการเข้าถึงบริการได้รับการแก้ไข (ข้อร้องเรียน)", "unit": "pct", "op": ">=", "val": 100, "freq": "m", "owners": ["นางเมษาวดี จุลเหลา"], "id": "q006"}, {"t": "III-1", "item": "63,64", "act": "พัฒนาระบบรับข้อเสนอแนะของผู้รับบริการ เช่น Qr code แล้วนำมาวิเคราะห์และพัฒนารูปแบบการให้บริการโดยทีม PCT และงานประกันสุขภาพ เช่น ระบบการจองคิว", "name": "อัตราความพึงพอใจต่อการเข้ารับบริการของโรงพยาบาลโพธิ์ศรีสุวรรณ", "unit": "pct", "op": ">", "val": 80, "freq": "m", "owners": ["นางประพัฒน์สร พิมพ์ณุวงศ์"], "id": "q007"}, {"t": "III-1", "item": "63,64", "act": "พัฒนาระบบการให้บริการสำหรับผู้ป่วยกลุ่มเปราะบาง โดยการประสานผ่านภาคีเครือข่ายชุมชน เช่น การทำ Telemedicine Homeward", "name": "อัตราการเพิ่มขึ้นของจำนวนเข้ารับการบริการแบบ Telemedicine ในพื้นที่ ที่มีอัตราการรับบริการต่ำ", "unit": "pct", "op": ">=", "val": 5, "freq": "m", "owners": ["นางประพัฒน์สร พิมพ์ณุวงศ์"], "id": "q008"}, {"t": "III-1", "item": "63,64", "act": "การพัฒนาระบบ Accessibility Map ของกลุ่มเปราะบาง เช่น ผู้ป่วยมีปัญหาเรื่องการเดินทาง เศรษฐานะ NCDs เพื่อเพิ่มการเข้าถึงการรับบริการ โดยจัดทำ Telemedicine และ Health rider หรือจัดให้มีการเยี่ยมบ้าน", "name": "อัตราการเพิ่มขึ้นของจำนวนเข้ารับการบริการแบบ Telemedicine ในพื้นที่ ที่มีอัตราการรับบริการต่ำ", "unit": "pct", "op": ">=", "val": 5, "freq": "m", "owners": ["นางประพัฒน์สร พิมพ์ณุวงศ์"], "id": "q009"}, {"t": "III-2", "item": "65,66", "act": "การพัฒนาระบบการทบทวนเวชระเบียนในกรณีผู้ป่วยที่ได้รับการส่งต่อหรือเสียชีวิตภายใน 24 ชั่วโมงโดยไม่ได้วางแผน หลังรับเข้ารักษาในตึกผู้ป่วยในทุกรายเพื่อค้นหาความคลาดเคลื่อนในการวินิจฉัยและนำไปปรับปรุงแนวทางการดูแล", "name": "ร้อยละของผู้ป่วยที่ได้รับการส่งต่อ โดยไม่ได้วางแผนหลังรับเข้ารักษาในตึกผู้ป่วยในได้รับการทบทวน", "unit": "pct", "op": ">=", "val": 100, "freq": "m", "owners": ["นางสาวณัฐฐา สุขใจ"], "id": "q010"}, {"t": "III-2", "item": "65,66", "act": "การพัฒนาระบบการทบทวนเวชระเบียนในกรณีผู้ป่วยที่ได้รับการส่งต่อหรือเสียชีวิตภายใน 24 ชั่วโมงโดยไม่ได้วางแผน หลังรับเข้ารักษาในตึกผู้ป่วยในทุกรายเพื่อค้นหาความคลาดเคลื่อนในการวินิจฉัยและนำไปปรับปรุงแนวทางการดูแล", "name": "ร้อยละของผู้ป่วยที่เสียชีวิตภายใน 24 ชั่วโมง โดยไม่ได้วางแผนหลังรับเข้ารักษาในตึกผู้ป่วยในได้รับการทบทวน", "unit": "pct", "op": ">=", "val": 100, "freq": "m", "owners": ["นางสาวณัฐฐา สุขใจ"], "id": "q011"}, {"t": "III-2", "item": "65,66", "act": "พัฒนาระบบการติดตามและเปรียบเทียบระหว่าง Provisional diagnosis และ Final diagnosis จากโรงพยาบาลปลายทาง (ตึกผู้ป่วยในและห้องอุบัติเหตุฉุกเฉิน) เพื่อนำมาส่งเสริมการเรียนรู้จากกรณีความคลาดเคลื่อนในการวินิจฉัยโดยนำผลการทบทวนมาแลกเปลี่ยนเรียนรู้ในทีมอย่างสม่ำเสมอ", "name": "จำนวนครั้งการที่เกิดการแลกเปลี่ยนเรียนรู้", "unit": "count", "op": ">", "val": 1, "freq": "m", "owners": ["นางสาวณัฐฐา สุขใจ"], "id": "q012"}, {"t": "III-2", "item": "65,66", "act": "การพัฒนาแนวทางการประเมินผู้ป่วยแรกรับและการประเมินซ้ำโดยกำหนดรายการประเมินตามปัญหาสำคัญและความเสี่ยงของผู้ป่วยแต่ละกลุ่ม รวมถึงกำหนดช่วงเวลาการประเมินซ้ำอย่างชัดเจน", "name": "ผู้ป่วยทั่วไปและจิตเวชที่ admit ตึกผู้ป่วยในต้องได้รับการประเมินซ้ำโดยแพทย์ทุกวัน", "unit": "pct", "op": ">=", "val": 90, "freq": "m", "owners": ["นางสาวณัฐฐา สุขใจ"], "id": "q013"}, {"t": "III-2", "item": "65,66", "act": "การพัฒนาแนวทางการประเมินผู้ป่วยแรกรับและการประเมินซ้ำโดยกำหนดรายการประเมินตามปัญหาสำคัญและความเสี่ยงของผู้ป่วยแต่ละกลุ่ม รวมถึงกำหนดช่วงเวลาการประเมินซ้ำอย่างชัดเจน", "name": "ผู้ป่วยจิตเวชกลุ่มมินิธัญญารักษ์ประเมินซ้ำโดยแพทย์อย่างน้อยสัปดาห์ละ 1 ครั้ง", "unit": "pct", "op": ">=", "val": 90, "freq": "m", "owners": ["นางสาวนิตยา สุ่มมาตย์"], "id": "q014"}, {"t": "III-2", "item": "65,66", "act": "การพัฒนาแนวทางการประเมินผู้ป่วยแรกรับและการประเมินซ้ำโดยกำหนดรายการประเมินตามปัญหาสำคัญและความเสี่ยงของผู้ป่วยแต่ละกลุ่ม รวมถึงกำหนดช่วงเวลาการประเมินซ้ำอย่างชัดเจน", "name": "ผู้ป่วย Homeward ทั่วไปประเมินโดยแพทย์ทุกวัน", "unit": "pct", "op": ">=", "val": 90, "freq": "m", "owners": ["นางวนิดา สมศรี"], "id": "q015"}, {"t": "III-2", "item": "65,66", "act": "การพัฒนาแนวทางการประเมินผู้ป่วยแรกรับและการประเมินซ้ำโดยกำหนดรายการประเมินตามปัญหาสำคัญและความเสี่ยงของผู้ป่วยแต่ละกลุ่ม รวมถึงกำหนดช่วงเวลาการประเมินซ้ำอย่างชัดเจน", "name": "ผู้ป่วย Homeward ยาเสพติด ประเมินโดยแพทย์อย่างน้อย 1 ครั้งต่อสัปดาห์", "unit": "pct", "op": ">=", "val": 90, "freq": "m", "owners": ["นางวนิดา สมศรี"], "id": "q016"}, {"t": "III-2", "item": "65,66", "act": "การพัฒนาแนวทางการประเมินผู้ป่วยแรกรับและการประเมินซ้ำโดยกำหนดรายการประเมินตามปัญหาสำคัญและความเสี่ยงของผู้ป่วยแต่ละกลุ่ม รวมถึงกำหนดช่วงเวลาการประเมินซ้ำอย่างชัดเจน", "name": "ผู้ป่วยที่ต้องได้รับการประเมินซ้ำทันทีเมื่อมีอาการเปลี่ยนแปลงได้แก่ ผู้ป่วยในระดับ 3-4 / ผู้ป่วย DHF / ผู้ป่วย Sepsis / ผู้ป่วย Traumatic brain injury", "unit": "pct", "op": ">=", "val": 100, "freq": "m", "owners": ["นางสาวณัฐฐา สุขใจ"], "id": "q017"}, {"t": "III-2", "item": "65,66", "act": "การพัฒนาระบบเฝ้าระวังอาการผู้ป่วย โดยใช้แบบประเมิน Early warning sign เช่น MEWS, PEWS และกำหนดแนวทางปฏิบัติในการรายงานแพทย์", "name": "ผู้ป่วยที่มีอาการเปลี่ยนแปลงได้รับการตอบสนองถูกต้องตามแนวทางปฏิบัติ", "unit": "pct", "op": ">=", "val": 100, "freq": "m", "owners": ["นางสาวณัฐฐา สุขใจ"], "id": "q018"}, {"t": "III-2", "item": "65,66", "act": "การพัฒนาแนวทางสนับสนุนการวินิจฉัยสำหรับโรคที่พบความคลาดเคลื่อนบ่อย เช่น ภาวะ Sepsis / ผู้ป่วย chest pain / Appendicitis / จิตเวชก้าวร้าว โดยสื่อสารแนวทางการวินิจฉัยแก่บุคลากรและกำกับติดตามการปฏิบัติให้เป็นไปตามแนวทางที่กำหนด", "name": "การปฏิบัติตามแนวทางสนับสนุนการวินิจฉัยสำหรับโรคที่พบความคลาดเคลื่อน", "unit": "pct", "op": ">=", "val": 100, "freq": "m", "owners": ["นางสาวประกายแก้ว กาหลง"], "id": "q019"}, {"t": "III-3", "item": "67,68", "act": "การพัฒนารูปแบบการบันทึกแผนการดูแล Integrated Care Plan (ICP) โดยสหวิชาชีพในผู้ป่วยกลุ่มโรคสำคัญ ได้แก่ ผู้ป่วยจิตเวชและยาเสพติดที่มีปัญหายุ่งยากซับซ้อน Stroke IMC / DM poor control และ Palliative care ร่วมบันทึกในเวชระเบียนเดียวกัน ***", "name": "ผู้ป่วยในกลุ่มเป้าหมายมีการบันทึกแผนการดูแลIntegrated Care Plan (ICP) โดยทีมสหวิชาชีพลงในเวชระเบียน", "unit": "pct", "op": ">=", "val": 80, "freq": "m", "owners": ["นางสาวณัฐฐา สุขใจ"], "id": "q020"}, {"t": "III-3", "item": "67,68", "act": "การพัฒนาแนวทางกำหนดรูปแบบการประชุมทีมสหสาขาวิชาชีพเพื่อร่วมวางแผนการดูแลผู้ป่วยในกลุ่มโรคสำคัญและทบทวนตามแผน เช่น ทบทวนหลังเกิดเหตุการณ์วิกฤติทบทวนเมื่อผู้ป่วยนอนโรงพยาบาลนานกว่าที่คาดทบทวนเมื่อผู้ป่วยหรือผู้ตัดสินใจแทนร้องขอหรือแสดงความกังวลในบางเรื่อง", "name": "จัดให้มีการทำ Grand round โดยทีมสหวิชาชีพเพื่อร่วมวางแผนการดูแลผู้ป่วย", "unit": "count", "op": ">=", "val": 1, "freq": "m", "owners": ["นางสาวณัฐฐา สุขใจ"], "id": "q021"}, {"t": "III-3", "item": "67,68", "act": "การพัฒนาแนวทางการวางแผนจำหน่ายในกลุ่มผู้ป่วยที่เป็นเป้าหมาย โดยมีการวางแผนจำหน่าย ผู้ป่วยในระบบ Paperless เพื่อประเมินปัญหา", "name": "มีการวางแผนจำหน่าย: ผู้ป่วยจิตเวชและยาเสพติดที่มีปัญหายุ่งยากซับซ้อน", "unit": "pct", "op": ">", "val": 90, "freq": "m", "owners": ["นางสาวณัฐฐา สุขใจ"], "id": "q022"}, {"t": "III-3", "item": "67,68", "act": "การพัฒนาแนวทางการวางแผนจำหน่ายในกลุ่มผู้ป่วยที่เป็นเป้าหมาย โดยมีการวางแผนจำหน่าย ผู้ป่วยในระบบ Paperless เพื่อประเมินปัญหา", "name": "มีการวางแผนจำหน่าย: Stroke IMC", "unit": "pct", "op": ">", "val": 90, "freq": "m", "owners": ["นางสาวณัฐฐา สุขใจ"], "id": "q023"}, {"t": "III-3", "item": "67,68", "act": "การพัฒนาแนวทางการวางแผนจำหน่ายในกลุ่มผู้ป่วยที่เป็นเป้าหมาย โดยมีการวางแผนจำหน่าย ผู้ป่วยในระบบ Paperless เพื่อประเมินปัญหา", "name": "มีการวางแผนจำหน่าย: เบาหวานที่มีปัญหาควบคุมยาก", "unit": "pct", "op": ">", "val": 90, "freq": "m", "owners": ["นางสาวณัฐฐา สุขใจ"], "id": "q024"}, {"t": "III-3", "item": "67,68", "act": "การพัฒนาแนวทางการวางแผนจำหน่ายในกลุ่มผู้ป่วยที่เป็นเป้าหมาย โดยมีการวางแผนจำหน่าย ผู้ป่วยในระบบ Paperless เพื่อประเมินปัญหา", "name": "มีการวางแผนจำหน่าย: Palliative care", "unit": "pct", "op": ">", "val": 90, "freq": "m", "owners": ["นางสาวณัฐฐา สุขใจ"], "id": "q025"}, {"t": "III-3", "item": "67,68", "act": "การพัฒนารูปแบบการประสานส่งต่อไปยังทีมเยี่ยมบ้าน และภาคเครือข่ายในชุมชนพร้อมระบุประเด็นการติดตามที่ชัดเจน", "name": "ผู้ป่วยได้รับการส่งต่อข้อมูลผู้ป่วยจิตเวชและยาเสพติดที่มีปัญหายุ่งยากซับซ้อน", "unit": "pct", "op": ">", "val": 90, "freq": "m", "owners": ["นางวนิดา สมศรี"], "id": "q026"}, {"t": "III-3", "item": "67,68", "act": "การพัฒนารูปแบบการประสานส่งต่อไปยังทีมเยี่ยมบ้าน และภาคเครือข่ายในชุมชนพร้อมระบุประเด็นการติดตามที่ชัดเจน", "name": "ผู้ป่วยได้รับการส่งต่อข้อมูลเบาหวานที่มีปัญหาควบคุมยาก", "unit": "pct", "op": ">", "val": 90, "freq": "m", "owners": ["นางประพัฒน์สร พิมพ์ณุวงศ์"], "id": "q027"}, {"t": "III-3", "item": "67,68", "act": "การพัฒนารูปแบบการประสานส่งต่อไปยังทีมเยี่ยมบ้าน และภาคเครือข่ายในชุมชนพร้อมระบุประเด็นการติดตามที่ชัดเจน", "name": "ผู้ป่วยได้รับการส่งต่อข้อมูล Stroke IMC", "unit": "pct", "op": ">", "val": 90, "freq": "m", "owners": ["นางสาวนภัสราภรณ์ โสภาบุตร"], "id": "q028"}, {"t": "III-3", "item": "67,68", "act": "การพัฒนารูปแบบการประสานส่งต่อไปยังทีมเยี่ยมบ้าน และภาคเครือข่ายในชุมชนพร้อมระบุประเด็นการติดตามที่ชัดเจน", "name": "ผู้ป่วยได้รับการส่งต่อข้อมูล Palliative care", "unit": "pct", "op": ">", "val": 90, "freq": "m", "owners": ["นางสาวนภัสราภรณ์ โสภาบุตร"], "id": "q029"}, {"t": "III-3", "item": "67,68", "act": "การพัฒนาระบบการติดตามหลังการจำหน่ายออกจากโรงพยาบาล เพื่อสะท้อนปัญหาและผลลัพธ์หลังจำหน่ายและนำข้อมูลมาปรับปรุงแผนการดูแล", "name": "ผู้ป่วยจิตเวชและยาเสพติดที่มีปัญหายุ่งยากซับซ้อนมีข้อมูลติดตามหลังจำหน่าย", "unit": "pct", "op": ">", "val": 90, "freq": "m", "owners": ["นางวนิดา สมศรี"], "id": "q030"}, {"t": "III-3", "item": "67,68", "act": "การพัฒนาระบบการติดตามหลังการจำหน่ายออกจากโรงพยาบาล เพื่อสะท้อนปัญหาและผลลัพธ์หลังจำหน่ายและนำข้อมูลมาปรับปรุงแผนการดูแล", "name": "ข้อมูลเบาหวานที่มีปัญหาควบคุมยากมีข้อมูลติดตามหลังจำหน่าย", "unit": "pct", "op": ">", "val": 90, "freq": "m", "owners": ["นางประพัฒน์สร พิมพ์ณุวงศ์"], "id": "q031"}, {"t": "III-3", "item": "67,68", "act": "การพัฒนาระบบการติดตามหลังการจำหน่ายออกจากโรงพยาบาล เพื่อสะท้อนปัญหาและผลลัพธ์หลังจำหน่ายและนำข้อมูลมาปรับปรุงแผนการดูแล", "name": "ผู้ป่วย Stroke IMC มีข้อมูลติดตามหลังจำหน่าย", "unit": "pct", "op": ">", "val": 90, "freq": "m", "owners": ["นางสาวนภัสราภรณ์ โสภาบุตร"], "id": "q032"}, {"t": "III-3", "item": "67,68", "act": "การพัฒนาระบบการติดตามหลังการจำหน่ายออกจากโรงพยาบาล เพื่อสะท้อนปัญหาและผลลัพธ์หลังจำหน่ายและนำข้อมูลมาปรับปรุงแผนการดูแล", "name": "ผู้ป่วย Palliative care มีข้อมูลติดตามหลังจำหน่าย", "unit": "pct", "op": ">", "val": 90, "freq": "m", "owners": ["นางสาวนภัสราภรณ์ โสภาบุตร"], "id": "q033"}, {"t": "III-4", "item": "69", "act": "การพัฒนารูปแบบการดูแลผู้ป่วยระยะถอนพิษ โดยจัดตั้ง Detox Zone ซึ่งเป็นพื้นที่ดูแลผู้ป่วยระยะถอนพิษยาแยกจากผู้ป่วยทั่วไปโดยออกแบบสภาพแวดล้อมให้เหมาะสมต่อการเฝ้าระวังอาการ ลดสิ่งกระตุ้น และเอื้อต่อการบำบัดฟื้นฟู", "name": "ผู้ป่วยระยะถอนพิษ ได้รับการแยกโซนตามพื้นที่ที่จัดไว้", "unit": "pct", "op": ">=", "val": 100, "freq": "m", "owners": ["นางสาวณัฐฐา สุขใจ"], "id": "q034"}, {"t": "III-4", "item": "69", "act": "การพัฒนารูปแบบการดูแลผู้ป่วยระยะถอนพิษ โดยจัดตั้ง Detox Zone ซึ่งเป็นพื้นที่ดูแลผู้ป่วยระยะถอนพิษยาแยกจากผู้ป่วยทั่วไปโดยออกแบบสภาพแวดล้อมให้เหมาะสมต่อการเฝ้าระวังอาการ ลดสิ่งกระตุ้น และเอื้อต่อการบำบัดฟื้นฟู", "name": "ผู้ป่วยไม่มีภาวะแทรกซ้อนจากการถอนพิษสุรา", "unit": "pct", "op": ">", "val": 90, "freq": "m", "owners": ["นางสาวณัฐฐา สุขใจ"], "id": "q035"}, {"t": "III-4", "item": "69", "act": "การพัฒนารูปแบบการดูแลผู้ป่วยระยะถอนพิษ โดยจัดตั้ง Detox Zone ซึ่งเป็นพื้นที่ดูแลผู้ป่วยระยะถอนพิษยาแยกจากผู้ป่วยทั่วไปโดยออกแบบสภาพแวดล้อมให้เหมาะสมต่อการเฝ้าระวังอาการ ลดสิ่งกระตุ้น และเอื้อต่อการบำบัดฟื้นฟู", "name": "ไม่มีอุบัติการณ์การบาดเจ็บของผู้ป่วย ญาติผู้ป่วย เจ้าหน้าที่และสิ่งแวดล้อมกรณีเกิดจิตเวชก้าวร้าวหรืออาการถอนพิษสุรา/ยา", "unit": "pct", "op": "<=", "val": 0, "freq": "m", "owners": ["นางสาวณัฐฐา สุขใจ"], "id": "q036"}, {"t": "III-4", "item": "69", "act": "การพัฒนาแนวทางการดูแลผู้ป่วยระยะถอนพิษยา (CPG) ครอบคลุมการประเมินความเสี่ยงต่อการทำร้ายตนเองการก้าวร้าว การหลบหนี และภาวะฉุกเฉินทางกาย พร้อมกำหนดแนวทางเฝ้าระวังและตอบสนองอย่างเหมาะสม", "name": "การปฏิบัติตามแนวทางการดูแล", "unit": "pct", "op": ">", "val": 90, "freq": "m", "owners": ["นางสาวณัฐฐา สุขใจ"], "id": "q037"}, {"t": "III-4", "item": "69", "act": "การพัฒนาแนวทางควบคุมการเข้า–ออกพื้นที่ดูแลผู้ป่วยติดกล้องวงจรให้ครอบคลุมพื้นที่เพื่อป้องกันเหตุการณ์ความรุนแรงและการนำสารเสพติดเข้าสู่พื้นที่รักษา", "name": "ความเสี่ยงด้านความปลอดภัย เช่น ผู้ป่วยก้าวร้าวทำร้ายเจ้าหน้าที่ ทำลายข้าวของ ของผู้ป่วยใน", "unit": "pct", "op": "<=", "val": 0, "freq": "m", "owners": ["นางสาวณัฐฐา สุขใจ"], "id": "q038"}, {"t": "III-4", "item": "69", "act": "การพัฒนาแนวทางควบคุมการเข้า–ออกพื้นที่ดูแลผู้ป่วยติดกล้องวงจรให้ครอบคลุมพื้นที่เพื่อป้องกันเหตุการณ์ความรุนแรงและการนำสารเสพติดเข้าสู่พื้นที่รักษา", "name": "ความเสี่ยงด้านความปลอดภัย เช่น ผู้ป่วยก้าวร้าวทำร้ายเจ้าหน้าที่ ทำลายข้าวของ ของผู้ป่วยมินิธัญญารักษ์", "unit": "pct", "op": "<=", "val": 0, "freq": "m", "owners": ["นางสาวนิตยา สุ่มมาตย์"], "id": "q039"}, {"t": "III-4", "item": "69", "act": "การพัฒนารูปแบบระบบการเตรียมความพร้อมและตอบสนองต่อภาวะวิกฤตหรือเหตุฉุกเฉิน เช่น ผู้ป่วยก้าวร้าวชัก ภาวะถอนพิษยารุนแรง หรือการพยายามหลบหนี โดยให้มีการซักซ้อมแผนร่วมกับสหวิชาชีพทุกปี", "name": "ระยะเวลาในการตอบสนองต่อเหตุฉุกเฉิน ( ER , IPD , มินิธัญญารักษ์ )", "unit": "min", "op": "<", "val": 5, "freq": "m", "owners": ["นางจิรภิญญานันท์ อินทร์ขาว"], "id": "q040"}, {"t": "III-4", "item": "70", "act": "การพัฒนารูปแบบการกำหนดเกณฑ์ระบุผู้ป่วยกลุ่มเสี่ยงสูงในกลุ่มโรคและอาการสำคัญทั้งในผู้ป่วยเด็กและผู้ใหญ่ เช่น ผู้ป่วยเด็กอายุ 0-5 ปี / ผู้ป่วยมากกว่า 70 ปี / ผู้ป่วยที่สับสนหรือไม่รู้สึกตัว / ผู้ป่วยที่มีภูมิคุ้มกันบกพร่อง เป็นต้น พร้อมสื่อสารให้บุคลากรรับทราบและปฏิบัติในแนวทางเดียวกันและมีการบันทึกการแจ้งเตอนไว้ในเวชระเบียน เช่น เฝ้าระวังการพลัดตกหกล้ม พลัดตกเตียง", "name": "ผู้ป่วยกลุ่มเสี่ยงสูงได้รับการระบุตัวถูกต้องตามเกณฑ์ที่กำหนด", "unit": "pct", "op": ">=", "val": 100, "freq": "m", "owners": ["นางสาวณัฐฐา สุขใจ"], "id": "q041"}, {"t": "III-4", "item": "70", "act": "การพัฒนาแนวทางการประเมินและเฝ้าระวังผู้ป่วยกลุ่มเสี่ยงสูง โดยใช้แบบประเมิน Early Warning Sign (MEWS และPEWS) กำหนดประเด็นการประเมิน ความถี่ในการประเมินซ้ำและแนวทางตอบสนองเมื่ออาการเปลี่ยนแปลง", "name": "ผู้ป่วยเข้าเกณฑ์เสี่ยงสูงได้รับการประเมินโดยใช้แบบประเมิน Early Warning Sign", "unit": "pct", "op": ">", "val": 90, "freq": "m", "owners": ["นางสาวณัฐฐา สุขใจ"], "id": "q042"}, {"t": "III-4", "item": "70", "act": "การพัฒนารูปแบบการทบทวนเวชระเบียนในกรณีผู้ป่วยที่ได้รับการส่งต่อหรือเสียชีวิตภายใน 24 ชั่วโมงโดยไม่ได้วางแผน หลังรับเข้ารักษาในตึกผู้ป่วยในทุกรายเพื่อวิเคราะห์สาเหตุและปรับปรุงแนวทางการดูแลให้เหมาะสมยิ่งขึ้น", "name": "เวชระเบียนของผู้ป่วยที่ได้รับการส่งต่อหรือเสียชีวิตภายใน 24 ชั่วโมงโดยไม่ได้วางแผนหลังรับเข้ารักษาในตึกผู้ป่วยในได้รับการทบทวน", "unit": "pct", "op": ">", "val": 90, "freq": "m", "owners": ["นางสาวณัฐฐา สุขใจ"], "id": "q043"}, {"t": "III-4", "item": "74", "act": "พัฒนาสมรรถนะและสร้างความเข้าใจในบุคลากรในการจัดทำ Living willและมีแผนพัฒนาส่งบุคลากรอบรมการดูแล Palliative care", "name": "Palliative care ได้รับการจัดทำ Living will ทุกเคส", "unit": "pct", "op": ">=", "val": 100, "freq": "m", "owners": ["นางสาวนภัสราภรณ์ โสภาบุตร"], "id": "q044"}, {"t": "III-4", "item": "75", "act": "การพัฒนารูปแบบการประเมินคัดกรองความปวด (Screening) ในผู้ป่วยนอกและผู้ป่วยในทุกรายโดยให้ครอบคลุมผู้ป่วยปวดเฉียบพลัน ปวดเรื้อรัง ผู้ป่วยระยะประคับประคอง ผู้ป่วยเด็กและผู้ป่วยที่ได้รับการทำหัตถการ", "name": "ผู้ป่วยกลุ่มเป้าหมายได้รับการประเมินความปวดสามารถเข้าถึงการใช้ยาระงับความปวดเพิ่มขึ้น", "unit": "pct", "op": null, "val": null, "freq": "m", "owners": ["นางจิรภิญญานันท์ อินทร์ขาว"], "id": "q045"}, {"t": "III-4", "item": "75", "act": "การพัฒนารูปแบบและเครื่องมือประเมินความปวดให้เหมาะสมกับผู้ป่วยแต่ละกลุ่ม เช่น เด็ก ผู้สูงอายุหรือผู้ที่สื่อสารไม่ได้ พร้อมกำหนดแนวทางการประเมินซ้ำตามระดับความรุนแรงของอาการ", "name": "ผู้ป่วยได้รับการประเมินซ้ำตามเกณฑ์", "unit": "pct", "op": null, "val": null, "freq": "m", "owners": ["นางจิรภิญญานันท์ อินทร์ขาว"], "id": "q046"}, {"t": "III-4", "item": "75", "act": "มีการให้ข้อมูลทางเลือกในการจัดการความปวดโดยให้ผู้ป่วยและญาติมีส่วนในการตัดสินใจและจัดทำแนวทางการดูแลต่อเนื่องด้านการจัดการความปวดสำหรับผู้ป่วยระยะประคับประคองและผู้ป่วยปวดเรื้อรังโดยมีการติดตามอาการ การใช้ยา Opioid ผลข้างเคียงของยา", "name": "มีแผนการดูแลต่อเนื่องด้านการจัดการความปวดโดยใช้ opioid", "unit": "pct", "op": null, "val": null, "freq": "m", "owners": ["นางสาวนภัสราภรณ์ โสภาบุตร"], "id": "q047"}, {"t": "III-4", "item": "75", "act": "การพัฒนาระบบให้คำปรึกษาและติดตามผู้ป่วยด้านความปวดผ่านระบบสื่อสารทางไกล เช่น โทรศัพท์ ระบบ Telemedicine และบันทึกผลการติดตามอย่างต่อเนื่อง", "name": "ผู้ป่วยได้รับการติดตามต่อเนื่องหลังจำหน่าย", "unit": "pct", "op": null, "val": null, "freq": "m", "owners": ["นางสาวนภัสราภรณ์ โสภาบุตร"], "id": "q048"}, {"t": "III-4", "item": "79", "act": "การพัฒนาแนวทางการคัดเลือกผู้ป่วยที่เหมาะสมสำหรับการรับบริการ Telemedicineและ Homeward โดยคำนึงถึงระดับความรุนแรงของโรค ความพร้อมของผู้ป่วยและครอบครัวและความสามารถในการเข้าถึงระบบสื่อสาร", "name": "ผู้ป่วยที่เข้ารับบริการ Telemedicine ได้รับการคัดกรองตามเกณฑ์", "unit": "pct", "op": ">", "val": 90, "freq": "m", "owners": ["นางประพัฒน์สร พิมพ์ณุวงศ์"], "id": "q049"}, {"t": "III-4", "item": "79", "act": "การพัฒนาแนวทางการคัดเลือกผู้ป่วยที่เหมาะสมสำหรับการรับบริการ Telemedicineและ Homeward โดยคำนึงถึงระดับความรุนแรงของโรค ความพร้อมของผู้ป่วยและครอบครัวและความสามารถในการเข้าถึงระบบสื่อสาร", "name": "ผู้ป่วยที่เข้ารับบริการ Homeward ได้รับการคัดกรองตามเกณฑ์", "unit": "pct", "op": ">", "val": 90, "freq": "m", "owners": ["นางวนิดา สมศรี"], "id": "q050"}, {"t": "III-4", "item": "79", "act": "การพัฒนาแนวทางการติดตามประเมินอาการ ภาวะแทรกซ้อน และผลลัพธ์ของผู้ป่วยที่ได้รับบริการ Telemedicine และ Homeward พร้อมกำหนดเกณฑ์การส่งต่อเมื่ออาการเปลี่ยนแปลงเพื่อนำข้อมูลมาปรับปรุงระบบบริการ", "name": "ผู้ป่วย Telemedicine ที่ได้รับการติดตามครบตามแนวทางที่กำหนด", "unit": "pct", "op": ">", "val": 90, "freq": "m", "owners": ["นางประพัฒน์สร พิมพ์ณุวงศ์"], "id": "q051"}, {"t": "III-4", "item": "79", "act": "การพัฒนาแนวทางการติดตามประเมินอาการ ภาวะแทรกซ้อน และผลลัพธ์ของผู้ป่วยที่ได้รับบริการ Telemedicine และ Homeward พร้อมกำหนดเกณฑ์การส่งต่อเมื่ออาการเปลี่ยนแปลงเพื่อนำข้อมูลมาปรับปรุงระบบบริการ", "name": "ผู้ป่วย Homeward ที่ได้รับการติดตามครบตามแนวทางที่กำหนด", "unit": "pct", "op": ">", "val": 90, "freq": "m", "owners": ["นางวนิดา สมศรี"], "id": "q052"}, {"t": "III-4", "item": "79", "act": "ร่วมกับทีม IM พัฒนาจัดทำแนวทางป้องกันและรับมือความเสี่ยงจากการให้บริการการแพทย์ทางไกล (Telemedicine) เช่น แนวทางสำรองกรณีระบบขัดข้อง แนวทางการรักษาความลับข้อมูลผู้ป่วยระยะเวลาในการตอบสนองและความสมบูรณ์ของการให้คำปรึกษาเพื่อให้ผู้ป่วยได้รับบริการอย่างต่อเนื่องและทันเวลา", "name": "การปฏิบัติตามแนวทางด้านความปลอดภัยของข้อมูลและระบบบริการ", "unit": "pct", "op": ">", "val": 90, "freq": "m", "owners": ["นางประพัฒน์สร พิมพ์ณุวงศ์"], "id": "q053"}, {"t": "III-5", "item": "81", "act": "การพัฒนาแนวทางประเมินปัญหาและอุปสรรคในการดูแลสุขภาพและการปรับเปลี่ยนพฤติกรรมของผู้ป่วยที่ควบคุมไม่ได้หรือมีภาวะแทรกซ้อนครอบคลุมด้านอาหาร การออกกำลังกาย การใช้ยา การเดินทาง และปัจจัยทางสังคม", "name": "ผู้ป่วยกลุ่มเป้าหมายได้รับการประเมินมากกว่าร้อยละ 80", "unit": "pct", "op": ">", "val": 80, "freq": "m", "owners": ["นางประพัฒน์สร พิมพ์ณุวงศ์"], "id": "q054"}, {"t": "III-5", "item": "81", "act": "การพัฒนารูปแบบแผนการเรียนรู้และเสริมพลังรายบุคคล โดยกำหนดเป้าหมายร่วมกับผู้ป่วยและครอบครัวพร้อมบันทึกแผนการดูแลตนเองอย่างชัดเจนในแบบบันทึกวางแผนจำหน่าย Integrated Care Plan (ICP) โดยสหวิชาชีพ", "name": "ผู้ป่วยมีแผนการดูแลตนเองรายบุคคล Integrated Care Plan (ICP)", "unit": "pct", "op": ">", "val": 90, "freq": "m", "owners": ["นางประพัฒน์สร พิมพ์ณุวงศ์"], "id": "q055"}, {"t": "III-5", "item": "81", "act": "การพัฒนารูปแบบการวิเคราะห์นำข้อมูลจากการติดตามปัญหา อุปสรรค และผลลัพธ์ของผู้ป่วยมาวิเคราะห์ร่วมกันในทีมสหวิชาชีพ เพื่อนำไปปรับปรุงรูปแบบการให้ข้อมูลให้เหมาะสมยิ่งขึ้น", "name": "จำนวนครั้งการทบทวนและปรับปรุงแนวทางการเสริมพลังผู้ป่วย", "unit": "count", "op": ">", "val": 1, "freq": "q", "owners": ["นางประพัฒน์สร พิมพ์ณุวงศ์"], "id": "q056"}, {"t": "III-5", "item": "81", "act": "การพัฒนารูปแบบการติดตามผลลัพธ์ทางคลินิกของผู้ป่วยกลุ่มเป้าหมาย เช่น ระดับน้ำตาลสะสมภาวะแทรกซ้อน เพื่อนำมาวางแผนในการดูผู้ป่วยแต่ละราย", "name": "ผู้ป่วยเบาหวานควบคุมระดับน้ำตาลสะสมได้ดี", "unit": "pct", "op": ">=", "val": 40, "freq": "m", "owners": ["นางประพัฒน์สร พิมพ์ณุวงศ์"], "id": "q057"}, {"t": "III-5", "item": "82", "act": "การพัฒนาระบบติดตามผู้ป่วยขาดนัดผ่านการดึงข้อมูลผ่านระบบ Himpro ให้สามารถติดตามผู้ป่วยครอบคลุมคลินิกสำคัญ เช่น คลินิกจิตเวชผู้ใหญ่ คลินิกเบาหวาน คลินิกวัณโรคคลินิกแสงตะวัน (ผู้ป่วย HIV) เป็นต้น", "name": "ใช้ระบบติดตามผู้ป่วยขาดนัดคลินิกจิตเวชผู้ใหญ่", "unit": "pct", "op": ">=", "val": 100, "freq": "m", "owners": ["นางวนิดา สมศรี"], "id": "q058"}, {"t": "III-5", "item": "82", "act": "การพัฒนาระบบติดตามผู้ป่วยขาดนัดผ่านการดึงข้อมูลผ่านระบบ Himpro ให้สามารถติดตามผู้ป่วยครอบคลุมคลินิกสำคัญ เช่น คลินิกจิตเวชผู้ใหญ่ คลินิกเบาหวาน คลินิกวัณโรคคลินิกแสงตะวัน (ผู้ป่วย HIV) เป็นต้น", "name": "ใช้ระบบติดตามผู้ป่วยขาดนัดคลินิกเบาหวาน", "unit": "pct", "op": ">=", "val": 100, "freq": "m", "owners": ["นางประพัฒน์สร พิมพ์ณุวงศ์"], "id": "q059"}, {"t": "III-5", "item": "82", "act": "การพัฒนาระบบติดตามผู้ป่วยขาดนัดผ่านการดึงข้อมูลผ่านระบบ Himpro ให้สามารถติดตามผู้ป่วยครอบคลุมคลินิกสำคัญ เช่น คลินิกจิตเวชผู้ใหญ่ คลินิกเบาหวาน คลินิกวัณโรคคลินิกแสงตะวัน (ผู้ป่วย HIV) เป็นต้น", "name": "ใช้ระบบติดตามผู้ป่วยขาดนัดคลินิกวัณโรค", "unit": "pct", "op": ">=", "val": 100, "freq": "m", "owners": ["นางกชกร ศิริประไพ"], "id": "q060"}, {"t": "III-5", "item": "82", "act": "การพัฒนาระบบติดตามผู้ป่วยขาดนัดผ่านการดึงข้อมูลผ่านระบบ Himpro ให้สามารถติดตามผู้ป่วยครอบคลุมคลินิกสำคัญ เช่น คลินิกจิตเวชผู้ใหญ่ คลินิกเบาหวาน คลินิกวัณโรคคลินิกแสงตะวัน (ผู้ป่วย HIV) เป็นต้น", "name": "ใช้ระบบติดตามผู้ป่วยขาดนัดคลินิกแสงตะวัน (ผู้ป่วย HIV)", "unit": "pct", "op": ">=", "val": 100, "freq": "m", "owners": ["นางสาวนภัสราภรณ์ โสภาบุตร"], "id": "q061"}, {"t": "III-5", "item": "82", "act": "การพัฒนารูปแบบการกำหนดประเด็นสำคัญในการติดตามดูแลต่อเนื่องให้สอดคล้องกับปัญหาและความเสี่ยงของผู้ป่วย เช่น การใช้ยา อาการเตือน ภาวะแทรกซ้อน การดูแลตนเอง และปัจจัยด้านสังคมพร้อมบันทึกและสื่อสารข้อมูลแก่ทีมที่เกี่ยวข้อง", "name": "ผู้ป่วยคลินิกจิตเวชผู้ใหญ่ได้รับการติดตาม", "unit": "pct", "op": ">", "val": 90, "freq": "m", "owners": ["นางวนิดา สมศรี"], "id": "q062"}, {"t": "III-5", "item": "82", "act": "การพัฒนารูปแบบการกำหนดประเด็นสำคัญในการติดตามดูแลต่อเนื่องให้สอดคล้องกับปัญหาและความเสี่ยงของผู้ป่วย เช่น การใช้ยา อาการเตือน ภาวะแทรกซ้อน การดูแลตนเอง และปัจจัยด้านสังคมพร้อมบันทึกและสื่อสารข้อมูลแก่ทีมที่เกี่ยวข้อง", "name": "ผู้ป่วยคลินิกเบาหวานได้รับการติดตาม", "unit": "pct", "op": ">", "val": 90, "freq": "m", "owners": ["นางประพัฒน์สร พิมพ์ณุวงศ์"], "id": "q063"}, {"t": "III-5", "item": "82", "act": "การพัฒนารูปแบบการกำหนดประเด็นสำคัญในการติดตามดูแลต่อเนื่องให้สอดคล้องกับปัญหาและความเสี่ยงของผู้ป่วย เช่น การใช้ยา อาการเตือน ภาวะแทรกซ้อน การดูแลตนเอง และปัจจัยด้านสังคมพร้อมบันทึกและสื่อสารข้อมูลแก่ทีมที่เกี่ยวข้อง", "name": "ผู้ป่วยคลินิกวัณโรคได้รับการติดตาม", "unit": "pct", "op": ">", "val": 90, "freq": "m", "owners": ["นางกชกร ศิริประไพ"], "id": "q064"}, {"t": "III-5", "item": "82", "act": "การพัฒนารูปแบบการกำหนดประเด็นสำคัญในการติดตามดูแลต่อเนื่องให้สอดคล้องกับปัญหาและความเสี่ยงของผู้ป่วย เช่น การใช้ยา อาการเตือน ภาวะแทรกซ้อน การดูแลตนเอง และปัจจัยด้านสังคมพร้อมบันทึกและสื่อสารข้อมูลแก่ทีมที่เกี่ยวข้อง", "name": "ผู้ป่วยคลินิกแสงตะวัน (ผู้ป่วย HIV) ได้รับการติดตาม", "unit": "pct", "op": ">", "val": 90, "freq": "m", "owners": ["นางสาวนภัสราภรณ์ โสภาบุตร"], "id": "q065"}, {"t": "III-5", "item": "82", "act": "การพัฒนาระบบการนำข้อมูลผลลัพธ์จากการติดตามขาดนัด การเยี่ยมบ้าน และปัญหาที่พบในชุมชนมาวิเคราะห์ร่วมกันในทีม เพื่อปรับปรุงแนวทางการดูแลต่อเนื่องและระบบติดตามผู้ป่วยอย่างต่อเนื่อง", "name": "จำนวนครั้งการทบทวนและปรับปรุงระบบการดูแลต่อเนื่อง", "unit": "count", "op": ">=", "val": 1, "freq": "m", "owners": ["นางกชกร ศิริประไพ"], "id": "q066"}, {"t": "IV-1", "item": "83", "act": "การพัฒนารูปแบบการกำหนดตัวชี้วัดภาพรวมด้านการส่งต่อผู้ป่วย ครอบคลุมผู้ป่วยใน ผู้ป่วยนอก ผู้ป่วยฉุกเฉินเพื่อใช้ติดตามผลลัพธ์การดูแลในภาพรวมของโรงพยาบาล", "name": "อัตราผู้ป่วย Unplan Refer ในห้องอุบัติเหตุฉุกเฉิน", "unit": "pct", "op": "<=", "val": 0, "freq": "m", "owners": ["นางสาวประกายแก้ว กาหลง"], "id": "q067"}, {"t": "IV-1", "item": "83", "act": "การพัฒนาระบบทบทวนเวชระเบียนและวิเคราะห์ข้อมูลแนวโน้มการ Refer ในห้องอุบัติเหตุฉุกเฉินและตึกผู้ป่วยในและการเสียชีวิตโดยไม่ได้วางแผนในตึกผู้ป่วยใน โดยเปรียบเทียบข้อมูลรายปีจำแนกตามกลุ่มโรค เพื่อค้นหาปัจจัยเสี่ยงและโอกาสพัฒนา", "name": "อัตราผู้ป่วย Unplan Refer ในตึกผู้ป่วยใน", "unit": "pct", "op": "<", "val": 5, "freq": "m", "owners": ["นางสาวณัฐฐา สุขใจ"], "id": "q068"}, {"t": "IV-1", "item": "83", "act": "การพัฒนาระบบทบทวนเวชระเบียนและวิเคราะห์ข้อมูลแนวโน้มการ Refer ในห้องอุบัติเหตุฉุกเฉินและตึกผู้ป่วยในและการเสียชีวิตโดยไม่ได้วางแผนในตึกผู้ป่วยใน โดยเปรียบเทียบข้อมูลรายปีจำแนกตามกลุ่มโรค เพื่อค้นหาปัจจัยเสี่ยงและโอกาสพัฒนา", "name": "อัตราผู้ป่วย Unplan Dead โดยไม่ได้วางแผนภายใน 24 ชั่วโมงในตึกผู้ป่วยใน", "unit": "pct", "op": "<=", "val": 0, "freq": "m", "owners": ["นางสาวณัฐฐา สุขใจ"], "id": "q069"}, {"t": "IV-1", "item": "83", "act": "การพัฒนารูปแบบการจัดประชุมวิเคราะห์ผลลัพธ์โดยทีมสหวิชาชีพ เพื่อหาสาเหตุปัจจัยเสี่ยงด้านกระบวนการดูแลผู้ป่วย และหาแนวทางพัฒนาในแต่ละประเด็นที่สามารถนำไปใช้ประโยชน์ได้", "name": "ข้อมูล Unplan Refer ในตึกผู้ป่วยในได้รับการวิเคราะห์และสรุปผล", "unit": "pct", "op": ">=", "val": 100, "freq": "m", "owners": ["นางสาวณัฐฐา สุขใจ"], "id": "q070"}, {"t": "IV-1", "item": "83", "act": "การพัฒนารูปแบบการจัดประชุมวิเคราะห์ผลลัพธ์โดยทีมสหวิชาชีพ เพื่อหาสาเหตุปัจจัยเสี่ยงด้านกระบวนการดูแลผู้ป่วย และหาแนวทางพัฒนาในแต่ละประเด็นที่สามารถนำไปใช้ประโยชน์ได้", "name": "ข้อมูล Unplan Dead ในตึกผู้ป่วยในได้รับการวิเคราะห์และสรุปผล", "unit": "pct", "op": ">=", "val": 100, "freq": "m", "owners": ["นางสาวณัฐฐา สุขใจ"], "id": "q071"}, {"t": "IV-1", "item": "84", "act": "การพัฒนารูปแบบการกำหนดตัวชี้วัดด้านการเข้าถึงบริการสุขภาพ ครอบคลุมบริการฉุกเฉิน เร่งด่วนคลินิกเฉพาะโรค การแพทย์ทางไกล และบริการฝากครรภ์ โดยจำแนกตามกลุ่มโรคสำคัญและประเภทบริการ", "name": "ผู้ป่วย Stroke Fast Track มีระยะ Onset to door ภายใน 2.30 ชั่วโมง", "unit": "pct", "op": ">", "val": 10, "freq": "m", "owners": ["นางสาวประกายแก้ว กาหลง"], "id": "q072"}, {"t": "IV-1", "item": "84", "act": "การพัฒนารูปแบบการติดตามสัดส่วนผู้ป่วยโรคเรื้อรังที่เข้าถึงบริการการแพทย์ทางไกลหรือจุดบริการสุขภาพในชุมชน เพื่อเพิ่มโอกาสเข้าถึงบริการอย่างต่อเนื่อง", "name": "ผู้ป่วยโรคเรื้อรัง เข้าถึงบริการ Telemedicine หรือ Health Station มีแนวโน้มเพิ่มขึ้นเมื่อเปรียบเทียบกับไตรมาสก่อนหน้า", "unit": "pct", "op": null, "val": null, "freq": "m", "owners": ["นางประพัฒน์สร พิมพ์ณุวงศ์"], "id": "q073"}, {"t": "IV-1", "item": "84", "act": "การพัฒนารูปแบบการติดตามการเข้าถึงบริการของหญิงตั้งครรภ์กลุ่มเสี่ยง เช่น การฝากครรภ์ก่อน 12 สัปดาห์และระยะเวลาการส่งต่อผู้ป่วยครรภ์เสี่ยงสูง", "name": "การฝากครรภ์ก่อน 12 สัปดาห์", "unit": "pct", "op": ">", "val": 75, "freq": "m", "owners": ["นางสาวเบญจวรรณ วงศ์งาม"], "id": "q074"}, {"t": "IV-1", "item": "84", "act": "การพัฒนารูปแบบการติดตามการเข้าถึงบริการของหญิงตั้งครรภ์กลุ่มเสี่ยง เช่น การฝากครรภ์ก่อน 12 สัปดาห์และระยะเวลาการส่งต่อผู้ป่วยครรภ์เสี่ยงสูง", "name": "ระยะเวลาการ Refer ผู้ป่วยครรภ์เสี่ยงสูง ระดับ 2 และ 3 ทันที", "unit": "pct", "op": ">=", "val": 100, "freq": "m", "owners": ["นางสาวเบญจวรรณ วงศ์งาม"], "id": "q075"}, {"t": "IV-1", "item": "84", "act": "การพัฒนารูปแบบการจัดประชุม PCT เพื่อวิเคราะห์สาเหตุและปัจจัยที่ส่งผลต่อการเข้าถึงบริการ เช่นพื้นที่การเดินทาง ระบบบริการฉุกเฉิน ความรู้ความเข้าใจของผู้ป่วยและข้อจำกัดด้านผู้ดูแลเพื่อนำไปพัฒนาแนวทางการดูแลผู้ป่วย", "name": "การจัดประชุม PCT เพื่อวิเคราะห์สาเหตุและปัจจัยที่ส่งผลต่อการเข้าถึงบริการ", "unit": "count", "op": ">=", "val": 1, "freq": "m", "owners": ["นางสาวพูลสุข นิลกิจ"], "id": "q076"}, {"t": "IV-1", "item": "85", "act": "การพัฒนาแนวทางการกำหนดตัวชี้วัดด้านความต่อเนื่องในการดูแล ครอบคลุมอัตราการขาดนัดการได้รับการติดตามต่อเนื่อง การเข้าถึงบริการฟื้นฟู และการดูแลต่อเนื่องในผู้ป่วยกลุ่มสำคัญ ได้แก่ ผู้ป่วย Stroke ผู้ป่วยเบาหวาน ผู้ป่วยจิตเวชและยาเสพติด", "name": "ผู้ป่วย Stroke ต้องได้รับการฟื้นฟูและทำกายภาพบำบัด (IMC) หลังจากการเข้ารับการรักษาในโรงพยาบาลภายใน 72 ชั่วโมง", "unit": "pct", "op": ">=", "val": 100, "freq": "m", "owners": ["นางสาวนุชนาถ สุรมาศกุลชา"], "id": "q077"}, {"t": "IV-1", "item": "85", "act": "การพัฒนารูปแบบการจัดประชุม PCT เพื่อวิเคราะห์ผลลัพธ์และปัจจัยที่ส่งผลต่อความสำเร็จหรือปัญหาในการดูแลต่อเนื่อง จำแนกตามกลุ่มโรค พื้นที่และปัจจัยทางสังคม เพื่อนำไปพัฒนาปรับปรุงเชิงระบบ", "name": "ผู้ป่วย DM ที่มีผลตรวจ HbA1c < 7", "unit": "pct", "op": ">", "val": 40, "freq": "m", "owners": ["นางประพัฒน์สร พิมพ์ณุวงศ์"], "id": "q078"}, {"t": "IV-1", "item": "85", "act": "การพัฒนารูปแบบการจัดประชุม PCT เพื่อวิเคราะห์ผลลัพธ์และปัจจัยที่ส่งผลต่อความสำเร็จหรือปัญหาในการดูแลต่อเนื่อง จำแนกตามกลุ่มโรค พื้นที่และปัจจัยทางสังคม เพื่อนำไปพัฒนาปรับปรุงเชิงระบบ", "name": "อัตราการคงอยู่ในระบบบำบัดรักษาในผู้ป่วยบำบัดยาเสพติด (Retention rate)", "unit": "pct", "op": ">", "val": 60, "freq": "m", "owners": ["นางสาวนิตยา สุ่มมาตย์"], "id": "q079"}, {"t": "IV-1", "item": "85", "act": "การพัฒนารูปแบบการจัดประชุม PCT เพื่อวิเคราะห์ผลลัพธ์และปัจจัยที่ส่งผลต่อความสำเร็จหรือปัญหาในการดูแลต่อเนื่อง จำแนกตามกลุ่มโรค พื้นที่และปัจจัยทางสังคม เพื่อนำไปพัฒนาปรับปรุงเชิงระบบ", "name": "ร้อยละของผู้ป่วยที่กลับไปใช้ยาเสพติดซ้ำใน 3 เดือน", "unit": "pct", "op": "<", "val": 30, "freq": "m", "owners": ["นางสาวนิตยา สุ่มมาตย์"], "id": "q080"}, {"t": "IV-1", "item": "85", "act": "การพัฒนารูปแบบการจัดประชุม PCT เพื่อวิเคราะห์ผลลัพธ์และปัจจัยที่ส่งผลต่อความสำเร็จหรือปัญหาในการดูแลต่อเนื่อง จำแนกตามกลุ่มโรค พื้นที่และปัจจัยทางสังคม เพื่อนำไปพัฒนาปรับปรุงเชิงระบบ", "name": "อัตราการขาดนัดของคลินิกจิตเวชผู้ใหญ่", "unit": "pct", "op": "<", "val": 5, "freq": "m", "owners": ["นางวนิดา สมศรี"], "id": "q081"}, {"t": "IV-1", "item": "85", "act": "การพัฒนารูปแบบการจัดประชุม PCT เพื่อวิเคราะห์ผลลัพธ์และปัจจัยที่ส่งผลต่อความสำเร็จหรือปัญหาในการดูแลต่อเนื่อง จำแนกตามกลุ่มโรค พื้นที่และปัจจัยทางสังคม เพื่อนำไปพัฒนาปรับปรุงเชิงระบบ", "name": "อัตราการขาดนัดของคลินิกโรคเบาหวาน", "unit": "pct", "op": "<", "val": 5, "freq": "m", "owners": ["นางประพัฒน์สร พิมพ์ณุวงศ์"], "id": "q082"}, {"t": "IV-1", "item": "85", "act": "การพัฒนารูปแบบการจัดประชุม PCT เพื่อวิเคราะห์ผลลัพธ์และปัจจัยที่ส่งผลต่อความสำเร็จหรือปัญหาในการดูแลต่อเนื่อง จำแนกตามกลุ่มโรค พื้นที่และปัจจัยทางสังคม เพื่อนำไปพัฒนาปรับปรุงเชิงระบบ", "name": "อัตราการขาดนัดของคลินิกวัณโรค", "unit": "pct", "op": "<", "val": 5, "freq": "m", "owners": ["นางกชกร ศิริประไพ"], "id": "q083"}, {"t": "IV-1", "item": "85", "act": "การพัฒนารูปแบบการจัดประชุม PCT เพื่อวิเคราะห์ผลลัพธ์และปัจจัยที่ส่งผลต่อความสำเร็จหรือปัญหาในการดูแลต่อเนื่อง จำแนกตามกลุ่มโรค พื้นที่และปัจจัยทางสังคม เพื่อนำไปพัฒนาปรับปรุงเชิงระบบ", "name": "อัตราการขาดนัดของคลินิกแสงตะวัน(ผู้ป่วย HIV)", "unit": "pct", "op": "<", "val": 5, "freq": "m", "owners": ["นางสาวนภัสราภรณ์ โสภาบุตร"], "id": "q084"}, {"t": "IV-1", "item": "86", "act": "การพัฒนารูปแบบการกำหนดตัวชี้วัดกระบวนการดูแลและผลลัพธ์ทางคลินิกของโรคสำคัญให้สอดคล้องกับแนวทางการรักษาและบริบทของโรงพยาบาล เช่นระยะเวลาการได้รับยาปฏิชีวนะในผู้ป่วยติดเชื้อรุนแรง การได้รับสารน้ำอย่างเพียงพอ การ Refer For CT Brain ในเคส Head injuryภายในเวลาที่กำหนด และการใช้ AWS Protocol", "name": "ผู้ป่วย Sepsis ได้รับยาปฏิชีวนะภายใน 1 ชั่วโมง", "unit": "pct", "op": ">=", "val": 100, "freq": "m", "owners": ["นางสาวสุกัญญา ทองหล่อ", "นางสาวเทพปรียา โคมวย"], "id": "q085"}, {"t": "IV-1", "item": "86", "act": "การพัฒนารูปแบบการกำหนดตัวชี้วัดกระบวนการดูแลและผลลัพธ์ทางคลินิกของโรคสำคัญให้สอดคล้องกับแนวทางการรักษาและบริบทของโรงพยาบาล เช่นระยะเวลาการได้รับยาปฏิชีวนะในผู้ป่วยติดเชื้อรุนแรง การได้รับสารน้ำอย่างเพียงพอ การ Refer For CT Brain ในเคส Head injuryภายในเวลาที่กำหนด และการใช้ AWS Protocol", "name": "ผู้ป่วย Sepsis ได้รับสารน้ำที่เพียงพอตามแนวทาง", "unit": "pct", "op": ">", "val": 80, "freq": "m", "owners": ["นางสาวสุกัญญา ทองหล่อ", "นางสาวเทพปรียา โคมวย"], "id": "q086"}, {"t": "IV-1", "item": "86", "act": "การพัฒนารูปแบบการกำหนดตัวชี้วัดกระบวนการดูแลและผลลัพธ์ทางคลินิกของโรคสำคัญให้สอดคล้องกับแนวทางการรักษาและบริบทของโรงพยาบาล เช่นระยะเวลาการได้รับยาปฏิชีวนะในผู้ป่วยติดเชื้อรุนแรง การได้รับสารน้ำอย่างเพียงพอ การ Refer For CT Brain ในเคส Head injuryภายในเวลาที่กำหนด และการใช้ AWS Protocol", "name": "ผู้ป่วย Sepsis ที่มีอาการทรุดลงระหว่างรักษาในโรงพยาบาล (Unplan refer/death) มีแนวโน้มลดลงเมื่อเปรียบเทียบกับไตรมาสที่แล้ว", "unit": "pct", "op": null, "val": null, "freq": "m", "owners": ["นางสาวสุกัญญา ทองหล่อ"], "id": "q087"}, {"t": "IV-1", "item": "86", "act": "การพัฒนารูปแบบการกำหนดตัวชี้วัดกระบวนการดูแลและผลลัพธ์ทางคลินิกของโรคสำคัญให้สอดคล้องกับแนวทางการรักษาและบริบทของโรงพยาบาล เช่นระยะเวลาการได้รับยาปฏิชีวนะในผู้ป่วยติดเชื้อรุนแรง การได้รับสารน้ำอย่างเพียงพอ การ Refer For CT Brain ในเคส Head injuryภายในเวลาที่กำหนด และการใช้ AWS Protocol", "name": "ผู้ป่วยที่มีคะแนน Early Warning Score ผิดปกติได้รับการตอบสนองตามเกณฑ์", "unit": "pct", "op": ">=", "val": 90, "freq": "m", "owners": ["นางสาวสุกัญญา ทองหล่อ"], "id": "q088"}, {"t": "IV-1", "item": "86", "act": "การพัฒนารูปแบบการกำหนดตัวชี้วัดกระบวนการดูแลและผลลัพธ์ทางคลินิกของโรคสำคัญให้สอดคล้องกับแนวทางการรักษาและบริบทของโรงพยาบาล เช่นระยะเวลาการได้รับยาปฏิชีวนะในผู้ป่วยติดเชื้อรุนแรง การได้รับสารน้ำอย่างเพียงพอ การ Refer For CT Brain ในเคส Head injuryภายในเวลาที่กำหนด และการใช้ AWS Protocol", "name": "ร้อยละผู้ป่วย Head Injury ที่ได้รับ CT Brain ภายในเวลาที่กำหนด", "unit": "pct", "op": ">", "val": 90, "freq": "m", "owners": ["นางจิรภิญญานันท์ อินทร์ขาว"], "id": "q089"}, {"t": "IV-1", "item": "86", "act": "การพัฒนารูปแบบการกำหนดตัวชี้วัดกระบวนการดูแลและผลลัพธ์ทางคลินิกของโรคสำคัญให้สอดคล้องกับแนวทางการรักษาและบริบทของโรงพยาบาล เช่นระยะเวลาการได้รับยาปฏิชีวนะในผู้ป่วยติดเชื้อรุนแรง การได้รับสารน้ำอย่างเพียงพอ การ Refer For CT Brain ในเคส Head injuryภายในเวลาที่กำหนด และการใช้ AWS Protocol", "name": "ผู้ป่วย Alcohol withdrawal syndrome เกิดภาวะ Aspiration pneumonia ระหว่างเข้ารับการรักษาในโรงพยาบาล", "unit": "pct", "op": "<=", "val": 0, "freq": "m", "owners": ["นางสาวอุทุมพร นาจำปา"], "id": "q090"}, {"t": "IV-1", "item": "86", "act": "การพัฒนารูปแบบการกำหนดตัวชี้วัดกระบวนการดูแลและผลลัพธ์ทางคลินิกของโรคสำคัญให้สอดคล้องกับแนวทางการรักษาและบริบทของโรงพยาบาล เช่นระยะเวลาการได้รับยาปฏิชีวนะในผู้ป่วยติดเชื้อรุนแรง การได้รับสารน้ำอย่างเพียงพอ การ Refer For CT Brain ในเคส Head injuryภายในเวลาที่กำหนด และการใช้ AWS Protocol", "name": "ผู้ป่วยได้รับการดูแลตามแนวทาง AWS Protocol ครบถ้วน", "unit": "pct", "op": ">=", "val": 100, "freq": "m", "owners": ["นางสาวอุทุมพร นาจำปา"], "id": "q091"}, {"t": "IV-1", "item": "86", "act": "การพัฒนารูปแบบการกำหนดตัวชี้วัดกระบวนการดูแลและผลลัพธ์ทางคลินิกของโรคสำคัญให้สอดคล้องกับแนวทางการรักษาและบริบทของโรงพยาบาล เช่นระยะเวลาการได้รับยาปฏิชีวนะในผู้ป่วยติดเชื้อรุนแรง การได้รับสารน้ำอย่างเพียงพอ การ Refer For CT Brain ในเคส Head injuryภายในเวลาที่กำหนด และการใช้ AWS Protocol", "name": "อัตราการเข้าถึงบริการของผู้ที่กลับไปใช้ซ้ำใน 3 เดือนเข้ารับการบำบัดรักษา", "unit": "pct", "op": ">=", "val": 90, "freq": "m", "owners": ["นางสาวนิตยา สุ่มมาตย์"], "id": "q092"}, {"t": "IV-1", "item": "91", "act": "การพัฒนารูปแบบการกำหนดตัวชี้วัดด้านความปลอดภัยในกระบวนการดูแลผู้ป่วยครอบคลุมความคลาดเคลื่อนในการวินิจฉัย การระบุตัวผู้ป่วยผิดพลาดและเหตุการณ์ไม่พึงประสงค์สำคัญในทุกระดับความรุนแรง", "name": "ผู้ป่วยที่ สงสัย Missed/Delayed diagnosis ได้รับการทบทวนสาเหตุ ที่ ER", "unit": "pct", "op": ">=", "val": 100, "freq": "m", "owners": ["นางสาวประกายแก้ว กาหลง"], "id": "q093"}, {"t": "IV-1", "item": "91", "act": "การพัฒนารูปแบบการกำหนดตัวชี้วัดด้านความปลอดภัยในกระบวนการดูแลผู้ป่วยครอบคลุมความคลาดเคลื่อนในการวินิจฉัย การระบุตัวผู้ป่วยผิดพลาดและเหตุการณ์ไม่พึงประสงค์สำคัญในทุกระดับความรุนแรง", "name": "ผู้ป่วยที่ สงสัย Missed/Delayed diagnosis ได้รับการทบทวนสาเหตุ ที่ IPD", "unit": "pct", "op": ">=", "val": 100, "freq": "m", "owners": ["นางสาวณัฐฐา สุขใจ"], "id": "q094"}, {"t": "IV-1", "item": "91", "act": "การพัฒนารูปแบบการจัดระบบทบทวนและวิเคราะห์เหตุการณ์ด้านความปลอดภัยโดยวิเคราะห์สาเหตุและปัจจัยที่เกี่ยวข้อง เช่น ภาระงาน ช่วงเวลา อัตรากำลัง สมรรถนะบุคลากร ไตรมาสละ 1 ครั้ง", "name": "การตรวจสอบตัวตนผู้ป่วยครบถ้วนก่อนให้บริการสำคัญ เช่นให้ยา ให้เลือด ทำหัตถการ", "unit": "pct", "op": ">=", "val": 100, "freq": "m", "owners": ["นางจิรภิญญานันท์ อินทร์ขาว"], "id": "q095"}, {"t": "IV-1", "item": "91", "act": "การพัฒนาระบบการสื่อสารผลการเรียนรู้และแนวทางป้องกันเหตุการณ์ด้านความปลอดภัยแก่หน่วยงานที่เกี่ยวข้อง เพื่อสร้างวัฒนธรรมความปลอดภัยในองค์กร", "name": "อัตราการเกิดอุบัติการณ์ระบุตัวผู้ป่วยผิดพลาดทุกระดับความรุนแรง", "unit": "pct", "op": "<=", "val": 0, "freq": "m", "owners": ["นางจิรภิญญานันท์ อินทร์ขาว"], "id": "q096"}, {"t": "IV-1", "item": "92", "act": "การพัฒนารูปแบบการกำหนดตัวชี้วัดด้านความปลอดภัยในการดูแล line/tube/catheter และกระบวนการห้องปฏิบัติการ โดยครอบคลุมเหตุการณ์สำคัญ เช่น การเลื่อนหลุดของท่อช่วยหายใจความคลาดเคลื่อนของสิ่งส่งตรวจ การรายงานผลล่าช้า และการปฏิเสธสิ่งส่งตรวจ", "name": "อัตราการเลื่อนหลุดของ ETT ระหว่าง refer", "unit": "pct", "op": "<=", "val": 0, "freq": "m", "owners": ["นางจิรภิญญานันท์ อินทร์ขาว"], "id": "q097"}, {"t": "IV-1", "item": "92", "act": "การพัฒนารูปแบบการกำหนดตัวชี้วัดด้านความปลอดภัยในการดูแล line/tube/catheter และกระบวนการห้องปฏิบัติการ โดยครอบคลุมเหตุการณ์สำคัญ เช่น การเลื่อนหลุดของท่อช่วยหายใจความคลาดเคลื่อนของสิ่งส่งตรวจ การรายงานผลล่าช้า และการปฏิเสธสิ่งส่งตรวจ", "name": "อัตราความคลาดเคลื่อนของสิ่งส่งตรวจ (ผิดฉลาก/ผิดผู้ป่วย/เก็บไม่ถูกวิธี)", "unit": "pct", "op": "<=", "val": 0, "freq": "m", "owners": ["นางจิรภิญญานันท์ อินทร์ขาว"], "id": "q098"}, {"t": "IV-1", "item": "92", "act": "การพัฒนารูปแบบการกำหนดตัวชี้วัดด้านความปลอดภัยในการดูแล line/tube/catheter และกระบวนการห้องปฏิบัติการ โดยครอบคลุมเหตุการณ์สำคัญ เช่น การเลื่อนหลุดของท่อช่วยหายใจความคลาดเคลื่อนของสิ่งส่งตรวจ การรายงานผลล่าช้า และการปฏิเสธสิ่งส่งตรวจ", "name": "อัตราการรายงานผลการตรวจทางห้องปฏิบัติการล่าช้า", "unit": "pct", "op": "<", "val": 5, "freq": "m", "owners": ["นางจิรภิญญานันท์ อินทร์ขาว"], "id": "q099"}, {"t": "IV-1", "item": "92", "act": "การพัฒนารูปแบบการจัดประชุมทีมสหวิชาชีพเพื่อวิเคราะห์สาเหตุและปัจจัยที่เกี่ยวข้องกับเหตุการณ์ด้านความปลอดภัย เช่น สมรรถนะบุคลากร ภาระงาน ระบบไฟฟ้าสำรอง และกระบวนการทวนสอบเพื่อนำไปหาแนวทางป้องกันเชิงระบบ", "name": "จัดประชุมทีมสหวิชาชีพเพื่อวิเคราะห์สาเหตุและปัจจัยที่เกี่ยวข้องกับเหตุการณ์ด้านความปลอดภัย", "unit": "count", "op": ">=", "val": 1, "freq": "q", "owners": ["นางจิรภิญญานันท์ อินทร์ขาว"], "id": "q100"}, {"t": "IV-1", "item": "93", "act": "การพัฒนารูปแบบการกำหนดตัวชี้วัดด้านความถูกต้องของการคัดแยกผู้ป่วยฉุกเฉิน ครอบคลุมกรณี Over triage และ Under triage ทุกระดับความรุนแรง", "name": "อัตราการเกิด Under Triage", "unit": "pct", "op": "<", "val": 5, "freq": "m", "owners": ["นางสาวพูลสุข นิลกิจ"], "id": "q101"}, {"t": "IV-1", "item": "93", "act": "การพัฒนารูปแบบการกำหนดตัวชี้วัดด้านความถูกต้องของการคัดแยกผู้ป่วยฉุกเฉิน ครอบคลุมกรณี Over triage และ Under triage ทุกระดับความรุนแรง", "name": "อัตราการเกิด Over Triage", "unit": "pct", "op": "<", "val": 15, "freq": "m", "owners": ["นางสาวพูลสุข นิลกิจ"], "id": "q102"}, {"t": "IV-1", "item": "93", "act": "การพัฒนาระบบทบทวนและวิเคราะห์ข้อมูลการ Triage ผู้ป่วย โดยจำแนกตามกลุ่มโรค ช่วงเวลา หน่วยงานและระดับความรุนแรง เพื่อค้นหาสาเหตุและปัจจัยที่เกี่ยวข้องกับการคลาดเคลื่อน เช่น ภาระงานสมรรถนะบุคลากร ระบบการสื่อสาร และกระบวนการประเมินผู้ป่วย เพื่อนำไปสู่การพัฒนาแนวทางการ Triage หรือระบบ Fast Track ของโรงพยาบาล", "name": "กรณี Over/Under triage ได้รับการทบทวนและวิเคราะห์สาเหตุ", "unit": "pct", "op": ">=", "val": 100, "freq": "m", "owners": ["นางสาวพูลสุข นิลกิจ"], "id": "q103"}];
+const API = ((window.KPI_CONFIG || {}).API_URL || '').trim();
+const POLL_MS = 15000;
+const MON = [['ต.ค.',69],['พ.ย.',69],['ธ.ค.',69],['ม.ค.',70],['ก.พ.',70],['มี.ค.',70],['เม.ย.',70],['พ.ค.',70],['มิ.ย.',70],['ก.ค.',70],['ส.ค.',70],['ก.ย.',70]];
+const MLONG = ['ตุลาคม 2569','พฤศจิกายน 2569','ธันวาคม 2569','มกราคม 2570','กุมภาพันธ์ 2570','มีนาคม 2570','เมษายน 2570','พฤษภาคม 2570','มิถุนายน 2570','กรกฎาคม 2570','สิงหาคม 2570','กันยายน 2570'];
+const UNIT = {pct:'%',count:'',min:' นาที',yn:''};
+const SYM = {'>=':'≥','<=':'≤','<':'<','>':'>'};
+const STAT_TXT = {pass:'ผ่านเป้า',fail:'ไม่ผ่าน',miss:'ยังไม่กรอก',none:'บันทึกแล้ว',na:'–'};
+const now = new Date();
+const CUR = Math.max(0, Math.min(11, (now.getFullYear()-2026)*12 + now.getMonth() - 9));
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = v => v == null ? '' : (Math.round(v*100)/100).toLocaleString('en-US');
+const store = {get(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }, set(k,v){ try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k,v); } catch(e){} }};
+
+const S = {tab: store.get('kpi-tab') || 'dash', m:CUR, owner:'', topic:'', q:'', stat:'all',
+  entries:{}, targets:{}, pending:{}, open:new Set(),
+  token: store.get('kpi-token') || '', me:null, users:[], editUser:null, delUser:null,
+  loaded:false, err:false, updated:null, saving:0, saveErr:false};
+const ROLE_TXT = {admin:'ผู้ดูแลระบบ', staff:'ผู้รับผิดชอบ KPI', viewer:'ผู้ดูอย่างเดียว'};
+const isAdmin = () => !!S.me && S.me.role === 'admin';
+function canEdit(k){
+  if (!S.me) return false;
+  if (S.me.role === 'admin') return true;
+  return S.me.role === 'staff' && k.owners.includes(S.me.owner);
+}
+
+/* ---------- target / status ---------- */
+function tgt(k){ const o = S.targets[k.id]; return o ? {op:o.op, val:o.val} : {op:k.op, val:k.val}; }
+function tgtText(k){
+  const t = tgt(k); if (!t.op) return 'ไม่กำหนดเป้า';
+  if (k.unit === 'yn') return 'ผ่าน';
+  if (t.op === '<=' && t.val === 0) return '= 0' + UNIT[k.unit];
+  return SYM[t.op] + ' ' + fmt(t.val) + UNIT[k.unit] + (k.unit === 'count' ? (k.freq === 'q' ? ' /ไตรมาส' : (k.name.includes('ครั้ง') ? ' ครั้ง/เดือน' : '')) : '');
+}
+const due = (k,m) => k.freq === 'm' || m % 3 === 2;
+const ent = (k,m) => S.entries[k.id + '_' + m];
+const cmp = (op,v,t) => op==='>='?v>=t : op==='>'?v>t : op==='<='?v<=t : v<t;
+function status(k,m){
+  const e = ent(k,m), v = e && e.v != null ? e.v : null, t = tgt(k);
+  if (v == null) return {s: due(k,m) ? 'miss' : 'na', v:null};
+  if (!t.op) return {s:'none', v};
+  return {s: cmp(t.op, v, t.val) ? 'pass' : 'fail', v};
+}
+function valText(k,v){
+  if (v == null) return '';
+  if (k.unit === 'yn') return v >= 1 ? 'ผ่าน' : 'ไม่ผ่าน';
+  return fmt(v) + (k.unit === 'pct' ? '%' : k.unit === 'min' ? ' นาที' : '');
+}
+const owners = [...new Set(K.flatMap(k => k.owners))].sort((a,b) => a.localeCompare(b,'th'));
+const topics = [...new Set(K.map(k => k.t))];
+function filtered(opts={}){
+  const q = S.q.trim().toLowerCase();
+  return K.filter(k => (!S.owner || k.owners.includes(S.owner)) && (!S.topic || k.t === S.topic) &&
+    (!opts.search || !q || (k.name + ' ' + k.act).toLowerCase().includes(q)));
+}
+function tally(list,m){
+  const c = {pass:0,fail:0,miss:0,none:0,na:0,due:0};
+  for (const k of list){ const s = status(k,m).s; c[s]++; if (s !== 'na') c.due++; }
+  return c;
+}
+
+/* ---------- Google Sheet connection ---------- */
+async function load(){
+  if (!API) { S.me = S.me || {username:'demo', name:'โหมดทดลอง', role:'admin', owner:''}; S.loaded = true; applyUser(); renderLive(); render(); return; }
+  if (!S.token) { showLogin(''); return; }
+  try {
+    const d = await post({action:'read', token:S.token});
+    if (!d.ok && d.error === 'auth') { endSession('หมดเวลาการเข้าสู่ระบบ กรุณาเข้าสู่ระบบอีกครั้ง'); return; }
+    if (!d.ok) throw new Error('bad');
+    const first = !S.me;
+    S.me = d.me; S.users = d.users || [];
+    S.entries = Object.assign({}, d.entries || {}, S.pending);
+    S.targets = d.targets || {};
+    S.loaded = true; S.err = false; S.updated = new Date();
+    if (first) { applyUser(); render(); }
+  } catch(e) { S.err = true; }
+  renderLive(); refresh();
+}
+const firstName = o => String(o || '').replace(/^(นางสาว|นาง|นาย)\s*/, '').trim().split(/\s+/)[0];
+function renderBanner(){
+  let h = API ? '' : '<div class="banner">ยังไม่ได้เชื่อม Google Sheet (ใส่ API_URL ในไฟล์ config.js) ตอนนี้ข้อมูลที่กรอกจะหายเมื่อปิดหน้า</div>';
+  if (S.me && S.me.isDefault && S.tab !== 'account') h += '<div class="banner">คุณยังใช้รหัสผ่านเริ่มต้น 1234 ซึ่งคนอื่นเดาได้ง่าย <button class="link" id="bnChange">เปลี่ยนรหัสผ่านตอนนี้</button></div>';
+  $('#banner').innerHTML = h;
+  const b = $('#bnChange'); if (b) b.onclick = () => setTab('account');
+}
+function applyUser(){
+  document.body.classList.remove('out');
+  $('#whoami').innerHTML = `${esc(S.me.name || S.me.username)} <span class="role">${ROLE_TXT[S.me.role] || ''}</span>`;
+  $('#tabUsers').hidden = !isAdmin();
+  document.querySelector('#tabs [data-tab=entry]').hidden = S.me.role === 'viewer';
+  if (S.tab === 'users' && !isAdmin() || S.tab === 'entry' && S.me.role === 'viewer') S.tab = 'dash';
+  if (S.me.role === 'staff' && !S.ownerSet) { S.owner = S.me.owner; S.ownerSet = true; $('#fOwner').value = S.owner; }
+}
+function showLogin(msg){
+  document.body.classList.add('out');
+  $('#lgMsg').textContent = msg || '';
+  clearInterval(pollTimer);
+}
+function endSession(msg){
+  S.token = ''; S.me = null; S.users = []; S.ownerSet = false; S.owner = ''; S.entries = {}; S.pending = {};
+  store.set('kpi-token', null); $('#fOwner').value = '';
+  showLogin(msg);
+}
+async function doLogin(ev){
+  ev.preventDefault();
+  const btn = $('#lgBtn'), u = $('#lgUser').value.trim(), pw = $('#lgPass').value;
+  btn.disabled = true; btn.textContent = 'กำลังตรวจสอบ…'; $('#lgMsg').textContent = '';
+  try {
+    const r = await post({action:'login', username:u, password:pw});
+    if (r.ok) {
+      S.token = r.token; store.set('kpi-token', r.token); S.me = null; $('#lgPass').value = '';
+      await load(); startPolling();
+    } else $('#lgMsg').textContent = r.error === 'locked' ? 'ใส่รหัสผิดหลายครั้ง ระบบพักบัญชีนี้ไว้ 15 นาที' : 'ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง';
+  } catch(e) { $('#lgMsg').textContent = 'เชื่อมต่อระบบไม่ได้ ตรวจอินเทอร์เน็ตแล้วลองอีกครั้ง'; }
+  btn.disabled = false; btn.textContent = 'เข้าสู่ระบบ';
+}
+async function doLogout(){
+  $('#userMenu').open = false;
+  const t = S.token; endSession('ออกจากระบบแล้ว');
+  if (API && t) { try { await post({action:'logout', token:t}); } catch(e) {} }
+}
+async function post(body){
+  const r = await fetch(API, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(body)});
+  return r.json();
+}
+let pollTimer;
+function startPolling(){
+  clearInterval(pollTimer);
+  pollTimer = setInterval(() => { if (!document.hidden && !S.saving && S.token) load(); }, POLL_MS);
+}
+const chain = new Map();
+function save(k,m,patch){
+  const id = k.id + '_' + m, prev = S.entries[id] || {};
+  if (!canEdit(k)) return;
+  const next = {...prev, ...patch, k:k.id, m, by:S.me ? S.me.name : '', at:Date.now()};
+  const empty = next.v == null && next.num == null && next.den == null && !(next.note||'').trim();
+  if (empty) delete S.entries[id]; else S.entries[id] = next;
+  refresh();
+  if (!API) return;
+  S.pending[id] = empty ? {k:k.id, m, v:null} : next;
+  const body = {action:'save', token:S.token, k:k.id, m, v:next.v ?? null, num:next.num ?? null, den:next.den ?? null, note:next.note || ''};
+  const run = async () => {
+    S.saving++; renderLive();
+    for (let attempt = 0; attempt < 3; attempt++){
+      try {
+        const res = await post(body);
+        if (res.ok) { S.saveErr = false; break; }
+        if (res.error === 'auth') { endSession('หมดเวลาการเข้าสู่ระบบ ค่าล่าสุดยังไม่ถูกบันทึก กรุณาเข้าสู่ระบบแล้วกรอกอีกครั้ง'); break; }
+        if (res.error === 'forbidden') { S.saveErr = true; delete S.pending[id]; break; }
+        S.saveErr = true; break;
+      } catch(e) { S.saveErr = true; await new Promise(r => setTimeout(r, 1500 * (attempt + 1))); }
+    }
+    if (S.pending[id] && S.pending[id].at === next.at) delete S.pending[id];
+    if (S.pending[id] && empty) delete S.pending[id];
+    S.saving--; renderLive();
+    if (!S.saving) load();
+  };
+  chain.set(id, (chain.get(id) || Promise.resolve()).then(run));
+}
+async function saveTarget(k, op, val){
+  S.targets[k.id] = op ? {op, val} : {op:null, val:null}; refresh();
+  if (!API) return;
+  try { const r = await post({action:'target', token:S.token, k:k.id, op, val}); if (!r.ok) S.saveErr = true; } catch(e) { S.saveErr = true; }
+  renderLive(); load();
+}
+
+/* ---------- shared UI ---------- */
+function setupFilters(){
+  $('#fOwner').innerHTML = '<option value="">ผู้รับผิดชอบทุกคน</option>' + owners.map(o => `<option>${esc(o)}</option>`).join('');
+  $('#fTopic').innerHTML = '<option value="">ทุกหัวข้อ</option>' + topics.map(t => `<option value="${t}">หัวข้อ ${t}</option>`).join('');
+  $('#count').textContent = K.length + ' ตัวชี้วัด';
+  $('#months').innerHTML = MON.map((m,i) => `<button data-m="${i}" class="${i===CUR?'now':''}" aria-pressed="${i===S.m}">${m[0]} ${m[1]}</button>`).join('');
+  $('#months').onclick = e => { const b = e.target.closest('button'); if (!b) return; S.m = +b.dataset.m; syncMonths(); render(); };
+  $('#fOwner').onchange = e => { S.owner = e.target.value; render(); };
+  $('#fTopic').onchange = e => { S.topic = e.target.value; render(); };
+  $('#fStat').onchange = e => { S.stat = e.target.value; render(); };
+  let tm; $('#fQ').oninput = e => { clearTimeout(tm); tm = setTimeout(() => { S.q = e.target.value; render(); }, 180); };
+  $('#tabs').onclick = e => { const b = e.target.closest('button'); if (b) setTab(b.dataset.tab); };
+  $('#xl').onclick = exportXLSX;
+  $('#loginForm').onsubmit = doLogin;
+  $('#logoutBtn').onclick = doLogout;
+  $('#goAccount').onclick = () => { $('#userMenu').open = false; setTab('account'); };
+}
+function setTab(t){ if (S.me && (t === 'entry' && S.me.role === 'viewer' || t === 'users' && S.me.role !== 'admin')) t = 'dash'; S.tab = t; store.set('kpi-tab', t); render(); }
+function syncMonths(){ document.querySelectorAll('#months button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.m === S.m)); }
+function renderLive(){
+  const el = $('#live');
+  el.classList.toggle('on', !!API && S.loaded && !S.err);
+  el.classList.toggle('err', S.err || S.saveErr);
+  let t;
+  if (!API) t = 'โหมดทดลอง';
+  else if (S.saving) t = 'กำลังบันทึก…';
+  else if (S.saveErr) t = 'บันทึกไม่สำเร็จ ตรวจอินเทอร์เน็ต';
+  else if (S.err) t = 'เชื่อมต่อไม่ได้ กำลังลองใหม่';
+  else if (!S.loaded) t = 'กำลังโหลดข้อมูล…';
+  else t = 'ออนไลน์ · อัปเดต ' + S.updated.toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+  $('#livetxt').textContent = t;
+}
+const pill = s => `<span class="pill ${s}">${s==='pass'?'✓ ':s==='fail'?'✕ ':s==='miss'?'○ ':''}${STAT_TXT[s]}</span>`;
+function render(){
+  document.querySelectorAll('#tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === S.tab));
+  $('#fQ').hidden = S.tab === 'dash'; $('#fStat').hidden = S.tab !== 'entry';
+  const admin = S.tab === 'users' || S.tab === 'account';
+  $('#months').hidden = S.tab === 'matrix' || admin;
+  document.querySelector('.filters').hidden = admin;
+  if (!S.me) return;
+  renderBanner();
+  if (S.tab === 'dash') renderDash(); else if (S.tab === 'entry') renderEntry(); else if (S.tab === 'users') renderUsers(); else if (S.tab === 'account') renderAccount(); else renderMatrix();
+}
+function refresh(){
+  if (!S.me) return;
+  if (S.tab === 'entry' && document.querySelector('#view .rowk, #view .empty')) refreshEntry();
+  else if (S.tab === 'users' || S.tab === 'account') { if (!document.querySelector('#view form')) render(); }
+  else render();
+}
+
+/* ---------- dashboard ---------- */
+function stackHTML(c, total, pre){
+  const parts = [['pass','ผ่านเป้า'],['fail','ไม่ผ่าน'],['miss','ยังไม่กรอก'],['none','บันทึกแล้ว (ไม่มีเป้า)']];
+  return parts.filter(p => c[p[0]]).map(p => `<i class="c-${p[0]}" style="flex:${c[p[0]]}" data-tip="${esc(pre)}${p[1]} ${c[p[0]]} จาก ${total}"></i>`).join('');
+}
+/* ---------- LINE summary text ---------- */
+const shortName = o => o.replace(/^(นางสาว|นาง|นาย)\s*/, '').split(' ')[0];
+const clip = (t, n) => t.length > n ? t.slice(0, n - 1) + '…' : t;
+function lineSummary(list, m){
+  const c = tally(list, m), ev = c.pass + c.fail;
+  const fill = c.due ? Math.round((c.due - c.miss) / c.due * 100) : 0;
+  const scope = (S.owner ? ' · ' + shortName(S.owner) : '') + (S.topic ? ' · หัวข้อ ' + S.topic : '');
+  const L = [`📊 KPI ทีม PCT · ${MLONG[m]}${scope}`,
+    `✅ ผ่านเป้า ${c.pass}  ❌ ไม่ผ่าน ${c.fail}  ⏳ ยังไม่กรอก ${c.miss}`,
+    `กรอกแล้ว ${fill}% (${c.due - c.miss}/${c.due} ข้อที่ครบกำหนด)` + (ev ? ` · ผ่านเป้า ${Math.round(c.pass / ev * 100)}% ของที่มีเป้า` : '')];
+  const missBy = {};
+  list.forEach(k => { if (status(k,m).s === 'miss') k.owners.forEach(o => { missBy[o] = (missBy[o] || 0) + 1; }); });
+  const mo = Object.entries(missBy).sort((a,b) => b[1] - a[1]);
+  if (mo.length){ L.push('', '⏳ ยังไม่กรอก'); mo.forEach(([o,n]) => L.push(`• คุณ${shortName(o)} ${n} ข้อ`)); }
+  const fails = list.filter(k => status(k,m).s === 'fail'), failBy = {};
+  fails.forEach(k => k.owners.forEach(o => { failBy[o] = (failBy[o] || 0) + 1; }));
+  const fo = Object.entries(failBy).sort((a,b) => b[1] - a[1]);
+  if (fo.length){ L.push('', `❌ ไม่ผ่านเป้า ${fails.length} ข้อ`); fo.forEach(([o,n]) => L.push(`• คุณ${shortName(o)} ${n} ข้อ`)); }
+  if (!mo.length && !fails.length && c.due) L.push('', '🎉 กรอกครบและผ่านเป้าทุกข้อ');
+  L.push('', '🔗 ดู/กรอกข้อมูล: ' + location.origin + location.pathname);
+  return L.join('\n');
+}
+function renderDash(){
+  const list = filtered(), c = tally(list, S.m), ev = c.pass + c.fail;
+  const fill = c.due ? Math.round((c.due - c.miss) / c.due * 100) : 0;
+  const rate = ev ? Math.round(c.pass / ev * 100) : null;
+  let h = `<section class="sec"><h2>ภาพรวม ${MLONG[S.m]} <small>${S.owner ? esc(S.owner) : 'ทุกคน'}${S.topic ? ' · หัวข้อ ' + S.topic : ''}</small></h2>
+   <div class="kpis">
+    <div class="fig"><div class="l">ตัวชี้วัดที่ครบกำหนดเดือนนี้</div><div class="n">${c.due}<small> / ${list.length}</small></div></div>
+    <div class="fig good"><div class="l">ผ่านเป้า</div><div class="n">${c.pass}</div></div>
+    <div class="fig bad"><div class="l">ไม่ผ่านเป้า</div><div class="n">${c.fail}</div></div>
+    <div class="fig miss"><div class="l">ยังไม่กรอก</div><div class="n">${c.miss}</div></div>
+    <div class="fig"><div class="l">อัตราผ่านเป้า (จากที่มีเป้า)</div><div class="n">${rate == null ? '–' : rate + '<small>%</small>'}</div></div>
+    <div class="fig"><div class="l">กรอกข้อมูลครบแล้ว</div><div class="n">${fill}<small>%</small></div></div>
+   </div>
+   <div class="panel" style="margin-top:10px"><div class="stack" style="margin:0;height:18px">${c.due ? stackHTML(c, c.due, '') : ''}</div>
+   <div class="legend"><span><b class="c-pass"></b>ผ่านเป้า ${c.pass}</span><span><b class="c-fail"></b>ไม่ผ่าน ${c.fail}</span><span><b class="c-miss"></b>ยังไม่กรอก ${c.miss}</span><span><b class="c-none"></b>บันทึกแล้ว ไม่มีเป้า ${c.none}</span></div></div></section>`;
+  const msg = lineSummary(list, S.m);
+  h += `<div class="panel share"><div class="txt"><b>ส่งสรุปเข้ากลุ่ม LINE</b><span>กดแล้วเลือกกลุ่มทีม PCT ข้อความสรุป ${MLONG[S.m]} จะพิมพ์ไว้ให้แล้ว</span></div>
+    <div class="acts"><a class="btn line" id="lineShare" href="https://line.me/R/share?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">ส่งเข้า LINE</a><button class="btn" id="copyMsg" type="button">คัดลอกข้อความ</button></div>
+    <details><summary>ดูข้อความก่อนส่ง</summary><pre id="msgPreview">${esc(msg)}</pre></details></div>`;
+  const tl = topics.filter(t => !S.topic || t === S.topic).map(t => { const l = list.filter(k => k.t === t); return {t, cc:tally(l, S.m), n:l.length}; }).filter(x => x.n);
+  h += `<section class="sec two"><div><h2>แยกตามหัวข้อ</h2><div class="panel"><div class="bars">` +
+    tl.map(x => `<div class="bar"><span class="k">${x.t}</span><div class="stack">${x.cc.due ? stackHTML(x.cc, x.cc.due, x.t + ' · ') : '<i class="c-none" style="flex:1;opacity:.25"></i>'}</div><span class="v">${x.cc.due - x.cc.miss}/${x.cc.due}</span></div>`).join('') +
+    `</div><div class="legend"><span>ตัวเลขท้ายแถว = กรอกแล้ว / ครบกำหนด</span></div></div></div>`;
+  h += `<div><h2>แนวโน้มทั้งปีงบ <small>ถึง${MLONG[CUR]}</small></h2><div class="panel">${trendSVG(list)}</div></div></section>`;
+  const ol = owners.filter(o => !S.owner || o === S.owner).map(o => ({o, cc:tally(list.filter(k => k.owners.includes(o)), S.m)})).filter(x => x.cc.due);
+  ol.sort((a,b) => b.cc.miss - a.cc.miss || b.cc.fail - a.cc.fail);
+  h += `<section class="sec"><h2>รายผู้รับผิดชอบ <small>แตะแถวเพื่อไปกรอกข้อมูลของคนนั้น</small></h2><div class="panel scroll"><table><thead><tr><th>ผู้รับผิดชอบ</th><th class="num">ครบกำหนด</th><th class="num">ผ่าน</th><th class="num">ไม่ผ่าน</th><th class="num">ยังไม่กรอก</th><th style="width:30%">สัดส่วน</th></tr></thead><tbody>` +
+    (ol.map(x => `<tr class="click" data-owner="${esc(x.o)}"><td>${esc(x.o)}</td><td class="num">${x.cc.due}</td><td class="num">${x.cc.pass}</td><td class="num">${x.cc.fail}</td><td class="num">${x.cc.miss}</td><td><div class="stack" style="margin:0;height:10px">${stackHTML(x.cc, x.cc.due, x.o + ' · ')}</div></td></tr>`).join('') || '<tr><td colspan="6" class="empty">ไม่มีข้อมูล</td></tr>') +
+    `</tbody></table></div></section>`;
+  const fails = list.filter(k => status(k,S.m).s === 'fail'), miss = list.filter(k => status(k,S.m).s === 'miss');
+  const item = (k, right) => `<div class="it"><span class="nm">${esc(k.name)}</span><span>${right}</span><span class="mt">${k.t} · ${esc(k.owners.map(o => o.replace(/^(นางสาว|นาง|นาย)/,'')).join(', '))}</span></div>`;
+  h += `<section class="sec two"><div><h2>ไม่ผ่านเป้า <small>${fails.length} ข้อ</small></h2><div class="panel"><div class="list">` +
+    (fails.map(k => item(k, `<span class="pill fail">${valText(k, status(k,S.m).v)}</span> <span style="color:var(--ink3);font-size:12px">เป้า ${esc(tgtText(k))}</span>`)).join('') || '<div class="empty">ไม่มีตัวชี้วัดที่ไม่ผ่านเป้า</div>') +
+    `</div></div></div><div><h2>ยังไม่กรอก <small>${miss.length} ข้อ</small></h2><div class="panel"><div class="list">` +
+    (miss.map(k => item(k, '<span class="pill miss">○ ค้าง</span>')).join('') || '<div class="empty">กรอกครบทุกข้อแล้ว</div>') +
+    `</div>${miss.length ? '<div style="margin-top:10px"><button class="link" id="goMissing">ไปกรอกข้อมูลที่ค้าง</button></div>' : ''}</div></div></section>`;
+  $('#view').innerHTML = h;
+  $('#view').querySelectorAll('tr.click').forEach(r => r.onclick = () => { S.owner = r.dataset.owner; $('#fOwner').value = S.owner; setTab('entry'); });
+  $('#copyMsg').onclick = async () => {
+    const b = $('#copyMsg');
+    try { await navigator.clipboard.writeText(msg); b.textContent = 'คัดลอกแล้ว'; }
+    catch(e) { const d = $('#view .share details'); d.open = true; const r = document.createRange(); r.selectNodeContents($('#msgPreview')); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); b.textContent = 'เลือกข้อความแล้ว กด Ctrl+C'; }
+    setTimeout(() => { b.textContent = 'คัดลอกข้อความ'; }, 2500);
+  };
+  const g = $('#goMissing'); if (g) g.onclick = () => { S.stat = 'miss'; $('#fStat').value = 'miss'; setTab('entry'); };
+}
+function trendSVG(list){
+  const W = 560, H = 230, L = 34, R = 48, T = 14, B = 28, n = 12;
+  const x = i => L + (W - L - R) * i / (n - 1), y = v => T + (H - T - B) * (1 - v / 100);
+  let g = '';
+  [0,50,100].forEach(v => g += `<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--grid)"/><text x="${L-6}" y="${y(v)+4}" font-size="11" text-anchor="end">${v}%</text>`);
+  MON.forEach((m,i) => g += `<text x="${x(i)}" y="${H-8}" font-size="10.5" text-anchor="middle" ${i>CUR?'opacity=".45"':''}>${m[0]}</text>`);
+  const pts = [];
+  for (let i = 0; i <= CUR; i++){
+    const c = tally(list, i), ev = c.pass + c.fail;
+    pts.push(c.due ? {i, rate: ev ? c.pass / ev * 100 : null, fill: (c.due - c.miss) / c.due * 100, has: c.due - c.miss > 0} : null);
+  }
+  const line = (key, color, dash) => {
+    const p = pts.filter(q => q && q[key] != null && (key === 'fill' || q.has));
+    if (!p.length) return '';
+    const d = p.map((q,j) => (j ? 'L' : 'M') + x(q.i).toFixed(1) + ' ' + y(q[key]).toFixed(1)).join(' ');
+    const last = p[p.length-1];
+    return `<path d="${d}" fill="none" stroke="${color}" stroke-width="2" ${dash?'stroke-dasharray="5 4"':''} stroke-linecap="round" stroke-linejoin="round"/>` +
+      p.map(q => `<circle cx="${x(q.i)}" cy="${y(q[key])}" r="${q===last?5:3.5}" fill="${color}" stroke="var(--surface)" stroke-width="2"><title>${MLONG[q.i]} ${Math.round(q[key])}%</title></circle>`).join('') +
+      `<text x="${x(last.i)+8}" y="${y(last[key])+4}" font-size="11.5" style="fill:${color};font-weight:600">${Math.round(last[key])}%</text>`;
+  };
+  const any = pts.some(q => q && q.has);
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="แนวโน้มอัตราผ่านเป้าและความครบถ้วนการกรอกรายเดือน">${g}${line('fill','var(--ink3)',true)}${line('rate','var(--accent)',false)}</svg>
+   <div class="legend"><span><b style="background:var(--accent)"></b>อัตราผ่านเป้า</span><span><b style="background:var(--ink3)"></b>กรอกข้อมูลครบแล้ว</span></div>${any ? '' : '<div class="empty" style="padding-block:6px 0">ยังไม่มีข้อมูลที่กรอก เส้นจะปรากฏเมื่อมีการกรอกข้อมูล</div>'}`;
+}
+
+/* ---------- entry ---------- */
+function inputHTML(k, e){
+  const ro = canEdit(k) ? '' : 'disabled', v = e && e.v != null ? e.v : '';
+  if (k.unit === 'yn') return `<select data-in="v" ${ro} aria-label="ผลลัพธ์"><option value="">— เลือก —</option><option value="1" ${v===1?'selected':''}>ผ่าน</option><option value="0" ${v===0?'selected':''}>ไม่ผ่าน</option></select>`;
+  const step = k.unit === 'count' ? '1' : '0.01', max = k.unit === 'pct' ? 'max="100"' : '';
+  return `<input data-in="v" type="number" inputmode="decimal" min="0" ${max} step="${step}" value="${v}" ${ro} aria-label="ผลลัพธ์"><span class="u">${k.unit==='pct'?'%':k.unit==='min'?'นาที':'ครั้ง'}</span>`;
+}
+function renderEntry(){
+  const list = filtered({search:true}).filter(k => S.stat === 'all' || status(k,S.m).s === S.stat);
+  const note = S.me.role === 'staff' ? `<p class="hint">คุณกรอกได้เฉพาะตัวชี้วัดที่มีชื่อ <b>${esc(S.me.owner)}</b> ข้ออื่นดูได้อย่างเดียว</p>` : '';
+  let h = note + `<section class="sec"><h2>${MLONG[S.m]} <small>${list.length} ตัวชี้วัด · กรอกแล้วบันทึกอัตโนมัติ</small></h2>`;
+  if (!list.length) h += '<div class="panel empty">ไม่พบตัวชี้วัดตามตัวกรองนี้</div>';
+  let lt = null, la = null;
+  for (const k of list){
+    if (k.t !== lt){ lt = k.t; la = null; h += `<div class="grp">หัวข้อ ${k.t}</div>`; }
+    if (k.act !== la){ la = k.act; if (la) h += `<div class="act">${esc(la)}</div>`; }
+    h += `<div class="rowk" data-k="${k.id}">
+      <div class="nm">${esc(k.name)}<div class="ow">${esc(k.owners.join(' · '))}${k.freq==='q'?' · กรอกเมื่อสิ้นไตรมาส':''}</div></div>
+      <div class="tg"><span style="color:var(--ink3)">เป้า</span> <span data-tg>${esc(tgtText(k))}</span></div>
+      <div class="in" data-inwrap>${inputHTML(k, ent(k,S.m))}</div>
+      <div class="st" data-st></div>
+      <button class="more" aria-label="รายละเอียดและหมายเหตุ" title="ตัวตั้ง ตัวหาร หมายเหตุ">⋯</button>
+      <div class="detail" data-detail hidden></div></div>`;
+  }
+  $('#view').innerHTML = h + '</section>';
+  $('#view').querySelectorAll('.rowk').forEach(row => {
+    const k = K.find(x => x.id === row.dataset.k);
+    row.querySelector('.more').onclick = () => { S.open.has(k.id) ? S.open.delete(k.id) : S.open.add(k.id); fillDetail(row,k); };
+  });
+  $('#view').onchange = onEntryChange;
+  refreshEntry();
+}
+function onEntryChange(ev){
+  const t = ev.target, row = t.closest('.rowk'); if (!row) return;
+  const k = K.find(x => x.id === row.dataset.k), kind = t.dataset.in;
+  if (kind === 'top' || kind === 'tval'){
+    if (!isAdmin()) return;
+    const d = row.querySelector('[data-detail]'), op = d.querySelector('[data-in=top]').value, val = parseFloat(d.querySelector('[data-in=tval]').value);
+    if (!op) saveTarget(k, '', null); else if (Number.isFinite(val)) saveTarget(k, op, val);
+    return;
+  }
+  if (!canEdit(k)) return;
+  if (kind === 'v'){ const v = t.value === '' ? null : parseFloat(t.value); save(k, S.m, {v: Number.isFinite(v) ? v : null, num:null, den:null}); }
+  else if (kind === 'num' || kind === 'den'){
+    const d = row.querySelector('[data-detail]'), num = parseFloat(d.querySelector('[data-in=num]').value), den = parseFloat(d.querySelector('[data-in=den]').value);
+    const p = {num: Number.isFinite(num) ? num : null, den: Number.isFinite(den) ? den : null};
+    if (p.num != null && p.den > 0) p.v = Math.round(p.num / p.den * 10000) / 100;
+    save(k, S.m, p);
+  } else if (kind === 'note') save(k, S.m, {note:t.value});
+}
+function fillDetail(row,k){
+  const d = row.querySelector('[data-detail]'), open = S.open.has(k.id), e = ent(k,S.m) || {};
+  d.hidden = !open; if (!open) return;
+  const ro = canEdit(k) ? '' : 'disabled', t = tgt(k);
+  let h = '';
+  if (k.unit === 'pct') h += `<label>ตัวตั้ง (จำนวนที่ผ่าน)<input data-in="num" type="number" min="0" step="1" value="${e.num ?? ''}" ${ro}></label><label>ตัวหาร (จำนวนทั้งหมด)<input data-in="den" type="number" min="0" step="1" value="${e.den ?? ''}" ${ro}></label>`;
+  h += `<label class="wide">หมายเหตุ<textarea data-in="note" rows="2" ${ro}>${esc(e.note || '')}</textarea></label>`;
+  if (isAdmin()) h += `<label>เงื่อนไขเป้าหมาย (ผู้ดูแล)<select data-in="top"><option value="">ไม่กำหนดเป้า</option>${['>=','>','<=','<'].map(o => `<option value="${o}" ${t.op===o?'selected':''}>${SYM[o]}</option>`).join('')}</select></label><label>ค่าเป้าหมาย<input data-in="tval" type="number" step="any" value="${t.val ?? ''}"></label>`;
+  h += `<div class="meta" data-meta></div>`;
+  d.innerHTML = h; metaFor(d, e);
+}
+function metaFor(d, e){
+  const m = d.querySelector('[data-meta]'); if (!m) return;
+  m.textContent = e.at || e.by ? 'แก้ไขล่าสุด' + (e.by ? 'โดย ' + e.by : '') + (e.at ? ' · ' + new Date(e.at).toLocaleString('th-TH') : '') : 'ยังไม่มีการบันทึก';
+}
+function refreshEntry(){
+  document.querySelectorAll('#view .rowk').forEach(row => {
+    const k = K.find(x => x.id === row.dataset.k), e = ent(k,S.m), st = status(k,S.m);
+    row.querySelector('[data-st]').innerHTML = pill(st.s);
+    row.querySelector('[data-tg]').textContent = tgtText(k);
+    const inp = row.querySelector('[data-in=v]');
+    if (inp && document.activeElement !== inp){
+      const nv = e && e.v != null ? String(e.v) : '';
+      if (inp.value !== nv && !(inp.value !== '' && nv !== '' && parseFloat(inp.value) === parseFloat(nv))) inp.value = nv;
+    }
+    const d = row.querySelector('[data-detail]');
+    if (S.open.has(k.id) && d.hidden) fillDetail(row,k);
+    else if (!d.hidden){
+      d.querySelectorAll('[data-in=num],[data-in=den],[data-in=note]').forEach(f => { if (document.activeElement !== f){ const v = e ? (e[f.dataset.in] ?? '') : ''; if (f.value !== String(v)) f.value = v; } });
+      metaFor(d, e || {});
+    }
+  });
+}
+
+/* ---------- account ---------- */
+function renderAccount(){
+  $('#view').innerHTML = `<section class="sec"><h2>บัญชีของฉัน <small>${esc(S.me.username)} · ${ROLE_TXT[S.me.role]}${S.me.owner ? ' · ' + esc(S.me.owner) : ''}</small></h2>
+   <div class="panel"><form class="form" id="pwForm">
+    <label>รหัสผ่านปัจจุบัน<input id="pwOld" type="password" autocomplete="current-password" required></label>
+    <label>รหัสผ่านใหม่ (อย่างน้อย 4 ตัว ห้ามใช้ 1234)<input id="pwNew" type="password" autocomplete="new-password" minlength="4" required></label>
+    <label>ยืนยันรหัสผ่านใหม่<input id="pwNew2" type="password" autocomplete="new-password" minlength="4" required></label>
+    <div class="acts"><button class="btn primary" type="submit" id="pwBtn">เปลี่ยนรหัสผ่าน</button><button class="btn" type="button" id="pwBack">กลับไปหน้า Dashboard</button></div>
+    <div class="wide" id="pwMsg" role="alert"></div></form></div></section>`;
+  $('#pwBack').onclick = () => setTab('dash');
+  $('#pwForm').onsubmit = async ev => {
+    ev.preventDefault();
+    const msg = $('#pwMsg'), a = $('#pwNew').value, b = $('#pwNew2').value;
+    if (a !== b) { msg.className = 'wide msg'; msg.textContent = 'รหัสผ่านใหม่สองช่องไม่ตรงกัน'; return; }
+    if (!API) { msg.className = 'wide msg'; msg.textContent = 'โหมดทดลองเปลี่ยนรหัสไม่ได้'; return; }
+    $('#pwBtn').disabled = true;
+    try {
+      const r = await post({action:'changePassword', token:S.token, old:$('#pwOld').value, password:a});
+      if (r.ok) { S.token = r.token; store.set('kpi-token', r.token); S.me.isDefault = false; ev.target.reset(); msg.className = 'wide ok-msg'; msg.textContent = 'เปลี่ยนรหัสผ่านแล้ว เครื่องอื่นที่เคยเข้าระบบไว้จะต้องเข้าสู่ระบบใหม่'; }
+      else { msg.className = 'wide msg'; msg.textContent = r.error === 'wrong_password' ? 'รหัสผ่านปัจจุบันไม่ถูกต้อง' : r.error === 'default_password' ? 'ห้ามใช้ 1234 เป็นรหัสผ่านใหม่' : 'รหัสผ่านใหม่ต้องยาวอย่างน้อย 4 ตัว'; }
+    } catch(e) { msg.className = 'wide msg'; msg.textContent = 'เชื่อมต่อระบบไม่ได้ ลองอีกครั้ง'; }
+    $('#pwBtn').disabled = false;
+  };
+}
+
+/* ---------- users (admin) ---------- */
+const USER_ERR = {bad_username:'ชื่อผู้ใช้ต้องเป็นตัวอักษรไทยหรืออังกฤษ ตัวเลข ยาว 2–40 ตัว', exists:'มีชื่อผู้ใช้นี้แล้ว ลองเติมนามสกุลตัวแรกต่อท้าย', weak_password:'รหัสผ่านต้องยาวอย่างน้อย 4 ตัว',
+  password_required:'ผู้ใช้ใหม่ต้องตั้งรหัสผ่าน', owner_required:'ผู้รับผิดชอบ KPI ต้องเลือกชื่อในช่องผู้รับผิดชอบ', self_demote:'เปลี่ยนสิทธิ์ของตัวเองไม่ได้ ให้ Admin คนอื่นทำ',
+  self_delete:'ลบบัญชีของตัวเองไม่ได้', forbidden:'เฉพาะผู้ดูแลระบบ'};
+function genPassword(){
+  const c = 'abcdefghjkmnpqrstuvwxyz23456789', a = new Uint32Array(10); crypto.getRandomValues(a);
+  return Array.from(a, x => c[x % c.length]).join('');
+}
+function renderUsers(){
+  const u = S.editUser, isNew = !u || u.isNew;
+  const users = [...S.users].sort((a,b) => (a.role > b.role) - (a.role < b.role) || a.name.localeCompare(b.name, 'th'));
+  const ownerTaken = new Set(S.users.filter(x => x.role === 'staff' && (!u || x.username !== u.username)).map(x => x.owner));
+  const free = owners.filter(o => !ownerTaken.has(o));
+  let h = `<section class="sec"><h2>${u ? (isNew ? 'เพิ่มผู้ใช้' : 'แก้ไขผู้ใช้ ' + esc(u.username)) : 'ผู้ใช้'} <small>${S.users.length} บัญชี${free.length ? ' · ยังไม่มีบัญชี ' + free.length + ' คน' : ''}</small>
+     ${u ? '' : `<span style="margin-left:auto;display:flex;gap:8px;flex-wrap:wrap">${free.length ? `<button class="btn primary" id="uBulk">สร้างบัญชีให้ ${free.length} คนที่ยังไม่มี (รหัส 1234)</button>` : ''}<button class="btn" id="uNew">เพิ่มผู้ใช้ทีละคน</button></span>`}</h2>
+     ${S.bulkMsg ? `<p class="hint ok-msg">${esc(S.bulkMsg)}</p>` : ''}`;
+  if (u) {
+    const role = u.role || 'staff';
+    h += `<div class="panel"><form class="form" id="uForm">
+      <label>ชื่อผู้ใช้ (ชื่อจริง ใช้ล็อกอิน)<input id="uUser" value="${esc(u.username || '')}" ${isNew ? '' : 'disabled'} autocapitalize="none" spellcheck="false" placeholder="เช่น ณัฐฐา" required></label>
+      <label>ชื่อที่แสดง<input id="uName" value="${esc(u.name || '')}" placeholder="เช่น ณัฐฐา สุขใจ" required></label>
+      <label>สิทธิ์<select id="uRole">${Object.entries(ROLE_TXT).map(([k,v]) => `<option value="${k}" ${role===k?'selected':''}>${v}</option>`).join('')}</select></label>
+      <label id="uOwnerWrap" ${role === 'staff' ? '' : 'hidden'}>ชื่อในช่องผู้รับผิดชอบ<select id="uOwner"><option value="">— เลือก —</option>${owners.map(o => `<option ${u.owner===o?'selected':''}>${esc(o)}</option>`).join('')}</select></label>
+      <label>${isNew ? 'รหัสผ่านเริ่มต้น' : 'ตั้งรหัสผ่านใหม่ (เว้นว่างถ้าไม่เปลี่ยน)'}<input id="uPass" value="${isNew ? '1234' : ''}" autocomplete="off" ${isNew ? 'required' : ''}></label>
+      <div class="acts"><button class="btn primary" type="submit" id="uSave">${isNew ? 'สร้างบัญชี' : 'บันทึก'}</button><button class="btn" type="button" id="uCancel">ยกเลิก</button>
+        ${isNew ? '' : '<button class="btn" type="button" id="uReset">รีเซ็ตเป็น 1234</button><button class="btn" type="button" id="uGen">สุ่มรหัสผ่าน</button>'}</div>
+      <p class="hint wide">บอกชื่อผู้ใช้และรหัสผ่านให้เจ้าของบัญชี เขาเปลี่ยนรหัสเองได้ที่เมนูชื่อมุมขวาบน → เปลี่ยนรหัสผ่าน</p>
+      <div class="wide msg" id="uMsg" role="alert"></div></form></div>`;
+  }
+  h += `<div class="panel scroll" style="margin-top:12px;padding:0"><table><thead><tr><th>ชื่อที่แสดง</th><th>ชื่อผู้ใช้</th><th>สิทธิ์</th><th>ผู้รับผิดชอบ KPI</th><th>รหัสผ่าน</th><th>เข้าระบบล่าสุด</th><th></th></tr></thead><tbody>` +
+    (users.map(x => `<tr><td>${esc(x.name)}</td><td>${esc(x.username)}</td><td><span class="role">${ROLE_TXT[x.role] || esc(x.role)}</span></td><td>${esc(x.owner || '–')}</td>
+      <td>${x.isDefault ? '<span class="role warn">ยังเป็น 1234</span>' : 'เปลี่ยนแล้ว'}</td>
+      <td>${x.last ? new Date(x.last).toLocaleString('th-TH', {dateStyle:'medium', timeStyle:'short'}) : '–'}</td>
+      <td style="white-space:nowrap"><button class="link" data-edit="${esc(x.username)}">แก้ไข</button>${x.username === S.me.username ? '' : ` · <button class="link" data-del="${esc(x.username)}" style="color:var(--bad)">${S.delUser === x.username ? 'กดอีกครั้งเพื่อยืนยันลบ' : 'ลบ'}</button>`}</td></tr>`).join('') ||
+     '<tr><td colspan="7" class="empty">ยังไม่มีผู้ใช้</td></tr>') + `</tbody></table></div>`;
+  if (free.length && !u) h += `<p class="hint">ผู้รับผิดชอบที่ยังไม่มีบัญชี: ${free.map(esc).join(' · ')}</p>`;
+  $('#view').innerHTML = h + '</section>';
+  const bb = $('#uBulk'); if (bb) bb.onclick = async () => {
+    if (!API) return;
+    bb.disabled = true; bb.textContent = 'กำลังสร้างบัญชี…';
+    try {
+      const r = await post({action:'bulkCreate', token:S.token});
+      if (r.ok) { S.users = r.users; S.bulkMsg = r.created.length ? `สร้างแล้ว ${r.created.length} บัญชี: ${r.created.join(', ')} · รหัสผ่าน 1234 ทุกบัญชี` : 'ทุกคนมีบัญชีแล้ว'; }
+    } catch(e) { S.bulkMsg = 'สร้างไม่สำเร็จ ลองอีกครั้ง'; }
+    renderUsers();
+  };
+  const nb = $('#uNew'); if (nb) nb.onclick = () => { S.bulkMsg = ''; S.editUser = {isNew:true, role:'staff'}; S.delUser = null; renderUsers(); };
+  $('#view').querySelectorAll('[data-edit]').forEach(b => b.onclick = () => { S.editUser = {...S.users.find(x => x.username === b.dataset.edit)}; S.delUser = null; renderUsers(); });
+  $('#view').querySelectorAll('[data-del]').forEach(b => b.onclick = async () => {
+    const name = b.dataset.del;
+    if (S.delUser !== name) { S.delUser = name; renderUsers(); return; }
+    S.delUser = null;
+    const r = await post({action:'userDelete', token:S.token, username:name});
+    if (r.ok) S.users = r.users; renderUsers();
+  });
+  const f = $('#uForm');
+  if (f) {
+    $('#uRole').onchange = e => { $('#uOwnerWrap').hidden = e.target.value !== 'staff'; };
+    $('#uOwner') && ($('#uOwner').onchange = e => {
+      const full = e.target.value.replace(/^(นางสาว|นาง|นาย)\s*/, '');
+      if (!$('#uName').value) $('#uName').value = full;
+      if (isNew && !$('#uUser').value) $('#uUser').value = firstName(e.target.value);
+    });
+    const rs = $('#uReset'); if (rs) rs.onclick = () => { $('#uPass').value = '1234'; };
+    $('#uCancel').onclick = () => { S.editUser = null; renderUsers(); };
+    const g = $('#uGen'); if (g) g.onclick = () => { $('#uPass').value = genPassword(); };
+    f.onsubmit = async ev => {
+      ev.preventDefault();
+      const body = {action:'userSave', token:S.token, create:isNew, username:$('#uUser').value.trim(), name:$('#uName').value.trim(),
+        role:$('#uRole').value, owner:$('#uRole').value === 'staff' ? $('#uOwner').value : '', password:$('#uPass').value.trim()};
+      if (!API) { $('#uMsg').textContent = 'โหมดทดลองสร้างผู้ใช้ไม่ได้'; return; }
+      $('#uSave').disabled = true;
+      try {
+        const r = await post(body);
+        if (r.ok) { S.users = r.users; S.editUser = null; renderUsers(); return; }
+        $('#uMsg').textContent = USER_ERR[r.error] || 'บันทึกไม่สำเร็จ ลองอีกครั้ง';
+      } catch(e) { $('#uMsg').textContent = 'เชื่อมต่อระบบไม่ได้ ลองอีกครั้ง'; }
+      $('#uSave').disabled = false;
+    };
+  }
+}
+
+/* ---------- yearly matrix ---------- */
+function renderMatrix(){
+  const list = filtered({search:true});
+  let h = `<section class="sec"><h2>ผลรายเดือนทั้งปีงบ <small>${list.length} ตัวชี้วัด</small></h2><div class="panel scroll" style="padding:0"><table class="mx"><thead><tr><th class="nm">ตัวชี้วัด / เป้าหมาย</th>${MON.map(m => `<th>${m[0]} ${m[1]}</th>`).join('')}</tr></thead><tbody>`;
+  let lt = null;
+  for (const k of list){
+    if (k.t !== lt){ lt = k.t; h += `<tr class="g"><td colspan="13">หัวข้อ ${k.t}</td></tr>`; }
+    h += `<tr><td class="nm">${esc(k.name)}<div style="color:var(--ink3);font-size:11.5px">เป้า ${esc(tgtText(k))}</div></td>` +
+      MON.map((_,i) => { const st = status(k,i); const txt = st.v != null ? valText(k, st.v) : st.s === 'miss' && i <= CUR ? '○' : '·'; const cls = st.s === 'miss' && i > CUR ? 'na' : st.s; return `<td><span class="cell ${cls}">${txt}</span></td>`; }).join('') + '</tr>';
+  }
+  $('#view').innerHTML = h + '</tbody></table></div><div class="legend"><span><b class="c-pass"></b>ผ่านเป้า</span><span><b class="c-fail"></b>ไม่ผ่าน</span><span><b class="c-miss"></b>○ ยังไม่กรอก</span><span><b class="c-none"></b>บันทึกแล้ว ไม่มีเป้า</span></div></section>';
+}
+
+/* ---------- Excel export ---------- */
+function exportXLSX(){
+  const btn = $('#xl'), old = btn.textContent;
+  if (typeof XLSX === 'undefined'){ btn.textContent = 'โหลดตัวสร้าง Excel ไม่ได้'; setTimeout(() => btn.textContent = old, 2500); return; }
+  const mh = MON.map(m => m[0] + ' ' + m[1]);
+  const val = [['หัวข้อ','ข้อที่','กิจกรรม','ตัวชี้วัด','เป้าหมาย','ผู้รับผิดชอบ',...mh]];
+  const st = [['หัวข้อ','ตัวชี้วัด','เป้าหมาย',...mh]];
+  const notes = [['หัวข้อ','ตัวชี้วัด','เดือน','ผลลัพธ์','ตัวตั้ง','ตัวหาร','หมายเหตุ','ผู้กรอก','แก้ไขล่าสุด']];
+  K.forEach(k => {
+    val.push([k.t,k.item,k.act,k.name,tgtText(k),k.owners.join(' / '),...MON.map((_,i) => { const e = ent(k,i); return e && e.v != null ? (k.unit === 'yn' ? (e.v >= 1 ? 'ผ่าน' : 'ไม่ผ่าน') : e.v) : ''; })]);
+    st.push([k.t,k.name,tgtText(k),...MON.map((_,i) => { const s = status(k,i).s; return s === 'na' || (s === 'miss' && i > CUR) ? '' : STAT_TXT[s]; })]);
+    MON.forEach((_,i) => { const e = ent(k,i); if (e && (e.v != null || e.note)) notes.push([k.t,k.name,mh[i],e.v ?? '',e.num ?? '',e.den ?? '',e.note || '',e.by || '',e.at ? new Date(e.at).toLocaleString('th-TH') : '']); });
+  });
+  const wb = XLSX.utils.book_new();
+  const add = (rows, name, cols) => { const ws = XLSX.utils.aoa_to_sheet(rows); ws['!cols'] = cols.map(w => ({wch:w})); XLSX.utils.book_append_sheet(wb, ws, name); };
+  add(val, 'ผลรายเดือน', [8,8,40,55,16,30,...MON.map(() => 9)]);
+  add(st, 'สถานะผ่าน-ไม่ผ่าน', [8,55,16,...MON.map(() => 11)]);
+  add(notes, 'รายละเอียดการบันทึก', [8,55,12,10,10,10,50,22,22]);
+  const d = new Date(), stamp = d.getFullYear() + String(d.getMonth()+1).padStart(2,'0') + String(d.getDate()).padStart(2,'0');
+  XLSX.writeFile(wb, `KPI_PCT_2570_${stamp}.xlsx`);
+}
+
+/* ---------- tooltip ---------- */
+document.addEventListener('pointermove', e => {
+  const t = e.target.closest && e.target.closest('[data-tip]'), tip = $('#tip');
+  if (!t){ tip.hidden = true; return; }
+  tip.textContent = t.dataset.tip; tip.hidden = false;
+  tip.style.left = Math.min(e.clientX + 12, innerWidth - 270) + 'px'; tip.style.top = (e.clientY + 14) + 'px';
+});
+
+/* ---------- boot ---------- */
+setupFilters(); renderBanner(); renderLive();
+if (API && !S.token) showLogin('');
+else load().then(() => { if (API && S.token) startPolling(); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden && S.token) load(); });
+</script>
+</body>
+</html>

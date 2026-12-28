@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>คำนวณคาดการณ์ระดับยา Sodium Valproate</title>
+  <style>
+    body {
+      font-family: 'Mitr', sans-serif;
+      background: #e8f5e9;
+      padding: 20px;
+      max-width: 700px;
+      margin: auto;
+      border-radius: 12px;
+      box-shadow: 0 0 15px rgba(76, 175, 80, 0.3);
+    }
+    h1 {
+      color: #2e7d32;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    label {
+      font-weight: bold;
+      margin-top: 15px;
+      display: block;
+      color: #33691e;
+    }
+    input, select {
+      width: 100%;
+      padding: 10px;
+      margin-top: 6px;
+      border-radius: 12px;
+      border: 1px solid #a5d6a7;
+      background-color: #f1f8e9;
+      font-size: 16px;
+    }
+    button {
+      background: #66bb6a;
+      color: white;
+      padding: 12px;
+      border: none;
+      margin-top: 25px;
+      width: 100%;
+      border-radius: 25px;
+      font-size: 18px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+    button:hover {
+      background: #43a047;
+    }
+    .result {
+      padding: 18px;
+      margin-top: 25px;
+      border-radius: 15px;
+      font-size: 18px;
+      line-height: 1.6;
+    }
+    .low {
+      background: #fffde7;
+      border-left: 6px solid #fbc02d;
+    }
+    .normal {
+      background: #c8e6c9;
+      border-left: 6px solid #2e7d32;
+    }
+    .high {
+      background: #ffebee;
+      border-left: 6px solid #d32f2f;
+    }
+    .range {
+      background: #f0f4c3;
+      padding: 15px;
+      margin-top: 20px;
+      border-radius: 12px;
+      font-size: 16px;
+      border-left: 6px solid #9ccc65;
+    }
+    .footer {
+      margin-top: 40px;
+      text-align: center;
+      font-size: 14px;
+      color: #555;
+    }
+    .age-note {
+      font-size: 14px;
+      color: #388e3c;
+      margin-top: 4px;
+    }
+    .logo {
+      text-align: center;
+      margin-bottom: 10px;
+    }
+    .logo img {
+      max-width: 140px;
+      height: auto;
+    }
+  </style>
+</head>
+<body>
+  <div class="logo">
+    <img src="../../assets/pssw-mark.svg" alt="โลโก้โรงพยาบาลโพธิ์ศรีสุวรรณ" style="width: 64px; height: 64px;" />
+  </div>
+
+  <h1>🌿 คำนวณคาดการณ์ระดับยา Sodium Valproate</h1>
+
+  <label for="weight">น้ำหนักตัว (kg):</label>
+  <input type="number" id="weight" placeholder="เช่น 60" />
+
+  <label for="dose">ขนาดยา (mg/วัน):</label>
+  <input type="number" id="dose" placeholder="เช่น 1000" />
+
+  <label for="ageGroup">กลุ่มอายุ:</label>
+  <select id="ageGroup">
+    <option value="adult">ผู้ใหญ่ (8 mL/kg/hr)</option>
+    <option value="child">เด็ก (13 mL/kg/hr)</option>
+  </select>
+  <div class="age-note">
+    🧒 เด็ก = อายุน้อยกว่า 12 ปี &nbsp;&nbsp; 👨‍⚕️ ผู้ใหญ่ = อายุ 12 ปีขึ้นไป
+  </div>
+
+  <button onclick="calculateCss()">✅ คำนวณ Css</button>
+
+  <div class="result" id="result" style="display:none;"></div>
+
+  <div class="range">
+    📌 <strong>ช่วงระดับยาที่เหมาะสม:</strong><br>
+    • สำหรับ <strong>Epilepsy</strong>: 50 – 100 mg/L (บางรายถึง 125)<br>
+    • สำหรับ <strong>Mood stabilizer</strong>: 50 – 100 mg/L
+  </div>
+
+  <div class="footer">
+    👨‍⚕️ พัฒนาโดย <strong>เภสัชกรเมธี แสนการุณ</strong>
+  </div>
+
+  <script>
+    function calculateCss() {
+      const weight = parseFloat(document.getElementById('weight').value);
+      const dose = parseFloat(document.getElementById('dose').value);
+      const ageGroup = document.getElementById('ageGroup').value;
+      const resultBox = document.getElementById('result');
+
+      if (isNaN(weight) || isNaN(dose)) {
+        alert("กรุณากรอกน้ำหนักและขนาดยาให้ครบ");
+        return;
+      }
+
+      const CL_mLkgHr = ageGroup === 'adult' ? 8 : 13;
+      const CL_mL_per_day = CL_mLkgHr * weight * 24;
+      const CL_L_per_day = CL_mL_per_day / 1000;
+      const Css = dose / CL_L_per_day;
+
+      const doseLow = 50 * CL_L_per_day;
+      const doseHigh = 100 * CL_L_per_day;
+
+      let cssClass = "normal";
+      let message = "✅ Css อยู่ในช่วงที่เหมาะสม";
+
+      if (Css < 50) {
+        cssClass = "low";
+        message = "⚠️ Css ต่ำกว่าช่วงที่เหมาะสม (ควรพิจารณาเพิ่มขนาดยา)";
+      } else if (Css > 100) {
+        cssClass = "high";
+        message = "🚨 Css สูงกว่าช่วงที่เหมาะสม (ควรพิจารณาลดขนาดยา)";
+      }
+
+      resultBox.className = `result ${cssClass}`;
+      resultBox.style.display = 'block';
+      resultBox.innerHTML = `
+        <strong>${message}</strong><br>
+        💧 Clearance (CL): ${CL_mL_per_day.toFixed(0)} mL/day (${CL_L_per_day.toFixed(2)} L/day)<br>
+        📊 Css ที่คำนวณได้: <strong>${Css.toFixed(2)} mg/L</strong><br><br>
+        💡 ขนาดยาที่แนะนำ: <strong>${doseLow.toFixed(0)} – ${doseHigh.toFixed(0)} mg/day</strong><br>
+        📘 <small>สูตร: Css = S × F × D / CL</small>
+      `;
+    }
+  </script>
+</body>
+</html>
