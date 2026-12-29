@@ -231,6 +231,38 @@ a {
   transform: scale(0.96);
 }
 
+.install-pill-btn {
+  background-color: var(--apple-blue);
+  border-color: var(--apple-blue);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.install-pill-btn:hover {
+  background-color: var(--apple-blue-hover);
+  border-color: var(--apple-blue-hover);
+}
+
+.install-step {
+  padding: 14px 16px;
+  border-radius: 14px;
+  background-color: var(--bg-canvas);
+}
+
+.install-step strong {
+  display: block;
+  font-size: 14.5px;
+  margin-bottom: 6px;
+  color: var(--ink-primary);
+}
+
+.install-step p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--ink-secondary);
+}
+
 /* ==========================================================================
    Main Hub Container & Hero
    ========================================================================== */

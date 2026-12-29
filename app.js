@@ -552,6 +552,63 @@
     showToast('บันทึกการตั้งค่าลิงก์เรียบร้อยแล้ว');
   });
 
+  // PWA Service Worker & Install Prompt
+  const installAppBtn = document.getElementById('installAppBtn');
+  const installModal = document.getElementById('installModal');
+  const closeInstallBtn = document.getElementById('closeInstallBtn');
+  const doneInstallBtn = document.getElementById('doneInstallBtn');
+  let deferredInstallPrompt = null;
+
+  const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+  if (isStandalone && installAppBtn) {
+    installAppBtn.classList.add('hidden');
+  }
+
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    });
+  }
+
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredInstallPrompt = e;
+    if (installAppBtn) installAppBtn.classList.remove('hidden');
+  });
+
+  window.addEventListener('appinstalled', () => {
+    deferredInstallPrompt = null;
+    if (installAppBtn) installAppBtn.classList.add('hidden');
+    showToast('ติดตั้ง PSSW One App ลงเครื่องเรียบร้อยแล้ว');
+  });
+
+  function closeInstallModal() {
+    if (installModal) installModal.classList.add('hidden');
+  }
+
+  if (installAppBtn) {
+    installAppBtn.addEventListener('click', async () => {
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        const choice = await deferredInstallPrompt.userChoice;
+        if (choice && choice.outcome === 'accepted') {
+          showToast('กำลังติดตั้ง PSSW One App...');
+        }
+        deferredInstallPrompt = null;
+      } else if (installModal) {
+        installModal.classList.remove('hidden');
+      }
+    });
+  }
+
+  if (closeInstallBtn) closeInstallBtn.addEventListener('click', closeInstallModal);
+  if (doneInstallBtn) doneInstallBtn.addEventListener('click', closeInstallModal);
+  if (installModal) {
+    installModal.addEventListener('click', (e) => {
+      if (e.target === installModal) closeInstallModal();
+    });
+  }
+
   window.addEventListener('hashchange', handleRoute);
   window.addEventListener('resize', positionSegmentThumb);
 
