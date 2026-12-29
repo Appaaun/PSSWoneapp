@@ -272,19 +272,14 @@ a {
   background-color: var(--bg-canvas);
 }
 
-.dev-avatar {
-  width: 52px;
-  height: 52px;
-  border-radius: 15px;
-  background: linear-gradient(155deg, #0f5c4e 0%, #198772 100%);
-  color: #ffffff;
-  font-size: 19px;
-  font-weight: 700;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+.dev-avatar-img {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  object-fit: cover;
   flex-shrink: 0;
-  box-shadow: 0 4px 12px rgba(15, 92, 78, 0.22);
+  border: 2px solid var(--bg-card);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
 }
 
 .dev-info strong {
