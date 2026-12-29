@@ -613,20 +613,27 @@
   const contactModal = document.getElementById('contactModal');
   const openContactBtn = document.getElementById('openContactBtn');
   const footerContactBtn = document.getElementById('footerContactBtn');
+  const footerSupportBtn = document.getElementById('footerSupportBtn');
   const closeContactBtn = document.getElementById('closeContactBtn');
   const doneContactBtn = document.getElementById('doneContactBtn');
   const copyEmailBtn = document.getElementById('copyEmailBtn');
 
-  function openContactModal() {
-    if (contactModal) contactModal.classList.remove('hidden');
+  function openContactModal(scrollToSupport) {
+    if (!contactModal) return;
+    contactModal.classList.remove('hidden');
+    if (scrollToSupport) {
+      const box = document.getElementById('supportBox');
+      if (box) setTimeout(() => box.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 50);
+    }
   }
 
   function closeContactModal() {
     if (contactModal) contactModal.classList.add('hidden');
   }
 
-  if (openContactBtn) openContactBtn.addEventListener('click', openContactModal);
-  if (footerContactBtn) footerContactBtn.addEventListener('click', openContactModal);
+  if (openContactBtn) openContactBtn.addEventListener('click', () => openContactModal(false));
+  if (footerContactBtn) footerContactBtn.addEventListener('click', () => openContactModal(false));
+  if (footerSupportBtn) footerSupportBtn.addEventListener('click', () => openContactModal(true));
   if (closeContactBtn) closeContactBtn.addEventListener('click', closeContactModal);
   if (doneContactBtn) doneContactBtn.addEventListener('click', closeContactModal);
   if (contactModal) {

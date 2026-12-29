@@ -85,7 +85,7 @@
       </section>
 
       <footer class="app-footer">
-        <p>จัดทำโดย <strong>ภก.เมธี แสนการุณ</strong> · โรงพยาบาลโพธิ์ศรีสุวรรณ <button type="button" class="footer-contact-btn" id="footerContactBtn">ติดต่อผู้พัฒนา</button></p>
+        <p>จัดทำโดย <strong>ภก.เมธี แสนการุณ</strong> · โรงพยาบาลโพธิ์ศรีสุวรรณ <button type="button" class="footer-contact-btn" id="footerContactBtn">ติดต่อผู้พัฒนา</button> · <button type="button" class="footer-contact-btn" id="footerSupportBtn">สมทบทุนผู้พัฒนา</button></p>
       </footer>
     </main>
   </div>
@@ -170,7 +170,7 @@
         <h3 id="contactModalTitle">ติดต่อผู้พัฒนา</h3>
         <button type="button" class="modal-close" id="closeContactBtn" aria-label="ปิดหน้าต่าง">×</button>
       </div>
-      <div class="modal-body">
+      <div class="modal-body modal-body-scroll">
         <div class="dev-profile">
           <img src="assets/dev-avatar.jpg" alt="เภสัชกรเมธี แสนการุณ" class="dev-avatar-img">
           <div class="dev-info">
@@ -200,6 +200,15 @@
               <a href="mailto:m.saenkarun@gmail.com" class="contact-chip-btn primary">ส่งอีเมล</a>
             </div>
           </div>
+        </div>
+
+        <div class="support-box" id="supportBox">
+          <p class="support-box-title">☕ สมทบทุนสนับสนุนผู้พัฒนา</p>
+          <p class="support-box-desc">สแกน QR พร้อมเพย์เพื่อสนับสนุนค่าดูแลระบบและพัฒนาเครื่องมือเพิ่มเติม</p>
+          <div class="qr-frame">
+            <img src="assets/support-qr.png" alt="PromptPay QR Code สมทบทุนผู้พัฒนา">
+          </div>
+          <a href="assets/support-qr.png" download="PSSW-OneApp-PromptPay-QR.png" class="contact-chip-btn">บันทึก QR Code</a>
         </div>
       </div>
       <div class="modal-footer">
