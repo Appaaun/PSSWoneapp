@@ -39,6 +39,18 @@ window.PSSW_ONEAPP_CONFIG = {
       keywords: ['kpi', 'pct', '2570', 'ตัวชี้วัด', 'excel', 'line', 'sheets']
     },
     {
+      id: 'pssw-injection-had',
+      name: 'ยาฉีด & High Alert Drugs (HAD)',
+      shortName: 'ยาฉีด / HAD',
+      category: 'clinical',
+      path: 'modules/pssw-injection-had/index.html',
+      badge: 'Offline · 117 ยา',
+      icon: 'syringe',
+      accent: 'rose',
+      description: 'ค้นหาแนวทางการบริหารยาฉีดและยาเสี่ยงสูง 117 รายการ พร้อมภาพเอกสารอ้างอิงต้นฉบับ',
+      keywords: ['had', 'high alert', 'ยาฉีด', 'injection', 'ยาเสี่ยงสูง', 'บริหารยา', 'offline']
+    },
+    {
       id: 'pssw-psychi',
       name: 'Clinical Pharmacy จิตเวช',
       shortName: 'จิตเวชคลินิก',
