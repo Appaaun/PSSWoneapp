@@ -354,6 +354,115 @@ a {
 }
 
 /* ==========================================================================
+   Apple-Style Continuous Infinite Marquee
+   ========================================================================== */
+
+.marquee-section {
+  margin: 0 -24px 30px;
+  overflow: hidden;
+  position: relative;
+}
+
+.marquee-viewport {
+  width: 100%;
+  overflow: hidden;
+  padding: 8px 0 12px;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 7%, #000 93%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 7%, #000 93%, transparent 100%);
+}
+
+@keyframes marqueeGlide {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: max-content;
+  animation: marqueeGlide 32s linear infinite;
+  will-change: transform;
+}
+
+.marquee-viewport:hover .marquee-track,
+.marquee-viewport:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+
+.marquee-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px 10px 10px;
+  border: 1px solid var(--hairline-subtle);
+  border-radius: 16px;
+  background-color: var(--bg-card);
+  box-shadow: var(--shadow-card);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform 220ms var(--ease-spring), box-shadow 220ms var(--ease-apple), border-color 180ms var(--ease-apple);
+}
+
+.marquee-item:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: var(--shadow-card-hover);
+  border-color: var(--hairline);
+}
+
+.marquee-squircle {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  flex-shrink: 0;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.35), 0 3px 8px rgba(0, 0, 0, 0.1);
+}
+
+.marquee-squircle svg {
+  width: 19px;
+  height: 19px;
+}
+
+.marquee-text {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+
+.marquee-text strong {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-primary);
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.marquee-text span {
+  font-size: 11.5px;
+  color: var(--ink-secondary);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+  .marquee-viewport {
+    overflow-x: auto;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}
+
+/* ==========================================================================
    Sliding Apple Segmented Control
    ========================================================================== */
 

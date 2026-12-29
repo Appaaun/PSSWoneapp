@@ -612,9 +612,37 @@
   window.addEventListener('hashchange', handleRoute);
   window.addEventListener('resize', positionSegmentThumb);
 
+  function renderMarquee() {
+    const track = document.getElementById('marqueeTrack');
+    if (!track) return;
+    track.innerHTML = '';
+
+    // Duplicate modules twice for a 100% seamless infinite loop
+    const items = [...CONFIG.modules, ...CONFIG.modules];
+    items.forEach((mod, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'marquee-item';
+      if (idx >= CONFIG.modules.length) {
+        btn.setAttribute('aria-hidden', 'true');
+        btn.tabIndex = -1;
+      }
+      btn.innerHTML = `
+        <span class="marquee-squircle accent-${mod.accent}">${ICONS[mod.icon] || ICONS.clipboard}</span>
+        <span class="marquee-text">
+          <strong>${mod.name}</strong>
+          <span>${mod.badge}</span>
+        </span>
+      `;
+      btn.addEventListener('click', () => navigateTo(mod.id));
+      track.appendChild(btn);
+    });
+  }
+
   // Init
   initTheme();
   renderThaiDate();
+  renderMarquee();
   renderSegmentedTabs();
   renderRecent();
   renderApps();
