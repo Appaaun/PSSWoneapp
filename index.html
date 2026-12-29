@@ -30,6 +30,7 @@
         <div class="nav-right">
           <span class="date-caption" id="thaiDateDisplay"></span>
           <button type="button" class="nav-pill-btn install-pill-btn" id="installAppBtn" title="ติดตั้งแอปลงหน้าจอมือถือ">ติดตั้งแอป</button>
+          <button type="button" class="nav-pill-btn" id="openContactBtn">ติดต่อผู้พัฒนา</button>
           <button type="button" class="theme-toggle-btn" id="themeToggleBtn" aria-label="สลับโหมดสว่าง/มืด" title="สลับโหมดสว่าง / โหมดมืด"></button>
           <button type="button" class="nav-pill-btn" id="openSettingsBtn">ตั้งค่าลิงก์</button>
         </div>
@@ -84,7 +85,7 @@
       </section>
 
       <footer class="app-footer">
-        <p>จัดทำโดย <strong>ภก.เมธี แสนการุณ</strong> · โรงพยาบาลโพธิ์ศรีสุวรรณ</p>
+        <p>จัดทำโดย <strong>ภก.เมธี แสนการุณ</strong> · โรงพยาบาลโพธิ์ศรีสุวรรณ <button type="button" class="footer-contact-btn" id="footerContactBtn">ติดต่อผู้พัฒนา</button></p>
       </footer>
     </main>
   </div>
@@ -158,6 +159,51 @@
       </div>
       <div class="modal-footer">
         <button type="button" class="sheet-btn primary" id="doneInstallBtn">เข้าใจแล้ว</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contact Developer Sheet Modal -->
+  <div class="modal-backdrop hidden" id="contactModal" role="dialog" aria-modal="true" aria-labelledby="contactModalTitle">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3 id="contactModalTitle">ติดต่อผู้พัฒนา</h3>
+        <button type="button" class="modal-close" id="closeContactBtn" aria-label="ปิดหน้าต่าง">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="dev-profile">
+          <div class="dev-avatar" aria-hidden="true">มท</div>
+          <div class="dev-info">
+            <strong>เภสัชกรเมธี แสนการุณ</strong>
+            <span>กลุ่มงานเภสัชกรรม · โรงพยาบาลโพธิ์ศรีสุวรรณ</span>
+          </div>
+        </div>
+
+        <div class="contact-list">
+          <div class="contact-item">
+            <div class="contact-item-meta">
+              <small>LinkedIn</small>
+              <span>metee-saenkarun-213657264</span>
+            </div>
+            <div class="contact-actions">
+              <a href="https://www.linkedin.com/in/metee-saenkarun-213657264" target="_blank" rel="noopener" class="contact-chip-btn primary">เปิด LinkedIn ↗</a>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-item-meta">
+              <small>Email</small>
+              <span>m.saenkarun@gmail.com</span>
+            </div>
+            <div class="contact-actions">
+              <button type="button" class="contact-chip-btn" id="copyEmailBtn">คัดลอก</button>
+              <a href="mailto:m.saenkarun@gmail.com" class="contact-chip-btn primary">ส่งอีเมล</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="sheet-btn primary" id="doneContactBtn">ปิด</button>
       </div>
     </div>
   </div>

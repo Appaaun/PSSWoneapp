@@ -609,6 +609,43 @@
     });
   }
 
+  // Contact Developer Modal
+  const contactModal = document.getElementById('contactModal');
+  const openContactBtn = document.getElementById('openContactBtn');
+  const footerContactBtn = document.getElementById('footerContactBtn');
+  const closeContactBtn = document.getElementById('closeContactBtn');
+  const doneContactBtn = document.getElementById('doneContactBtn');
+  const copyEmailBtn = document.getElementById('copyEmailBtn');
+
+  function openContactModal() {
+    if (contactModal) contactModal.classList.remove('hidden');
+  }
+
+  function closeContactModal() {
+    if (contactModal) contactModal.classList.add('hidden');
+  }
+
+  if (openContactBtn) openContactBtn.addEventListener('click', openContactModal);
+  if (footerContactBtn) footerContactBtn.addEventListener('click', openContactModal);
+  if (closeContactBtn) closeContactBtn.addEventListener('click', closeContactModal);
+  if (doneContactBtn) doneContactBtn.addEventListener('click', closeContactModal);
+  if (contactModal) {
+    contactModal.addEventListener('click', (e) => {
+      if (e.target === contactModal) closeContactModal();
+    });
+  }
+  if (copyEmailBtn) {
+    copyEmailBtn.addEventListener('click', async () => {
+      const email = 'm.saenkarun@gmail.com';
+      try {
+        await navigator.clipboard.writeText(email);
+        showToast('คัดลอกอีเมล m.saenkarun@gmail.com แล้ว');
+      } catch {
+        showToast(email);
+      }
+    });
+  }
+
   window.addEventListener('hashchange', handleRoute);
   window.addEventListener('resize', positionSegmentThumb);
 
