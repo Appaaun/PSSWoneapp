@@ -25,6 +25,7 @@
 
         <div class="nav-right">
           <span class="date-caption" id="thaiDateDisplay"></span>
+          <button type="button" class="theme-toggle-btn" id="themeToggleBtn" aria-label="สลับโหมดสว่าง/มืด" title="สลับโหมดสว่าง / โหมดมืด"></button>
           <button type="button" class="nav-pill-btn" id="openSettingsBtn">ตั้งค่าลิงก์</button>
         </div>
       </div>
@@ -125,6 +126,8 @@
       </form>
     </div>
   </div>
+
+  <div class="toast" id="appToast" role="status" aria-live="polite"></div>
 
   <script src="config.js"></script>
   <script src="app.js"></script>

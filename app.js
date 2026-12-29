@@ -1,5 +1,5 @@
 /**
- * PSSW One App — Apple-Style Interactive Hub & 1-Click Cached Workspace
+ * PSSW One App — Apple Interactive Hub (Sliding Tabs, Dark Mode, Specular Sheen, Toast & Cached Workspace)
  */
 (function () {
   'use strict';
@@ -10,6 +10,7 @@
   const STORAGE_FAVS = 'pssw_oneapp_favorites_v1';
   const STORAGE_RECENT = 'pssw_oneapp_recent_v1';
   const STORAGE_EXTERNAL = 'pssw_oneapp_external_urls_v1';
+  const STORAGE_THEME = 'pssw_oneapp_theme_v1';
 
   const ICONS = {
     clipboard: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect><line x1="9" y1="12" x2="15" y2="12"></line><line x1="9" y1="16" x2="13" y2="16"></line></svg>',
@@ -17,19 +18,23 @@
     brain: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 4.44-1.54"></path><path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-4.44-1.54"></path></svg>',
     pediatric: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M8.5 14.5s1.3 1.8 3.5 1.8 3.5-1.8 3.5-1.8"></path><line x1="9" y1="9.5" x2="9.01" y2="9.5"></line><line x1="15" y1="9.5" x2="15.01" y2="9.5"></line></svg>',
     flask: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"></path><path d="M10 3v6.5L4.5 18A2 2 0 0 0 6.2 21h11.6a2 2 0 0 0 1.7-3L14 9.5V3"></path><line x1="7" y1="15" x2="17" y2="15"></line></svg>',
-    activity: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>'
+    activity: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>',
+    sun: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>',
+    moon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>'
   };
 
   // DOM
   const hubPage = document.getElementById('hubPage');
   const moduleWorkspace = document.getElementById('moduleWorkspace');
   const thaiDateDisplay = document.getElementById('thaiDateDisplay');
+  const themeToggleBtn = document.getElementById('themeToggleBtn');
   const moduleSearchInput = document.getElementById('moduleSearchInput');
   const segmentedTabs = document.getElementById('segmentedTabs');
   const recentBlock = document.getElementById('recentBlock');
   const recentRow = document.getElementById('recentRow');
   const appsGrid = document.getElementById('appsGrid');
   const externalSystemsList = document.getElementById('externalSystemsList');
+  const appToast = document.getElementById('appToast');
 
   // Workspace DOM
   const backHomeBtn = document.getElementById('backHomeBtn');
@@ -54,6 +59,7 @@
   let activeTab = 'all';
   let searchQuery = '';
   let activeModuleId = null;
+  let toastTimer = null;
   const mountedFrames = new Map();
 
   function loadSet(key) {
@@ -66,6 +72,38 @@
   }
 
   let favoriteSet = loadSet(STORAGE_FAVS);
+
+  function showToast(message) {
+    if (!appToast) return;
+    appToast.textContent = message;
+    appToast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => appToast.classList.remove('show'), 2200);
+  }
+
+  function applyTheme(theme) {
+    const isDark = theme === 'dark';
+    document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+    if (themeToggleBtn) {
+      themeToggleBtn.innerHTML = isDark ? ICONS.sun : ICONS.moon;
+      themeToggleBtn.title = isDark ? 'เปลี่ยนเป็นโหมดสว่าง' : 'เปลี่ยนเป็นโหมดมืด';
+    }
+    try {
+      localStorage.setItem(STORAGE_THEME, isDark ? 'dark' : 'light');
+    } catch {
+      // ignore
+    }
+  }
+
+  function initTheme() {
+    let saved = 'light';
+    try {
+      saved = localStorage.getItem(STORAGE_THEME) || 'light';
+    } catch {
+      saved = 'light';
+    }
+    applyTheme(saved);
+  }
 
   function saveFavorites() {
     try {
@@ -126,8 +164,16 @@
     }
   }
 
+  function positionSegmentThumb() {
+    const thumb = segmentedTabs.querySelector('.segment-thumb');
+    const activeBtn = segmentedTabs.querySelector('.segment-btn.active');
+    if (!thumb || !activeBtn) return;
+    thumb.style.width = `${activeBtn.offsetWidth}px`;
+    thumb.style.transform = `translateX(${activeBtn.offsetLeft}px)`;
+  }
+
   function renderSegmentedTabs() {
-    segmentedTabs.innerHTML = '';
+    segmentedTabs.innerHTML = '<span class="segment-thumb" aria-hidden="true"></span>';
     CONFIG.tabs.forEach((tab) => {
       const btn = document.createElement('button');
       btn.type = 'button';
@@ -139,12 +185,20 @@
         ? `${tab.label} (${favoriteSet.size})`
         : tab.label;
       btn.addEventListener('click', () => {
+        if (activeTab === tab.id) return;
         activeTab = tab.id;
-        renderSegmentedTabs();
+        segmentedTabs.querySelectorAll('.segment-btn').forEach((b) => {
+          b.classList.remove('active');
+          b.setAttribute('aria-selected', 'false');
+        });
+        btn.classList.add('active');
+        btn.setAttribute('aria-selected', 'true');
+        positionSegmentThumb();
         renderApps();
       });
       segmentedTabs.appendChild(btn);
     });
+    requestAnimationFrame(positionSegmentThumb);
   }
 
   function renderRecent() {
@@ -188,10 +242,13 @@
   }
 
   function toggleFavorite(moduleId) {
+    const mod = CONFIG.modules.find((m) => m.id === moduleId);
     if (favoriteSet.has(moduleId)) {
       favoriteSet.delete(moduleId);
+      if (mod) showToast(`นำ "${mod.shortName}" ออกจากรายการโปรดแล้ว`);
     } else {
       favoriteSet.add(moduleId);
+      if (mod) showToast(`เพิ่ม "${mod.shortName}" ในรายการโปรดแล้ว`);
     }
     saveFavorites();
     renderSegmentedTabs();
@@ -212,11 +269,13 @@
       return;
     }
 
-    list.forEach((mod) => {
+    list.forEach((mod, index) => {
       const isFav = favoriteSet.has(mod.id);
+      const isOpen = mountedFrames.has(mod.id);
       const card = document.createElement('article');
       card.className = 'app-card';
       card.id = `card-${mod.id}`;
+      card.style.animationDelay = `${index * 35}ms`;
       card.tabIndex = 0;
       card.setAttribute('role', 'button');
       card.setAttribute('aria-label', `เปิด ${mod.name}`);
@@ -239,13 +298,23 @@
           </div>
         </div>
         <div class="app-card-footer">
-          <span class="app-badge">${mod.badge}</span>
+          <div class="badge-group">
+            <span class="app-badge">${mod.badge}</span>
+            ${isOpen ? '<span class="live-session-tag">เปิดค้างอยู่</span>' : ''}
+          </div>
           <div class="card-actions">
             <a href="${mod.path}" target="_blank" rel="noopener" class="open-tab-link" data-external="true">แท็บใหม่ ↗</a>
             <button type="button" class="open-pill-btn">เปิด</button>
           </div>
         </div>
       `;
+
+      // Cursor-following subtle specular sheen
+      card.addEventListener('pointermove', (e) => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+        card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+      });
 
       card.addEventListener('click', (e) => {
         if (e.target.closest('[data-fav-id]') || e.target.closest('[data-external]')) return;
@@ -320,6 +389,8 @@
     moduleWorkspace.classList.add('hidden');
     document.title = `${CONFIG.appName} — ${CONFIG.hospitalName}`;
     renderRecent();
+    renderApps();
+    requestAnimationFrame(positionSegmentThumb);
   }
 
   function showModule(mod) {
@@ -406,16 +477,34 @@
   }
 
   // Events
+  if (themeToggleBtn) {
+    themeToggleBtn.addEventListener('click', () => {
+      const current = document.documentElement.getAttribute('data-theme');
+      const next = current === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
+      showToast(next === 'dark' ? 'เปลี่ยนเป็นโหมดมืดแล้ว' : 'เปลี่ยนเป็นโหมดสว่างแล้ว');
+    });
+  }
+
   moduleSearchInput.addEventListener('input', (e) => {
     searchQuery = e.target.value || '';
     renderRecent();
     renderApps();
   });
 
+  moduleSearchInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && searchQuery.trim()) {
+      const matches = getFilteredModules();
+      if (matches.length > 0) {
+        navigateTo(matches[0].id);
+      }
+    }
+  });
+
   document.addEventListener('keydown', (e) => {
-    if (e.key === '/' && document.activeElement !== moduleSearchInput && !activeModuleId && !e.ctrlKey && !e.metaKey) {
+    if ((e.key === '/' || ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k')) && !activeModuleId) {
       const tag = (document.activeElement && document.activeElement.tagName || '').toLowerCase();
-      if (tag !== 'input' && tag !== 'textarea') {
+      if (e.key !== '/' || (tag !== 'input' && tag !== 'textarea')) {
         e.preventDefault();
         moduleSearchInput.focus();
       }
@@ -459,11 +548,14 @@
     saveExternalUrls(next);
     renderExternalSystems();
     closeSettingsModal();
+    showToast('บันทึกการตั้งค่าลิงก์เรียบร้อยแล้ว');
   });
 
   window.addEventListener('hashchange', handleRoute);
+  window.addEventListener('resize', positionSegmentThumb);
 
   // Init
+  initTheme();
   renderThaiDate();
   renderSegmentedTabs();
   renderRecent();
