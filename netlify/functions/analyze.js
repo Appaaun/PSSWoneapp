@@ -1,16 +1,99 @@
-exports.handler = async function(event, context) {
-  const apiKey = process.env.ANTHROPIC_API_KEY;
-  
-  return {
-    statusCode: 200,
-    headers: { 
-      'Content-Type': 'application/json', 
-      'Access-Control-Allow-Origin': '*' 
-    },
-    body: JSON.stringify({ 
-      keyExists: !!apiKey,
-      keyLength: apiKey ? apiKey.length : 0,
-      keyStart: apiKey ? apiKey.substring(0, 15) : 'none'
-    })
+/**
+ * Netlify Function: Proxy for Anthropic Claude Messages API
+ * Used by Clinical Pharmacy จิตเวช (modules/pssw-psychi/index.html)
+ *
+ * Required Environment Variable in Netlify:
+ *   ANTHROPIC_API_KEY = sk-ant-...
+ * Optional:
+ *   ANTHROPIC_MODEL   = claude-sonnet-4-5
+ */
+
+const CORS_HEADERS = {
+  'Content-Type': 'application/json; charset=utf-8',
+  'Access-Control-Allow-Origin': '*',
+  'Access-Control-Allow-Methods': 'POST, OPTIONS',
+  'Access-Control-Allow-Headers': 'Content-Type'
+};
+
+exports.handler = async function (event) {
+  if (event.httpMethod === 'OPTIONS') {
+    return { statusCode: 204, headers: CORS_HEADERS, body: '' };
+  }
+
+  if (event.httpMethod !== 'POST') {
+    return {
+      statusCode: 405,
+      headers: CORS_HEADERS,
+      body: JSON.stringify({ error: { message: 'Method Not Allowed (use POST)' } })
+    };
+  }
+
+  const apiKey = (process.env.ANTHROPIC_API_KEY || '').trim();
+  if (!apiKey) {
+    return {
+      statusCode: 500,
+      headers: CORS_HEADERS,
+      body: JSON.stringify({
+        error: {
+          message:
+            'ยังไม่ได้ตั้งค่า ANTHROPIC_API_KEY ใน Netlify (ไปที่ Site configuration → Environment variables)'
+        }
+      })
+    };
+  }
+
+  let payload;
+  try {
+    payload = JSON.parse(event.body || '{}');
+  } catch {
+    return {
+      statusCode: 400,
+      headers: CORS_HEADERS,
+      body: JSON.stringify({ error: { message: 'รูปแบบคำขอ JSON ไม่ถูกต้อง' } })
+    };
+  }
+
+  if (!Array.isArray(payload.messages) || payload.messages.length === 0) {
+    return {
+      statusCode: 400,
+      headers: CORS_HEADERS,
+      body: JSON.stringify({ error: { message: 'ไม่พบข้อความสำหรับวิเคราะห์ (messages)' } })
+    };
+  }
+
+  const requestBody = {
+    model: process.env.ANTHROPIC_MODEL || payload.model || 'claude-sonnet-4-5',
+    max_tokens: Math.min(Number(payload.max_tokens) || 4096, 4096),
+    messages: payload.messages
   };
+  if (payload.system) {
+    requestBody.system = payload.system;
+  }
+
+  try {
+    const response = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'x-api-key': apiKey,
+        'anthropic-version': '2023-06-01'
+      },
+      body: JSON.stringify(requestBody)
+    });
+
+    const data = await response.json();
+    return {
+      statusCode: response.status,
+      headers: CORS_HEADERS,
+      body: JSON.stringify(data)
+    };
+  } catch (err) {
+    return {
+      statusCode: 502,
+      headers: CORS_HEADERS,
+      body: JSON.stringify({
+        error: { message: 'ไม่สามารถเชื่อมต่อ Anthropic API ได้: ' + (err.message || String(err)) }
+      })
+    };
+  }
 };
