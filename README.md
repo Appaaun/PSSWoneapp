@@ -8,7 +8,7 @@
 |---|---|---|---|---|
 | งานประจำ & ตัวชี้วัด | ภาระงานเภสัชกรรายวัน | `modules/pharmacy-workload/` | `Appaaun/pharmacy-workload` | Google Sheets (Apps Script) |
 | งานประจำ & ตัวชี้วัด | KPI PCT ปีงบ 2570 | `modules/kpi-pct-2570/` | `Appaaun/kpi-pct-2570` | Google Sheets (Apps Script) |
-| คลินิกเภสัชกรรม & คำนวณยา | Drug Info AI + Reference | `modules/drug-info-ai/` | Built-in (`drug-chat.js`) | Gemini API + Google Search Grounding |
+| คลินิกเภสัชกรรม & คำนวณยา | Drug Info AI + Reference | `modules/drug-info-ai/` | Built-in (`drug-chat.js`) | Anthropic API + Web Search |
 | คลินิกเภสัชกรรม & คำนวณยา | ยาฉีด & High Alert Drugs (HAD) | `modules/pssw-injection-had/` | `Appaaun/pssw-injection-had` | Offline (117 รายการยา + ภาพเอกสาร) |
 | คลินิกเภสัชกรรม & คำนวณยา | Clinical Pharmacy จิตเวช | `modules/pssw-psychi/` | `Appaaun/pssw-psychi-v2` | Netlify Functions + Google Sheets |
 | คลินิกเภสัชกรรม & คำนวณยา | คำนวณขนาดยาเด็ก (Peddy) | `modules/peddy/` | `Appaaun/Peddy` | Firebase Firestore |
@@ -20,10 +20,9 @@
 ## การ Deploy ใช้งานจริง
 
 ### 1. Netlify (แนะนำ — รองรับครบทุกโมดูลรวม AI)
-- โปรเจกต์นี้มี `netlify.toml` พร้อมฟังก์ชัน `netlify/functions/analyze.js` (Anthropic) และ `netlify/functions/drug-chat.js` (Gemini + Google Search Grounding)
-- เชื่อมต่อ repository นี้กับ Netlify และตั้งค่า Environment Variables:
-  - `ANTHROPIC_API_KEY` สำหรับโมดูล **Clinical Pharmacy จิตเวช**
-  - `GEMINI_API_KEY` สำหรับโมดูล **Drug Info AI + Reference**
+- โปรเจกต์นี้มี `netlify.toml` พร้อมฟังก์ชัน `netlify/functions/analyze.js` และ `netlify/functions/drug-chat.js` (Anthropic Claude + Web Search)
+- เชื่อมต่อ repository นี้กับ Netlify และตั้งค่า Environment Variable เดียว:
+  - `ANTHROPIC_API_KEY` สำหรับทั้ง **Clinical Pharmacy จิตเวช** และ **Drug Info AI + Reference**
 
 ### 2. GitHub Pages (ฟรี สำหรับโมดูล Static)
 1. ไปที่ **Settings → Pages** ของ repository นี้

@@ -1,11 +1,11 @@
 /**
- * Netlify Function: Drug Information AI Chatbot using Gemini API + Google Search Grounding
+ * Netlify Function: Drug Information AI Chatbot using Anthropic Claude API + Web Search
  * Returns structured clinical pharmacy answers with real, verifiable web references.
  *
  * Required Environment Variable in Netlify:
- *   GEMINI_API_KEY = AIza...
+ *   ANTHROPIC_API_KEY = sk-ant-...
  * Optional:
- *   GEMINI_MODEL   = gemini-2.5-flash
+ *   ANTHROPIC_MODEL   = claude-sonnet-4-5
  */
 
 const CORS_HEADERS = {
@@ -19,7 +19,7 @@ const SYSTEM_INSTRUCTION = `คุณคือ "ผู้ช่วยเภส�
 
 หลักการตอบคำถาม:
 1. ตอบเป็นภาษาไทยที่ชัดเจน กระชับ เป็นระบบ อ้างอิงหลักฐานเชิงประจักษ์ (Evidence-Based Medicine) โดยใช้คำศัพท์ทางการแพทย์/ชื่อยาเป็นภาษาอังกฤษควบคู่ตามมาตรฐานวิชาชีพ
-2. ใช้เครื่องมือ Google Search เพื่อสืบค้นข้อมูลล่าสุดจากแหล่งอ้างอิงที่น่าเชื่อถือ เช่น FDA / DailyMed, PubMed / NCBI, Drugs.com, NICE, WHO, UpToDate/Lexicomp summaries, แนวทางเวชปฏิบัติไทย หรือ อย. / บัญชียาหลักแห่งชาติ
+2. ใช้เครื่องมือ web_search เพื่อสืบค้นข้อมูลล่าสุดจากแหล่งอ้างอิงที่น่าเชื่อถือ เช่น FDA / DailyMed, PubMed / NCBI, Drugs.com, NICE, WHO, UpToDate/Lexicomp summaries, แนวทางเวชปฏิบัติไทย หรือ อย. / บัญชียาหลักแห่งชาติ
 3. จัดโครงสร้างคำตอบให้อ่านง่ายด้วยหัวข้อชัดเจนตามบริบทคำถาม เช่น:
    - **สรุปคำตอบสั้น (Quick Answer)**
    - **รายละเอียดทางคลินิก / ขนาดยา / กลไก** (ถ้าเกี่ยวข้อง)
@@ -40,14 +40,14 @@ exports.handler = async function (event) {
     };
   }
 
-  const apiKey = (process.env.GEMINI_API_KEY || '').trim();
+  const apiKey = (process.env.ANTHROPIC_API_KEY || '').trim();
   if (!apiKey) {
     return {
       statusCode: 500,
       headers: CORS_HEADERS,
       body: JSON.stringify({
         error:
-          'ยังไม่ได้ตั้งค่า GEMINI_API_KEY ใน Netlify (ไปที่ Environment variables → เพิ่ม GEMINI_API_KEY แล้ว Trigger deploy)'
+          'ยังไม่ได้ตั้งค่า ANTHROPIC_API_KEY ใน Netlify (ไปที่ Environment variables → เพิ่ม ANTHROPIC_API_KEY แล้ว Trigger deploy)'
       })
     };
   }
@@ -72,16 +72,16 @@ exports.handler = async function (event) {
     };
   }
 
-  // Convert [{ role: 'user'|'model', text: '...' }] to Gemini contents format
-  const contents = history
+  // Convert [{ role: 'user'|'model'|'assistant', text: '...' }] to Anthropic messages format
+  const messages = history
     .slice(-12)
     .filter((m) => m && typeof m.text === 'string' && m.text.trim())
     .map((m) => ({
-      role: m.role === 'model' ? 'model' : 'user',
-      parts: [{ text: m.text.trim() }]
+      role: m.role === 'model' || m.role === 'assistant' ? 'assistant' : 'user',
+      content: m.text.trim()
     }));
 
-  if (contents.length === 0) {
+  if (messages.length === 0) {
     return {
       statusCode: 400,
       headers: CORS_HEADERS,
@@ -92,35 +92,40 @@ exports.handler = async function (event) {
   const mode = body.mode === 'balance' ? 'balance' : 'max';
   const modePrompt =
     mode === 'balance'
-      ? '\n\nโหมดการตอบ: Balance — ตอบกระชับ ตรงประเด็น อ่านจบเร็วใน 1-2 ย่อหน้าหรือหัวข้อย่อยสั้น ๆ พร้อม Ref'
-      : '\n\nโหมดการตอบ: Max — วิเคราะห์เชิงลึกครบถ้วนตามหลักฐานวิชาการ แสดงขนาดยา การปรับขนาดยา ข้อควรระวัง และการติดตาม พร้อม Ref';
+      ? '\n\nโหมดการตอบ: Balance — ตอบกระชับ ตรงประเด็น อ่านจบเร็วใน 1-2 ย่อหน้าหรือหัวข้อย่อยสั้น ๆ พร้อมอ้างอิง'
+      : '\n\nโหมดการตอบ: Max — วิเคราะห์เชิงลึกครบถ้วนตามหลักฐานวิชาการ แสดงขนาดยา การปรับขนาดยา ข้อควรระวัง และการติดตาม พร้อมอ้างอิง';
 
-  const model = (process.env.GEMINI_MODEL || 'gemini-2.5-flash').trim();
-  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+  const model = (process.env.ANTHROPIC_MODEL || 'claude-sonnet-4-5').trim();
 
   const payload = {
-    system_instruction: {
-      parts: [{ text: SYSTEM_INSTRUCTION + modePrompt }]
-    },
-    contents,
-    tools: [{ google_search: {} }],
-    generationConfig: {
-      temperature: 0.2,
-      maxOutputTokens: mode === 'balance' ? 1200 : 3072
-    }
+    model,
+    max_tokens: mode === 'balance' ? 1500 : 3500,
+    system: SYSTEM_INSTRUCTION + modePrompt,
+    messages,
+    tools: [
+      {
+        type: 'web_search_20250305',
+        name: 'web_search',
+        max_uses: mode === 'balance' ? 3 : 5
+      }
+    ]
   };
 
   try {
-    const res = await fetch(endpoint, {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: {
+        'Content-Type': 'application/json',
+        'x-api-key': apiKey,
+        'anthropic-version': '2023-06-01'
+      },
       body: JSON.stringify(payload)
     });
 
     const data = await res.json();
 
     if (!res.ok) {
-      const msg = (data && data.error && data.error.message) || `Gemini API Error (${res.status})`;
+      const msg = (data && data.error && data.error.message) || `Anthropic API Error (${res.status})`;
       return {
         statusCode: res.status,
         headers: CORS_HEADERS,
@@ -128,47 +133,53 @@ exports.handler = async function (event) {
       };
     }
 
-    const candidate = data.candidates && data.candidates[0];
-    const parts = (candidate && candidate.content && candidate.content.parts) || [];
-    const answerText = parts
-      .map((p) => p.text || '')
-      .join('')
-      .trim();
-
-    // Extract real verified web references from Gemini Google Search groundingMetadata
-    const gm = (candidate && candidate.groundingMetadata) || {};
-    const rawChunks = Array.isArray(gm.groundingChunks) ? gm.groundingChunks : [];
+    const blocks = Array.isArray(data.content) ? data.content : [];
+    const textParts = [];
     const seen = new Set();
     const references = [];
 
-    rawChunks.forEach((chunk) => {
-      const web = chunk && chunk.web;
-      if (!web || !web.uri) return;
-      if (seen.has(web.uri)) return;
-      seen.add(web.uri);
+    function addRef(url, title) {
+      if (!url || seen.has(url)) return;
+      seen.add(url);
       let domain = '';
       try {
-        domain = new URL(web.uri).hostname.replace(/^www\./, '');
+        domain = new URL(url).hostname.replace(/^www\./, '');
       } catch {
         domain = '';
       }
       references.push({
-        title: web.title || domain || 'แหล่งอ้างอิง',
-        url: web.uri,
+        title: title || domain || 'แหล่งอ้างอิง',
+        url,
         domain
       });
+    }
+
+    blocks.forEach((block) => {
+      if (!block) return;
+      if (block.type === 'text' && typeof block.text === 'string') {
+        textParts.push(block.text);
+        if (Array.isArray(block.citations)) {
+          block.citations.forEach((c) => {
+            if (c && c.url) addRef(c.url, c.title);
+          });
+        }
+      } else if (block.type === 'web_search_tool_result' && Array.isArray(block.content)) {
+        block.content.forEach((item) => {
+          if (item && item.type === 'web_search_result' && item.url) {
+            addRef(item.url, item.title);
+          }
+        });
+      }
     });
 
-    const searchQueries = Array.isArray(gm.webSearchQueries) ? gm.webSearchQueries : [];
+    const answerText = textParts.join('\n').trim();
 
     return {
       statusCode: 200,
       headers: CORS_HEADERS,
       body: JSON.stringify({
         answer: answerText || 'ไม่สามารถสร้างคำตอบได้ กรุณาลองถามใหม่อีกครั้ง',
-        references,
-        searchQueries,
-        model
+        references
       })
     };
   } catch (err) {
@@ -176,7 +187,7 @@ exports.handler = async function (event) {
       statusCode: 502,
       headers: CORS_HEADERS,
       body: JSON.stringify({
-        error: 'ไม่สามารถเชื่อมต่อ Gemini API ได้: ' + (err.message || String(err))
+        error: 'ไม่สามารถเชื่อมต่อ Anthropic API ได้: ' + (err.message || String(err))
       })
     };
   }
