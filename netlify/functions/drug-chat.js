@@ -95,7 +95,7 @@ exports.handler = async function (event) {
       ? '\n\nโหมดการตอบ: Balance — ตอบกระชับ ตรงประเด็น อ่านจบเร็วใน 1-2 ย่อหน้าหรือหัวข้อย่อยสั้น ๆ พร้อมอ้างอิง'
       : '\n\nโหมดการตอบ: Max — วิเคราะห์เชิงลึกครบถ้วนตามหลักฐานวิชาการ แสดงขนาดยา การปรับขนาดยา ข้อควรระวัง และการติดตาม พร้อมอ้างอิง';
 
-  const model = (process.env.ANTHROPIC_MODEL || 'claude-sonnet-5-6').trim();
+  const model = (process.env.ANTHROPIC_MODEL || 'claude-haiku-5-5').trim();
 
   const payload = {
     model,

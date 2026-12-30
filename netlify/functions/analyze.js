@@ -61,9 +61,9 @@ exports.handler = async function (event) {
     };
   }
 
-  const requestedModel = payload.model === 'claude-sonnet-4-5' ? 'claude-sonnet-5-6' : payload.model;
+  const requestedModel = payload.model === 'claude-sonnet-4-5' ? 'claude-haiku-5-5' : payload.model;
   const requestBody = {
-    model: process.env.ANTHROPIC_MODEL || requestedModel || 'claude-sonnet-5-6',
+    model: process.env.ANTHROPIC_MODEL || requestedModel || 'claude-haiku-5-5',
     max_tokens: Math.min(Number(payload.max_tokens) || 4096, 4096),
     messages: payload.messages
   };
