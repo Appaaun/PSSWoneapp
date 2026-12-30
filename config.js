@@ -44,11 +44,11 @@ window.PSSW_ONEAPP_CONFIG = {
       shortName: 'ถามยา AI + Ref',
       category: 'clinical',
       path: 'modules/drug-info-ai/index.html',
-      badge: 'Gemini AI + Ref',
+      badge: 'AI + Ref',
       icon: 'chatplus',
       accent: 'sapphire',
       description: 'แชตบอต AI ตอบคำถามเรื่องยา ขนาดยา ปฏิกิริยา และผลข้างเคียง พร้อมสืบค้นลิงก์อ้างอิงจริง',
-      keywords: ['ai', 'chatbot', 'gemini', 'ref', 'reference', 'ถามยา', 'เภสัชสนเทศ', 'drug info', 'interaction']
+      keywords: ['ai', 'chatbot', 'ref', 'reference', 'ถามยา', 'เภสัชสนเทศ', 'drug info', 'interaction']
     },
     {
       id: 'pssw-injection-had',

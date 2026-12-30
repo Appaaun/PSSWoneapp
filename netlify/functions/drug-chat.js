@@ -89,18 +89,24 @@ exports.handler = async function (event) {
     };
   }
 
+  const mode = body.mode === 'balance' ? 'balance' : 'max';
+  const modePrompt =
+    mode === 'balance'
+      ? '\n\nโหมดการตอบ: Balance — ตอบกระชับ ตรงประเด็น อ่านจบเร็วใน 1-2 ย่อหน้าหรือหัวข้อย่อยสั้น ๆ พร้อม Ref'
+      : '\n\nโหมดการตอบ: Max — วิเคราะห์เชิงลึกครบถ้วนตามหลักฐานวิชาการ แสดงขนาดยา การปรับขนาดยา ข้อควรระวัง และการติดตาม พร้อม Ref';
+
   const model = (process.env.GEMINI_MODEL || 'gemini-2.5-flash').trim();
   const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
 
   const payload = {
     system_instruction: {
-      parts: [{ text: SYSTEM_INSTRUCTION }]
+      parts: [{ text: SYSTEM_INSTRUCTION + modePrompt }]
     },
     contents,
     tools: [{ google_search: {} }],
     generationConfig: {
       temperature: 0.2,
-      maxOutputTokens: 2048
+      maxOutputTokens: mode === 'balance' ? 1200 : 3072
     }
   };
 
