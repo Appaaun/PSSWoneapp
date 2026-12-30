@@ -700,7 +700,7 @@
     }
 
     splash.addEventListener('click', dismissSplash);
-    setTimeout(dismissSplash, 2000);
+    setTimeout(dismissSplash, 2500);
   }
 
   // Init

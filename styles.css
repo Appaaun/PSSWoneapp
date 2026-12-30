@@ -172,30 +172,61 @@ a {
   flex-direction: column;
   align-items: center;
   text-align: center;
-  max-width: 560px;
-  animation: splashEnter 620ms var(--ease-spring) both;
+  max-width: 520px;
+  width: 100%;
+  animation: splashEnter 650ms var(--ease-spring) both;
 }
 
-.splash-logo {
-  width: 76px;
-  height: 76px;
-  border-radius: 20px;
-  margin-bottom: 20px;
-  box-shadow: 0 12px 32px rgba(15, 92, 78, 0.22);
+.splash-hero-frame {
+  width: 100%;
+  max-width: 440px;
+  aspect-ratio: 3 / 2;
+  border-radius: 24px;
+  overflow: hidden;
+  margin-bottom: 22px;
+  border: 1px solid var(--hairline);
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.14), 0 4px 12px rgba(0, 0, 0, 0.06);
+  background-color: var(--bg-card);
+}
+
+@keyframes splashImageZoom {
+  from { transform: scale(1.06); }
+  to   { transform: scale(1); }
+}
+
+.splash-hero-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  animation: splashImageZoom 2.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.splash-brand-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.splash-logo-sm {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  box-shadow: 0 4px 12px rgba(15, 92, 78, 0.22);
 }
 
 .splash-brand {
-  font-size: clamp(26px, 4.5vw, 34px);
+  font-size: clamp(24px, 4.2vw, 32px);
   font-weight: 700;
   letter-spacing: 0.04em;
   color: var(--ink-primary);
   line-height: 1.15;
-  margin-bottom: 12px;
 }
 
 .splash-motto {
-  margin: 0 0 10px;
-  font-size: clamp(16px, 2.4vw, 20px);
+  margin: 0 0 8px;
+  font-size: clamp(15.5px, 2.3vw, 19px);
   font-weight: 500;
   line-height: 1.55;
   color: var(--ink-primary);
@@ -205,11 +236,11 @@ a {
   font-size: 13.5px;
   font-weight: 500;
   color: var(--ink-secondary);
-  margin-bottom: 26px;
+  margin-bottom: 22px;
 }
 
 .splash-progress {
-  width: 148px;
+  width: 156px;
   height: 3.5px;
   border-radius: 999px;
   background-color: var(--hairline);
@@ -222,7 +253,7 @@ a {
   border-radius: 999px;
   background: linear-gradient(90deg, #0f5c4e 0%, #0071e3 100%);
   transform-origin: left center;
-  animation: splashProgressFill 1.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: splashProgressFill 2.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 /* ==========================================================================
