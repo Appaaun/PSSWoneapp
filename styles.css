@@ -4,36 +4,38 @@
    ========================================================================== */
 
 :root {
-  /* Light Mode Surfaces */
+  /* Light Mode Surfaces — Frosted Glass over Hospital Wallpaper */
   --bg-canvas: #f5f5f7;
-  --bg-card: #ffffff;
-  --bg-glass: rgba(255, 255, 255, 0.78);
+  --bg-veil: rgba(245, 247, 250, 0.58);
+  --bg-card: rgba(255, 255, 255, 0.80);
+  --bg-card-solid: #ffffff;
+  --bg-glass: rgba(255, 255, 255, 0.74);
   --bg-glass-workspace: rgba(249, 249, 251, 0.88);
-  --bg-segment: rgba(118, 118, 128, 0.12);
+  --bg-segment: rgba(255, 255, 255, 0.62);
   --bg-segment-thumb: #ffffff;
-  --bg-input: rgba(118, 118, 128, 0.1);
-  --bg-input-focus: #ffffff;
-  --bg-hover-row: #fafafa;
+  --bg-input: rgba(255, 255, 255, 0.78);
+  --bg-input-focus: rgba(255, 255, 255, 0.96);
+  --bg-hover-row: rgba(255, 255, 255, 0.65);
 
   /* Ink */
-  --ink-primary: #1d1d1f;
-  --ink-secondary: #6e6e73;
-  --ink-tertiary: #86868b;
+  --ink-primary: #14181f;
+  --ink-secondary: #49525e;
+  --ink-tertiary: #6e7784;
 
   /* System Accents */
   --apple-blue: #0071e3;
   --apple-blue-hover: #0077ed;
-  --apple-blue-soft: rgba(0, 113, 227, 0.1);
+  --apple-blue-soft: rgba(0, 113, 227, 0.12);
   --apple-green: #34c759;
   --apple-red: #ff3b30;
 
   /* Borders, Glows & Shadows */
-  --hairline: rgba(0, 0, 0, 0.08);
-  --hairline-subtle: rgba(0, 0, 0, 0.05);
-  --card-sheen: rgba(0, 113, 227, 0.06);
-  --shadow-card: 0 2px 10px rgba(0, 0, 0, 0.03), 0 1px 2px rgba(0, 0, 0, 0.03);
-  --shadow-card-hover: 0 14px 34px rgba(0, 0, 0, 0.09), 0 2px 8px rgba(0, 0, 0, 0.04);
-  --shadow-segment: 0 2px 8px rgba(0, 0, 0, 0.09), 0 1px 2px rgba(0, 0, 0, 0.05);
+  --hairline: rgba(255, 255, 255, 0.72);
+  --hairline-subtle: rgba(255, 255, 255, 0.62);
+  --card-sheen: rgba(0, 113, 227, 0.07);
+  --shadow-card: 0 8px 26px rgba(15, 23, 42, 0.07), 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-card-hover: 0 16px 38px rgba(15, 23, 42, 0.12), 0 2px 8px rgba(15, 23, 42, 0.05);
+  --shadow-segment: 0 2px 8px rgba(15, 23, 42, 0.1), 0 1px 2px rgba(15, 23, 42, 0.05);
   --toast-bg: rgba(29, 29, 31, 0.92);
   --toast-ink: #ffffff;
 
@@ -50,32 +52,34 @@
   --ease-spring: cubic-bezier(0.32, 0.72, 0, 1);
 }
 
-/* Apple Dark Mode */
+/* Apple Dark Mode — Atmospheric Frosted Glass */
 [data-theme='dark'] {
-  --bg-canvas: #000000;
-  --bg-card: #1c1c1e;
-  --bg-glass: rgba(28, 28, 30, 0.78);
-  --bg-glass-workspace: rgba(28, 28, 30, 0.9);
-  --bg-segment: rgba(118, 118, 128, 0.26);
-  --bg-segment-thumb: #3a3a3c;
-  --bg-input: rgba(118, 118, 128, 0.22);
-  --bg-input-focus: #2c2c2e;
-  --bg-hover-row: #242426;
+  --bg-canvas: #0b0f14;
+  --bg-veil: rgba(10, 16, 20, 0.70);
+  --bg-card: rgba(24, 28, 34, 0.76);
+  --bg-card-solid: #1c1c1e;
+  --bg-glass: rgba(20, 24, 28, 0.78);
+  --bg-glass-workspace: rgba(24, 28, 32, 0.9);
+  --bg-segment: rgba(28, 32, 38, 0.72);
+  --bg-segment-thumb: #3a3f47;
+  --bg-input: rgba(24, 28, 34, 0.76);
+  --bg-input-focus: rgba(34, 38, 46, 0.94);
+  --bg-hover-row: rgba(255, 255, 255, 0.06);
 
   --ink-primary: #f5f5f7;
-  --ink-secondary: #a1a1a6;
-  --ink-tertiary: #86868b;
+  --ink-secondary: #c2c8d0;
+  --ink-tertiary: #949ca6;
 
   --apple-blue: #2997ff;
   --apple-blue-hover: #47a6ff;
-  --apple-blue-soft: rgba(41, 151, 255, 0.18);
+  --apple-blue-soft: rgba(41, 151, 255, 0.2);
 
-  --hairline: rgba(255, 255, 255, 0.12);
-  --hairline-subtle: rgba(255, 255, 255, 0.08);
-  --card-sheen: rgba(41, 151, 255, 0.11);
-  --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.35);
-  --shadow-card-hover: 0 16px 38px rgba(0, 0, 0, 0.55);
-  --shadow-segment: 0 2px 8px rgba(0, 0, 0, 0.4);
+  --hairline: rgba(255, 255, 255, 0.16);
+  --hairline-subtle: rgba(255, 255, 255, 0.12);
+  --card-sheen: rgba(41, 151, 255, 0.12);
+  --shadow-card: 0 8px 28px rgba(0, 0, 0, 0.38);
+  --shadow-card-hover: 0 18px 42px rgba(0, 0, 0, 0.56);
+  --shadow-segment: 0 2px 8px rgba(0, 0, 0, 0.42);
   --toast-bg: rgba(245, 245, 247, 0.95);
   --toast-ink: #1d1d1f;
 }
@@ -99,6 +103,51 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   transition: background-color 280ms var(--ease-apple), color 280ms var(--ease-apple);
+}
+
+/* Fixed Hospital Wallpaper Layer (iOS & Desktop safe) */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background-image: url('assets/pssw-hospital-splash.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: var(--bg-veil);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  transition: background 280ms var(--ease-apple);
+}
+
+#hubPage .app-card,
+#hubPage .marquee-item,
+#hubPage .recent-pill,
+#hubPage .grouped-list,
+#hubPage .spotlight-input,
+#hubPage .segmented-control {
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+}
+
+#hubPage .hub-hero h1 {
+  text-shadow: 0 1px 14px rgba(255, 255, 255, 0.55);
+}
+
+[data-theme='dark'] #hubPage .hub-hero h1 {
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.5);
+}
+
+.modal-sheet {
+  background-color: var(--bg-card-solid) !important;
 }
 
 body.module-open {
