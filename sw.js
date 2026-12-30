@@ -2,7 +2,7 @@
  * PSSW One App — Service Worker
  * Enables native PWA installation and offline support for core shell & offline calculators
  */
-const CACHE_NAME = 'pssw-oneapp-v5';
+const CACHE_NAME = 'pssw-oneapp-v6';
 
 const PRECACHE_URLS = [
   './',
@@ -16,6 +16,7 @@ const PRECACHE_URLS = [
   './assets/icon-512.png',
   './assets/dev-avatar.jpg',
   './assets/support-qr.png',
+  './modules/drug-info-ai/index.html',
   './modules/phenytoin-tdm/index.html',
   './modules/valproate-tdm/index.html',
   './modules/pssw-injection-had/index.html',

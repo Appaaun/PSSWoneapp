@@ -39,6 +39,18 @@ window.PSSW_ONEAPP_CONFIG = {
       keywords: ['kpi', 'pct', '2570', 'ตัวชี้วัด', 'excel', 'line', 'sheets']
     },
     {
+      id: 'drug-info-ai',
+      name: 'Drug Info AI + Reference',
+      shortName: 'ถามยา AI + Ref',
+      category: 'clinical',
+      path: 'modules/drug-info-ai/index.html',
+      badge: 'Gemini AI + Ref',
+      icon: 'chatplus',
+      accent: 'sapphire',
+      description: 'แชตบอต AI ตอบคำถามเรื่องยา ขนาดยา ปฏิกิริยา และผลข้างเคียง พร้อมสืบค้นลิงก์อ้างอิงจริง',
+      keywords: ['ai', 'chatbot', 'gemini', 'ref', 'reference', 'ถามยา', 'เภสัชสนเทศ', 'drug info', 'interaction']
+    },
+    {
       id: 'pssw-injection-had',
       name: 'ยาฉีด & High Alert Drugs (HAD)',
       shortName: 'ยาฉีด / HAD',
