@@ -523,7 +523,7 @@ async function analyze(){
   const medTimeline=selMeds.filter(m=>m.startDate).sort((a,b)=>a.startDate.localeCompare(b.startDate)).map(m=>`${m.key} ${m.dose} (เริ่ม ${formatDate(m.startDate)})`).join(' → ');
   const msg=`ข้อมูลผู้ป่วย:\n- อายุ: ${age||'ไม่ระบุ'} ปี | น้ำหนัก: ${weight||'ไม่ระบุ'} กก. | เพศ: ${gender||'ไม่ระบุ'}\n- โรคประจำตัว: ${comorbid||'ไม่มี'}\n- ภาวะพิเศษ: ${special||'ไม่มี'}\n\nยาที่ใช้อยู่: ${meds}\n${medTimeline?'ลำดับการเริ่มยา: '+medTimeline+'\n':''}ยาที่สงสัยเป็นสาเหตุ: ${suspect||'ไม่ระบุ'}\nอาการที่พบ: ${symptoms.join(', ')}\nรายละเอียดเพิ่มเติม: ${detail||'ไม่มี'}\n\nกรุณาวิเคราะห์โดยพิจารณา temporal relationship ระหว่างวันเริ่มยาและวันพบ S/E เพื่อช่วย identify causative drug`;
   try{
-    const res=await fetch('/.netlify/functions/analyze',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-5',max_tokens:4096,system:SYS,messages:[{role:'user',content:msg}]})});
+    const res=await fetch('/.netlify/functions/analyze',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-5-6',max_tokens:4096,system:SYS,messages:[{role:'user',content:msg}]})});
     const data=await res.json();
     const text=data.error?'เกิดข้อผิดพลาด: '+data.error.message:data.content?.map(b=>b.text||'').join('')||'ไม่สามารถวิเคราะห์ได้';
     const now=new Date();
