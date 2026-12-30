@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IV Fluid Calculator — โรงพยาบาลโพธิ์ศรีสุวรรณ (บัญชียา 2568)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap">
+  <style>
+    :root {
+      --bg-canvas: #f5f5f7;
+      --bg-card: #ffffff;
+      --bg-glass: rgba(255, 255, 255, 0.82);
+      --bg-segment: rgba(118, 118, 128, 0.12);
+      --bg-input: #f5f5f7;
+      --ink-primary: #1d1d1f;
+      --ink-secondary: #6e6e73;
+      --ink-tertiary: #86868b;
+      --apple-blue: #0071e3;
+      --apple-blue-soft: rgba(0, 113, 227, 0.1);
+      --apple-green: #1d8f44;
+      --apple-green-soft: rgba(52, 199, 89, 0.13);
+      --apple-orange: #b85d00;
+      --apple-orange-soft: rgba(255, 149, 0, 0.13);
+      --apple-red: #c92a2a;
+      --apple-red-soft: rgba(255, 59, 48, 0.12);
+      --hairline: rgba(0, 0, 0, 0.08);
+      --hairline-subtle: rgba(0, 0, 0, 0.05);
+      --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.035), 0 1px 2px rgba(0, 0, 0, 0.03);
+      --shadow-segment: 0 2px 8px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.04);
+      --radius-card: 22px;
+      --radius-pill: 999px;
+      --font: 'Google Sans', 'Noto Sans Thai', -apple-system, BlinkMacSystemFont, sans-serif;
+      --ease-spring: cubic-bezier(0.32, 0.72, 0, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font);
+      background-color: var(--bg-canvas);
+      color: var(--ink-primary);
+      font-size: 15px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Sticky Frosted Glass Header */
+    .glass-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--bg-glass);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .header-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      min-width: 0;
+    }
+
+    .app-squircle {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(155deg, #00a2ff 0%, #0066cc 100%);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.35), 0 4px 12px rgba(0, 113, 227, 0.25);
+    }
+
+    .app-squircle svg { width: 22px; height: 22px; }
+
+    .header-title {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      color: var(--ink-primary);
+    }
+
+    .header-sub {
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+      margin-top: 2px;
+    }
+
+    .header-pill {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--apple-blue);
+      background: var(--apple-blue-soft);
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      white-space: nowrap;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 24px 20px 56px;
+    }
+
+    /* Apple Segmented Control */
+    .segment-wrap {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 24px;
+    }
+
+    .tab-bar {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 4px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-segment);
+      max-width: 100%;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .tab-bar::-webkit-scrollbar { display: none; }
+
+    .tab {
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      font-size: 13.5px;
+      font-family: inherit;
+      color: var(--ink-secondary);
+      font-weight: 500;
+      white-space: nowrap;
+      transition: background 180ms ease, color 180ms ease, box-shadow 180ms ease;
+    }
+
+    .tab:hover { color: var(--ink-primary); }
+
+    .tab.active {
+      background: #ffffff;
+      color: var(--ink-primary);
+      font-weight: 600;
+      box-shadow: var(--shadow-segment);
+    }
+
+    .panel { display: none; animation: panelIn 260ms var(--ease-spring) both; }
+    .panel.active { display: block; }
+
+    @keyframes panelIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .grid2 {
+      display: grid;
+      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    @media (max-width: 740px) {
+      .grid2 { grid-template-columns: 1fr; }
+      .header-pill { display: none; }
+      .container { padding: 18px 14px 48px; }
+    }
+
+    /* Apple Cards */
+    .card, .result-box {
+      background: var(--bg-card);
+      border-radius: var(--radius-card);
+      padding: 22px;
+      border: 1px solid var(--hairline-subtle);
+      box-shadow: var(--shadow-card);
+    }
+
+    .card-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      letter-spacing: 0.02em;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--hairline-subtle);
+    }
+
+    .field { margin-bottom: 15px; }
+    .field:last-child { margin-bottom: 0; }
+
+    label {
+      display: block;
+      font-size: 13px;
+      color: var(--ink-secondary);
+      margin-bottom: 6px;
+      font-weight: 500;
+    }
+
+    input[type="number"], select {
+      width: 100%;
+      height: 44px;
+      padding: 0 14px;
+      border: 1px solid var(--hairline);
+      border-radius: 12px;
+      font-size: 15px;
+      font-family: inherit;
+      color: var(--ink-primary);
+      background: var(--bg-input);
+      transition: background 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+    }
+
+    input[type="number"]:focus, select:focus {
+      outline: none;
+      background: #ffffff;
+      border-color: var(--apple-blue);
+      box-shadow: 0 0 0 3.5px var(--apple-blue-soft);
+    }
+
+    .hint-text {
+      font-size: 12px;
+      color: var(--ink-tertiary);
+      margin-top: 5px;
+    }
+
+    /* Result Heading & Stats */
+    h3 {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--ink-primary);
+      margin-bottom: 16px;
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .stat-box {
+      background: var(--bg-canvas);
+      border: 1px solid var(--hairline-subtle);
+      border-radius: 16px;
+      padding: 14px 10px;
+      text-align: center;
+    }
+
+    .stat-val {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      font-variant-numeric: tabular-nums;
+      color: var(--apple-blue);
+      line-height: 1.15;
+    }
+
+    .stat-lbl {
+      font-size: 11.5px;
+      color: var(--ink-secondary);
+      margin-top: 4px;
+    }
+
+    /* Method Cards */
+    .method-block {
+      background: var(--bg-card);
+      border-radius: var(--radius-card);
+      border: 1px solid var(--hairline-subtle);
+      box-shadow: var(--shadow-card);
+      padding: 20px;
+      margin-bottom: 14px;
+    }
+
+    .method-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .method-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    .badge {
+      font-size: 11.5px;
+      padding: 4px 11px;
+      border-radius: var(--radius-pill);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .badge-success { background: var(--apple-green-soft); color: var(--apple-green); }
+    .badge-warning { background: var(--apple-orange-soft); color: var(--apple-orange); }
+
+    /* Apple Clean Tables */
+    .allig-table, .def-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 13.5px;
+      border: 1px solid var(--hairline-subtle);
+      border-radius: 14px;
+      overflow: hidden;
+      margin: 8px 0 12px;
+    }
+
+    .allig-table th, .def-table th {
+      background: var(--bg-canvas);
+      color: var(--ink-secondary);
+      padding: 9px 12px;
+      text-align: left;
+      font-size: 12px;
+      font-weight: 600;
+      border-bottom: 1px solid var(--hairline-subtle);
+    }
+
+    .allig-table th:last-child { text-align: right; }
+
+    .allig-table td, .def-table td {
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--hairline-subtle);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .allig-table tr:last-child td {
+      border-bottom: none;
+      font-weight: 600;
+      background: #f9fafc;
+    }
+
+    .def-table tr:last-child td { border-bottom: none; }
+    .def-table tr:hover td { background: #fafafa; }
+    .allig-table td:last-child { text-align: right; font-weight: 600; color: var(--apple-blue); }
+    .def-table .hl { color: var(--apple-blue); font-weight: 600; }
+
+    /* Numbered Steps */
+    .steps { margin-top: 10px; }
+
+    .step {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--hairline-subtle);
+    }
+
+    .step:last-child { border-bottom: none; padding-bottom: 0; }
+
+    .step-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--apple-blue-soft);
+      color: var(--apple-blue);
+      font-size: 12.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .step-body { font-size: 14px; line-height: 1.55; color: var(--ink-primary); }
+    .step-body strong { color: var(--ink-primary); font-weight: 600; }
+    .step-sub { font-size: 12.5px; color: var(--ink-secondary); margin-top: 2px; }
+
+    /* Soft Tinted Apple Alerts */
+    .alert {
+      border-radius: 14px;
+      padding: 12px 15px;
+      font-size: 13px;
+      margin-top: 12px;
+      line-height: 1.55;
+      font-weight: 500;
+    }
+
+    .alert-warning { background: var(--apple-orange-soft); color: #7a3e00; }
+    .alert-info    { background: var(--apple-blue-soft); color: #004b99; }
+    .alert-success { background: var(--apple-green-soft); color: var(--apple-green); }
+    .alert-danger  { background: var(--apple-red-soft); color: var(--apple-red); }
+
+    .ref-text {
+      font-size: 12px;
+      color: var(--ink-tertiary);
+      margin-top: 14px;
+      border-top: 1px solid var(--hairline-subtle);
+      padding-top: 10px;
+      line-height: 1.7;
+    }
+
+    .formula-card {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: var(--bg-canvas);
+      font-size: 13px;
+      line-height: 1.85;
+      color: var(--ink-secondary);
+    }
+
+    .formula-card strong { color: var(--ink-primary); }
+
+    /* Stock Grouped List */
+    .stock-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .stock-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--hairline-subtle);
+      font-size: 13.5px;
+    }
+
+    .stock-row:last-child { border-bottom: none; }
+
+    .stock-badge {
+      font-size: 11.5px;
+      font-weight: 600;
+      background: var(--apple-green-soft);
+      color: var(--apple-green);
+      border-radius: var(--radius-pill);
+      padding: 3px 10px;
+      white-space: nowrap;
+    }
+
+    .nostock-badge {
+      font-size: 11.5px;
+      font-weight: 600;
+      background: var(--apple-red-soft);
+      color: var(--apple-red);
+      border-radius: var(--radius-pill);
+      padding: 3px 10px;
+      white-space: nowrap;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 20px;
+      color: var(--ink-tertiary);
+      font-size: 14px;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--ink-tertiary);
+      padding: 18px 20px 32px;
+      line-height: 1.8;
+    }
+  </style>
+</head>
+<body>
+
+<header class="glass-header">
+  <div class="header-inner">
+    <div class="brand-row">
+      <div class="app-squircle" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+        </svg>
+      </div>
+      <div>
+        <div class="header-title">IV Fluid Calculator</div>
+        <div class="header-sub">บัญชียา 2568 · สำหรับเภสัชกร / พยาบาล / แพทย์</div>
+      </div>
+    </div>
+    <span class="header-pill">Offline Ready</span>
+  </div>
+</header>
+
+<div class="container">
+  <div class="segment-wrap">
+    <div class="tab-bar" role="tablist">
+      <button class="tab active" onclick="showTab('mix',this)">ผสม Solution</button>
+      <button class="tab" onclick="showTab('maintenance',this)">Maintenance</button>
+      <button class="tab" onclick="showTab('dehydration',this)">Dehydration</button>
+      <button class="tab" onclick="showTab('sodium',this)">Na Correction</button>
+      <button class="tab" onclick="showTab('ref',this)">นิยาม + Stock</button>
+    </div>
+  </div>
+
+  <!-- MIX -->
+  <div id="panel-mix" class="panel active">
+    <div class="grid2">
+      <div class="card">
+        <div class="card-title">เลือก Solution ที่ต้องการ</div>
+        <div class="field">
+          <label for="target-sol">Solution เป้าหมาย</label>
+          <select id="target-sol" onchange="updateCustom();calcMix()">
+            <optgroup label="✓ มีใน stock (บัญชียา 2568)">
+              <option value="ready_5dns">5%D-NSS 1000 ml</option>
+              <option value="ready_5dn2">5%D-N/2 1000 ml</option>
+              <option value="ready_n2">0.45%NaCl (N/2) 1000 ml</option>
+              <option value="ready_lrs">Ringer's lactate 1000 ml</option>
+            </optgroup>
+            <optgroup label="✗ ต้องผสมเอง">
+              <option value="5DN3" selected>5%D-N/3 (0.3%NaCl + 5%D)</option>
+              <option value="5DN4">5%D-N/4 (0.225%NaCl + 5%D)</option>
+              <option value="N3">N/3 plain (0.3%NaCl)</option>
+              <option value="N4">N/4 plain (0.225%NaCl)</option>
+              <option value="10DN2">10%D-N/2 (10%D + 0.45%NaCl)</option>
+              <option value="custom">กำหนด %NaCl เอง</option>
+            </optgroup>
+          </select>
+        </div>
+        <div id="custom-block" style="display:none">
+          <div class="field">
+            <label for="custom-nacl">%NaCl ที่ต้องการ</label>
+            <input type="number" id="custom-nacl" value="0.3" min="0" max="0.9" step="0.001" oninput="calcMix()">
+            <div class="hint-text">เช่น 0.3 = N/3, 0.225 = N/4, 0.45 = N/2, 0.9 = NSS</div>
+          </div>
+          <div class="field">
+            <label for="custom-dex">%Dextrose</label>
+            <select id="custom-dex" onchange="calcMix()">
+              <option value="0">ไม่มี dextrose</option>
+              <option value="5" selected>5%</option>
+              <option value="10">10%</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="target-vol">ปริมาตรที่ต้องการ (ml)</label>
+          <select id="target-vol" onchange="calcMix()">
+            <option value="100">100 ml</option>
+            <option value="250">250 ml</option>
+            <option value="500">500 ml</option>
+            <option value="1000" selected>1000 ml</option>
+          </select>
+        </div>
+      </div>
+      <div id="mix-result"><div class="result-box empty-state">เลือก solution เพื่อดูวิธีผสม</div></div>
+    </div>
+  </div>
+
+  <!-- MAINTENANCE -->
+  <div id="panel-maintenance" class="panel">
+    <div class="grid2">
+      <div class="card">
+        <div class="card-title">ข้อมูลผู้ป่วย</div>
+        <div class="field"><label for="m-wt">น้ำหนัก (kg)</label><input type="number" id="m-wt" value="20" min="0.5" max="200" step="any" oninput="calcMaintenance()"></div>
+        <div class="field"><label for="m-age">กลุ่มผู้ป่วย</label>
+          <select id="m-age" onchange="calcMaintenance()">
+            <option value="ped">เด็ก (Holliday-Segar method)</option>
+            <option value="adult">ผู้ใหญ่ (30 ml/kg/day)</option>
+          </select>
+        </div>
+        <div class="field"><label for="m-sol">Solution</label>
+          <select id="m-sol" onchange="calcMaintenance()">
+            <option value="5DN2">5%D-N/2 ✓ มีใน stock</option>
+            <option value="5DN3" selected>5%D-N/3 ✗ ต้องผสมเอง</option>
+            <option value="5DN4">5%D-N/4 ✗ ต้องผสมเอง</option>
+            <option value="5DNS">5%D-NSS ✓ มีใน stock</option>
+            <option value="LRS">Ringer's lactate ✓ มีใน stock</option>
+            <option value="NSS">NSS 0.9% ✓ มีใน stock</option>
+          </select>
+        </div>
+      </div>
+      <div id="m-result"><div class="result-box empty-state">กรอกข้อมูลเพื่อคำนวณ</div></div>
+    </div>
+  </div>
+
+  <!-- DEHYDRATION -->
+  <div id="panel-dehydration" class="panel">
+    <div class="grid2">
+      <div class="card">
+        <div class="card-title">ข้อมูลผู้ป่วย</div>
+        <div class="field"><label for="dh-wt">น้ำหนัก (kg)</label><input type="number" id="dh-wt" value="10" min="0.5" max="200" step="any" oninput="calcDehydration()"></div>
+        <div class="field"><label for="dh-level">ระดับ Dehydration</label>
+          <select id="dh-level" onchange="calcDehydration()">
+            <option value="5">Mild 5% — ปากแห้ง กระหายน้ำ</option>
+            <option value="10" selected>Moderate 10% — ตาลึก turgor ลด</option>
+            <option value="15">Severe 15% — Shock, cap refill &gt;3s</option>
+          </select>
+        </div>
+        <div class="field"><label for="dh-method">รูปแบบการให้</label>
+          <select id="dh-method" onchange="calcDehydration()">
+            <option value="rapid">Rapid — Bolus + ตามด้วย 20 ชม.</option>
+            <option value="slow" selected>Slow — สม่ำเสมอ 24 ชม.</option>
+          </select>
+        </div>
+        <div class="field"><label for="dh-age">กลุ่มผู้ป่วย</label>
+          <select id="dh-age" onchange="calcDehydration()">
+            <option value="ped" selected>เด็ก</option>
+            <option value="adult">ผู้ใหญ่</option>
+          </select>
+        </div>
+      </div>
+      <div id="dh-result"><div class="result-box empty-state">กรอกข้อมูลเพื่อคำนวณ</div></div>
+    </div>
+  </div>
+
+  <!-- SODIUM -->
+  <div id="panel-sodium" class="panel">
+    <div class="grid2">
+      <div class="card">
+        <div class="card-title">ข้อมูลผู้ป่วย</div>
+        <div class="field"><label for="na-wt">น้ำหนัก (kg)</label><input type="number" id="na-wt" value="60" min="1" max="200" step="any" oninput="calcSodium()"></div>
+        <div class="field"><label for="na-cur">Na ปัจจุบัน (mEq/L)</label><input type="number" id="na-cur" value="125" min="100" max="175" step="any" oninput="calcSodium()"></div>
+        <div class="field"><label for="na-tgt">Na เป้าหมาย (mEq/L)</label><input type="number" id="na-tgt" value="135" min="100" max="155" step="any" oninput="calcSodium()"></div>
+        <div class="field"><label for="na-grp">กลุ่มผู้ป่วย (TBW factor)</label>
+          <select id="na-grp" onchange="calcSodium()">
+            <option value="0.6">ชายผู้ใหญ่ (0.6)</option>
+            <option value="0.5">หญิงผู้ใหญ่ (0.5)</option>
+            <option value="0.65">เด็ก (0.65)</option>
+            <option value="0.45">ผู้สูงอายุ (0.45)</option>
+          </select>
+        </div>
+      </div>
+      <div id="na-result"><div class="result-box empty-state">กรอกข้อมูลเพื่อคำนวณ</div></div>
+    </div>
+  </div>
+
+  <!-- REF -->
+  <div id="panel-ref" class="panel">
+    <div class="grid2">
+      <div class="card">
+        <div class="card-title">นิยาม N-Saline (สากล)</div>
+        <table class="def-table">
+          <thead><tr><th>ชื่อ</th><th>%NaCl</th><th>mEq/L Na</th><th>คำนวณ</th></tr></thead>
+          <tbody>
+            <tr><td>NSS (N/1)</td><td class="hl">0.9%</td><td>154</td><td>0.9 ÷ 1</td></tr>
+            <tr><td>Half NS (N/2)</td><td class="hl">0.45%</td><td>77</td><td>0.9 ÷ 2</td></tr>
+            <tr><td>Third NS (N/3)</td><td class="hl">0.3%</td><td>51</td><td>0.9 ÷ 3</td></tr>
+            <tr><td>Quarter NS (N/4)</td><td class="hl">0.225%</td><td>39</td><td>0.9 ÷ 4</td></tr>
+          </tbody>
+        </table>
+        <div class="formula-card">
+          <strong>หลักการ Alligation</strong><br>
+          ส่วน A = |concentration B &minus; target|<br>
+          ส่วน B = |target &minus; concentration A|<br>
+          ปริมาตร A = (ส่วน A / รวม) &times; ปริมาตรรวม
+        </div>
+        <div class="ref-text">
+          <strong>References:</strong><br>
+          1. Wikipedia &ndash; Saline (medicine)<br>
+          2. Wikidoc &ndash; Intravenous fluids<br>
+          3. Dickerson RN et al. Nutr Clin Pract. 2013;28(3):400-8. PMID 23609478<br>
+          4. Holliday MA, Segar WE. Pediatrics 1957;19(5):823-32<br>
+          5. Sterns RH. NEJM 2015;372:55-65
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">Stock บัญชียา 2568</div>
+        <div class="stock-list">
+          <div class="stock-row"><span>D-5-NSS 1000 ml</span><span class="stock-badge">มีใน stock</span></div>
+          <div class="stock-row"><span>D-5-N/2 1000 ml</span><span class="stock-badge">มีใน stock</span></div>
+          <div class="stock-row"><span>D-5-W 100/250/500/1000 ml</span><span class="stock-badge">มีใน stock</span></div>
+          <div class="stock-row"><span>Normal Saline 100/1000 ml</span><span class="stock-badge">มีใน stock</span></div>
+          <div class="stock-row"><span>0.45%NaCl 1000 ml</span><span class="stock-badge">มีใน stock</span></div>
+          <div class="stock-row"><span>Ringer's lactate 1000 ml</span><span class="stock-badge">มีใน stock</span></div>
+          <div class="stock-row"><span>WFI 10 ml / 1000 ml</span><span class="stock-badge">มีใน stock</span></div>
+          <div class="stock-row"><span>Glucose 50% 50 ml</span><span class="stock-badge">มีใน stock</span></div>
+          <div class="stock-row"><span>NaHCO&#x2083; 7.5% 50 ml</span><span class="stock-badge">มีใน stock</span></div>
+          <div class="stock-row"><span>NaCl 3% &mdash; 500 ml / 5 ml amp</span><span class="stock-badge">มีใน stock</span></div>
+          <div class="stock-row"><span>KCl 40 mEq/20 ml inj</span><span class="stock-badge">มีใน stock</span></div>
+          <div class="stock-row"><span>Polygeline 3.5% 500 ml</span><span class="stock-badge">มีใน stock</span></div>
+          <div class="stock-row"><span>5%D-N/3</span><span class="nostock-badge">ต้องผสมเอง</span></div>
+          <div class="stock-row"><span>5%D-N/4</span><span class="nostock-badge">ต้องผสมเอง</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  IV Fluid Calculator · บัญชียา 2568 · N/3 = 0.3%NaCl, N/4 = 0.225%NaCl (International standard: N/x = 0.9 ÷ x)<br>
+  ตรวจสอบค่าซ้ำก่อนให้ผู้ป่วยเสมอ — โปรแกรมนี้เป็นเครื่องมือช่วยคำนวณ ไม่ใช่คำแนะนำทางการแพทย์
+</footer>
+
+<script>
+const SOLDS={
+  '5DN3':{nacl:0.3,  dex:5, label:'5%D-N/3'},
+  '5DN4':{nacl:0.225,dex:5, label:'5%D-N/4'},
+  'N3'  :{nacl:0.3,  dex:0, label:'N/3 plain'},
+  'N4'  :{nacl:0.225,dex:0, label:'N/4 plain'},
+  '10DN2':{nacl:0.45,dex:10,label:'10%D-N/2'}
+};
+const READY={
+  ready_5dns:'D-5-NSS 1000 ml',
+  ready_5dn2:'D-5-N/2 1000 ml',
+  ready_n2:'0.45%NaCl (N/2) 1000 ml',
+  ready_lrs:"Ringer's lactate 1000 ml"
+};
+
+function showTab(id,btn){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById('panel-'+id).classList.add('active');
+  btn.classList.add('active');
+  ({mix:calcMix,maintenance:calcMaintenance,dehydration:calcDehydration,sodium:calcSodium,ref:()=>{}})[id]?.();
+}
+function updateCustom(){
+  document.getElementById('custom-block').style.display=
+    document.getElementById('target-sol').value==='custom'?'block':'none';
+}
+function allig(cA,cB,cT,vol){
+  const pA=Math.abs(cB-cT),pB=Math.abs(cT-cA),tot=pA+pB;
+  return{vA:Math.round(pA/tot*vol),vB:Math.round(pB/tot*vol),
+         pA:pA.toFixed(4),pB:pB.toFixed(4),tot:tot.toFixed(4)};
+}
+function alligHTML(rows){
+  let h='<table class="allig-table"><thead><tr><th>สาร</th><th>Parts คำนวณ</th><th>ปริมาตร</th></tr></thead><tbody>';
+  rows.forEach(r=>{h+=`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`;});
+  return h+'</tbody></table>';
+}
+
+function calcMix(){
+  const el=document.getElementById('mix-result');
+  const key=document.getElementById('target-sol').value;
+  const vol=parseInt(document.getElementById('target-vol').value);
+  if(key in READY){
+    el.innerHTML=`<div class="result-box"><div class="alert alert-success" style="margin-top:0">&#x2713; ${READY[key]}<br>มีใน stock บัญชียา 2568 แล้ว &mdash; ใช้ได้เลย ไม่ต้องผสม</div></div>`;
+    return;
+  }
+  let nacl,dex,label;
+  if(key==='custom'){
+    nacl=parseFloat(document.getElementById('custom-nacl').value)||0;
+    dex=parseFloat(document.getElementById('custom-dex').value)||0;
+    label=(dex?dex+'%D-':'')+nacl+'%NaCl';
+  } else ({nacl,dex,label}=SOLDS[key]);
+
+  let html='';
+
+  if(dex===5){
+    const r=allig(0,0.9,nacl,vol);
+    const actNaCl=(r.vB*0.9/vol).toFixed(4);
+    const actDex=(r.vA*5/vol).toFixed(1);
+    html+=`<div class="method-block">
+      <div class="method-header"><span class="method-title">วิธี A: D-5-W ${vol} ml + NSS 0.9%</span><span class="badge badge-success">แนะนำ</span></div>
+      ${alligHTML([
+        ['D-5-W (0%NaCl, 5%D)','0.9 &minus; '+nacl+' = '+r.pA+' parts',r.vA+' ml'],
+        ['NSS 0.9%',nacl+' &minus; 0 = '+r.pB+' parts',r.vB+' ml'],
+        ['รวม',r.tot+' parts',vol+' ml']
+      ])}
+      <div class="steps">
+        <div class="step"><div class="step-num">1</div><div class="step-body">เตรียมขวด <strong>D-5-W ${vol} ml</strong><div class="step-sub">มีใน stock: 100/250/500/1000 ml</div></div></div>
+        <div class="step"><div class="step-num">2</div><div class="step-body">ดูด D-5-W ออก <strong>${r.vB} ml</strong> ทิ้ง<div class="step-sub">เหลือ D-5-W ${r.vA} ml ในขวด</div></div></div>
+        <div class="step"><div class="step-num">3</div><div class="step-body">เติม NSS 0.9% เข้าไป <strong>${r.vB} ml</strong><div class="step-sub">ปริมาตรรวม = ${vol} ml</div></div></div>
+        <div class="step"><div class="step-num">4</div><div class="step-body">ได้ <strong>${label}</strong> &mdash; NaCl จริง ${actNaCl}% | Dextrose จริง ${actDex}%</div></div>
+      </div>
+    </div>`;
+    if(nacl<0.45){
+      const r2=allig(0.45,0,nacl,vol);
+      const actNaCl2=(r2.vA*0.45/vol).toFixed(4);
+      html+=`<div class="method-block">
+        <div class="method-header"><span class="method-title">วิธี B: 5%D-N/2 + D-5-W</span><span class="badge badge-warning">ทางเลือก</span></div>
+        ${alligHTML([
+          ['5%D-N/2 (0.45%NaCl)','|0.45 &minus; '+nacl+'| = '+r2.pA+' parts',r2.vA+' ml'],
+          ['D-5-W (0%NaCl)','|'+nacl+' &minus; 0| = '+r2.pB+' parts',r2.vB+' ml'],
+          ['รวม','',vol+' ml']
+        ])}
+        <div class="steps">
+          <div class="step"><div class="step-num">1</div><div class="step-body">ดูด 5%D-N/2 <strong>${r2.vA} ml</strong> + D-5-W <strong>${r2.vB} ml</strong> ลง burette หรือขวด IV<div class="step-sub">ทั้งสองมีใน stock &mdash; Dextrose รวม &#x2248; 5%</div></div></div>
+          <div class="step"><div class="step-num">2</div><div class="step-body">ได้ <strong>${label}</strong> &mdash; NaCl จริง ${actNaCl2}%</div></div>
+        </div>
+      </div>`;
+    }
+  }
+
+  if(dex===0){
+    const r=allig(0,0.9,nacl,vol);
+    const actNaCl=(r.vB*0.9/vol).toFixed(4);
+    html+=`<div class="method-block">
+      <div class="method-header"><span class="method-title">วิธี A: NSS 0.9% + WFI</span><span class="badge badge-success">แนะนำ</span></div>
+      ${alligHTML([
+        ['WFI (0%NaCl)','0.9 &minus; '+nacl+' = '+r.pA+' parts',r.vA+' ml'],
+        ['NSS 0.9%',nacl+' &minus; 0 = '+r.pB+' parts',r.vB+' ml'],
+        ['รวม',r.tot+' parts',vol+' ml']
+      ])}
+      <div class="steps">
+        <div class="step"><div class="step-num">1</div><div class="step-body">ดูด NSS 0.9% <strong>${r.vB} ml</strong> ลง burette<div class="step-sub">มีใน stock: NSS 1000 ml</div></div></div>
+        <div class="step"><div class="step-num">2</div><div class="step-body">เติม WFI <strong>${r.vA} ml</strong><div class="step-sub">มีใน stock: WFI 1000 ml</div></div></div>
+        <div class="step"><div class="step-num">3</div><div class="step-body">ได้ <strong>${label}</strong> &mdash; NaCl จริง ${actNaCl}%</div></div>
+      </div>
+    </div>`;
+  }
+
+  if(dex===10){
+    const xA = vol * 0.4 / 0.45;
+    const yA = vol - xA;
+    const vA_5dn2 = Math.round(xA);
+    const vA_glu  = Math.round(yA);
+    const actNaClA = (vA_5dn2 * 0.45 / vol).toFixed(4);
+    const actDexA  = ((vA_5dn2*0.05 + vA_glu*0.50) / vol * 100).toFixed(1);
+
+    html+=`<div class="method-block">
+      <div class="method-header"><span class="method-title">วิธี A: 5%D-N/2 + Glucose 50%</span><span class="badge badge-success">ง่ายที่สุด</span></div>
+      ${alligHTML([
+        ['5%D-N/2 (0.45%NaCl, 5%D)','x ml ให้ได้ dextrose ส่วนหนึ่ง',vA_5dn2+' ml'],
+        ['Glucose 50% (0%NaCl, 50%D)','y ml เพิ่ม dextrose ให้ครบ 10%',vA_glu+' ml'],
+        ['รวม','x + y = '+vol+' ml',vol+' ml']
+      ])}
+      <div class="steps">
+        <div class="step"><div class="step-num">1</div><div class="step-body">เตรียม 5%D-N/2 <strong>${vA_5dn2} ml</strong><div class="step-sub">มีใน stock: D-5-N/2 1000 ml</div></div></div>
+        <div class="step"><div class="step-num">2</div><div class="step-body">ดูด Glucose 50% <strong>${vA_glu} ml</strong> เติมเข้าไป<div class="step-sub">มีใน stock: Glucose 50% 50 ml amp</div></div></div>
+        <div class="step"><div class="step-num">3</div><div class="step-body">ได้ <strong>${label}</strong><div class="step-sub">Dextrose จริง ${actDexA}% | NaCl จริง ${actNaClA}%</div></div></div>
+      </div>
+      <div class="alert alert-warning">NaCl จริง ${actNaClA}% (ต่ำกว่าเป้า 0.45% เล็กน้อย) — ถ้าต้องการ 0.45% แม่นยำ ใช้วิธี B</div>
+    </div>`;
+
+    const vB_5dn2 = Math.round(0.75 * vol);
+    const vB_glu  = Math.round(0.125 * vol);
+    const vB_nss  = vol - vB_5dn2 - vB_glu;
+    const actNaClB = ((vB_5dn2*0.0045 + vB_nss*0.009)/vol*100).toFixed(4);
+    const actDexB  = ((vB_5dn2*0.05 + vB_glu*0.50)/vol*100).toFixed(1);
+
+    html+=`<div class="method-block">
+      <div class="method-header"><span class="method-title">วิธี B: 5%D-N/2 + Glucose 50% + NSS 0.9%</span><span class="badge badge-warning">แม่นยำ</span></div>
+      ${alligHTML([
+        ['5%D-N/2 (0.45%NaCl, 5%D)','0.75 &times; '+vol,vB_5dn2+' ml'],
+        ['Glucose 50% (0%NaCl, 50%D)','0.125 &times; '+vol,vB_glu+' ml'],
+        ['NSS 0.9% (0%D)','vol &minus; x &minus; y',vB_nss+' ml'],
+        ['รวม','',vol+' ml']
+      ])}
+      <div class="steps">
+        <div class="step"><div class="step-num">1</div><div class="step-body">เตรียม 5%D-N/2 <strong>${vB_5dn2} ml</strong><div class="step-sub">มีใน stock: D-5-N/2 1000 ml</div></div></div>
+        <div class="step"><div class="step-num">2</div><div class="step-body">ดูด Glucose 50% <strong>${vB_glu} ml</strong> เติมเข้าไป<div class="step-sub">มีใน stock: Glucose 50% 50 ml amp</div></div></div>
+        <div class="step"><div class="step-num">3</div><div class="step-body">ดูด NSS 0.9% <strong>${vB_nss} ml</strong> เติมเข้าไป<div class="step-sub">มีใน stock: NSS 1000 ml</div></div></div>
+        <div class="step"><div class="step-num">4</div><div class="step-body">ได้ <strong>${label}</strong> แม่นยำ<div class="step-sub">Dextrose จริง ${actDexB}% | NaCl จริง ${actNaClB}%</div></div></div>
+      </div>
+    </div>`;
+  }
+
+  html+=`<div class="alert alert-warning">&#x26A0; ตรวจสอบค่าซ้ำก่อนให้ผู้ป่วยทุกครั้ง บันทึกสูตรผสมในชาร์ตผู้ป่วย</div>
+  <div class="ref-text">Ref: Wikipedia Saline (medicine) · Wikidoc IV fluids · Dickerson RN et al. PMID 23609478 · นิยาม: N/x = 0.9 ÷ x</div>`;
+  el.innerHTML=html;
+}
+
+function calcMaintenance(){
+  const wt=parseFloat(document.getElementById('m-wt').value)||0;
+  const age=document.getElementById('m-age').value;
+  const sol=document.getElementById('m-sol').value;
+  let mlday;
+  if(age==='ped'){
+    if(wt<=10)mlday=100*wt; else if(wt<=20)mlday=1000+(wt-10)*50; else mlday=1500+(wt-20)*20;
+  } else mlday=wt*30;
+  const rate=mlday/24,gtts20=rate/60*20,gtts60=rate/60*60;
+  const lbl={'5DN2':'5%D-N/2','5DN3':'5%D-N/3*','5DN4':'5%D-N/4*','5DNS':'5%D-NSS','LRS':"Ringer's lactate",'NSS':'NSS 0.9%'}[sol]||sol;
+  const needsMix=['5DN3','5DN4'].includes(sol);
+  document.getElementById('m-result').innerHTML=`<div class="result-box">
+    <h3>ผล Maintenance Fluid</h3>
+    <div class="stat-grid">
+      <div class="stat-box"><div class="stat-val">${Math.round(mlday)}</div><div class="stat-lbl">ml/วัน</div></div>
+      <div class="stat-box"><div class="stat-val">${Math.round(rate)}</div><div class="stat-lbl">ml/ชม.</div></div>
+      <div class="stat-box"><div class="stat-val">${gtts20.toFixed(0)}</div><div class="stat-lbl">หยด/นาที (20 gtts)</div></div>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="step-num">&rarr;</div><div class="step-body">ให้ <strong>${lbl}</strong> ที่ <strong>${Math.round(rate)} ml/hr</strong><div class="step-sub">${Math.round(mlday)} ml/24hr · 60 gtts set: ${gtts60.toFixed(0)} หยด/นาที</div></div></div>
+    </div>
+    ${needsMix?'<div class="alert alert-info">* ต้องผสมเอง &mdash; ดูสูตร Alligation ในแท็บ "ผสม Solution"</div>':''}
+    ${age==='ped'?'<div class="alert alert-info">Holliday-Segar: &le;10 kg = 100 ml/kg/day · 10–20 kg = 1000 + 50 ml/kg/day · &gt;20 kg = 1500 + 20 ml/kg/day</div>':''}
+    <div class="ref-text">Ref: Holliday MA, Segar WE. Pediatrics 1957;19(5):823-32</div>
+  </div>`;
+}
+
+function calcDehydration(){
+  const wt=parseFloat(document.getElementById('dh-wt').value)||0;
+  const lv=parseInt(document.getElementById('dh-level').value)||10;
+  const method=document.getElementById('dh-method').value;
+  const age=document.getElementById('dh-age').value;
+  const deficit=wt*lv*10;
+  let maint;
+  if(age==='ped'){
+    if(wt<=10)maint=100*wt; else if(wt<=20)maint=1000+(wt-10)*50; else maint=1500+(wt-20)*20;
+  } else maint=wt*30;
+  let stepsHtml='';
+  if(method==='rapid'){
+    const bolus=Math.round(wt*20);
+    const rate20=Math.round((deficit-bolus+maint)/20);
+    stepsHtml=`<div class="step"><div class="step-num">1</div><div class="step-body">Bolus NSS 0.9% <strong>${bolus} ml</strong> ใน 1 ชม.<div class="step-sub">20 ml/kg &mdash; ประเมิน perfusion ซ้ำหลังให้</div></div></div>
+    <div class="step"><div class="step-num">2</div><div class="step-body">ต่อ 5%D-N/2 <strong>${rate20} ml/hr</strong> &times; 20 ชม.<div class="step-sub">deficit ที่เหลือ ${Math.round(deficit-bolus)} ml + maint ${Math.round(maint)} ml</div></div></div>`;
+  } else {
+    const rate24=Math.round((deficit+maint)/24);
+    stepsHtml=`<div class="step"><div class="step-num">1</div><div class="step-body">5%D-N/2 <strong>${rate24} ml/hr</strong> &times; 24 ชม.<div class="step-sub">deficit ${Math.round(deficit)} ml + maint ${Math.round(maint)} ml = ${Math.round(deficit+maint)} ml รวม</div></div></div>`;
+  }
+  document.getElementById('dh-result').innerHTML=`<div class="result-box">
+    <h3>ผล Dehydration (${lv}%)</h3>
+    <div class="stat-grid">
+      <div class="stat-box"><div class="stat-val">${Math.round(deficit)}</div><div class="stat-lbl">ml fluid deficit</div></div>
+      <div class="stat-box"><div class="stat-val">${Math.round(maint)}</div><div class="stat-lbl">ml/วัน maintenance</div></div>
+      <div class="stat-box"><div class="stat-val">${Math.round(deficit+maint)}</div><div class="stat-lbl">ml รวม 24 hr</div></div>
+    </div>
+    <div class="steps">${stepsHtml}</div>
+    ${lv>=15?'<div class="alert alert-danger">&#x26A0; Severe dehydration &mdash; ให้ bolus NSS 20 ml/kg ก่อนเสมอ ประเมิน shock</div>':''}
+    <div class="ref-text">สูตร: deficit = น้ำหนัก (kg) &times; % &times; 10 = ml</div>
+  </div>`;
+}
+
+function calcSodium(){
+  const wt=parseFloat(document.getElementById('na-wt').value)||0;
+  const cur=parseFloat(document.getElementById('na-cur').value)||0;
+  const tgt=parseFloat(document.getElementById('na-tgt').value)||0;
+  const tbwF=parseFloat(document.getElementById('na-grp').value)||0.6;
+  const tbw=wt*tbwF,diff=tgt-cur;
+  const el=document.getElementById('na-result');
+  if(diff>0){
+    const nad=tbw*diff,hrs=Math.ceil(diff/0.5),rate=Math.round(nad/0.513/hrs);
+    const maxRate=Math.round(tbw*12/0.513/24);
+    el.innerHTML=`<div class="result-box">
+      <h3>Hyponatremia Correction</h3>
+      <div class="stat-grid">
+        <div class="stat-box"><div class="stat-val">${tbw.toFixed(1)}</div><div class="stat-lbl">TBW (L)</div></div>
+        <div class="stat-box"><div class="stat-val">${Math.round(nad)}</div><div class="stat-lbl">Na deficit (mEq)</div></div>
+        <div class="stat-box"><div class="stat-val">${hrs}</div><div class="stat-lbl">ชม. (0.5 mEq/hr)</div></div>
+      </div>
+      <div class="steps">
+        <div class="step"><div class="step-num">&rarr;</div><div class="step-body">3%NaCl (มีใน stock) <strong>${rate} ml/hr</strong> &times; ${hrs} hr<div class="step-sub">3%NaCl = 0.513 mEq/ml · Rate max (12 mEq/24hr) = ${maxRate} ml/hr · มีขนาด 500 ml และ 5 ml amp</div></div></div>
+      </div>
+      <div class="alert alert-danger">&#x26A0; ห้ามแก้เร็วกว่า 10–12 mEq/L/24hr (chronic) &mdash; เสี่ยง Osmotic Demyelination Syndrome</div>
+      <div class="alert alert-info">ตรวจ Na ซ้ำทุก 2–4 ชม. ปรับ rate ตามผล Lab</div>
+      <div class="ref-text">Ref: Sterns RH. NEJM 2015;372:55-65 · สูตร: Na deficit = TBW &times; (Na target &minus; Na current)</div>
+    </div>`;
+  } else if (diff < 0 && cur > 0) {
+    const fwd=Math.round(tbw*(1-tgt/cur)*1000),rate=Math.round(fwd/48);
+    el.innerHTML=`<div class="result-box">
+      <h3>Hypernatremia Correction</h3>
+      <div class="stat-grid">
+        <div class="stat-box"><div class="stat-val">${tbw.toFixed(1)}</div><div class="stat-lbl">TBW (L)</div></div>
+        <div class="stat-box"><div class="stat-val">${fwd}</div><div class="stat-lbl">Free water deficit (ml)</div></div>
+        <div class="stat-box"><div class="stat-val">${rate}</div><div class="stat-lbl">ml/hr (÷48 hr)</div></div>
+      </div>
+      <div class="steps">
+        <div class="step"><div class="step-num">&rarr;</div><div class="step-body">D-5-W (มีใน stock) <strong>${rate} ml/hr</strong> &times; 48 hr<div class="step-sub">Free water deficit = ${fwd} ml · บวก maintenance แยกต่างหาก</div></div></div>
+      </div>
+      <div class="alert alert-danger">&#x26A0; ห้ามแก้เร็วกว่า 0.5 mEq/L/hr หรือ 10–12 mEq/L/24hr &mdash; เสี่ยง Cerebral Edema</div>
+      <div class="alert alert-info">ตรวจ Na ซ้ำทุก 4–6 ชม. ปรับ rate ตามผล Lab</div>
+      <div class="ref-text">สูตร: Free water deficit = TBW &times; (1 &minus; Na_target / Na_current) &times; 1000 ml</div>
+    </div>`;
+  } else {
+    el.innerHTML=`<div class="result-box"><div class="alert alert-info" style="margin-top:0">Na ปัจจุบันเท่ากับ Na เป้าหมายแล้ว ไม่ต้องปรับระดับ Na</div></div>`;
+  }
+}
+
+calcMix();calcMaintenance();calcDehydration();calcSodium();
+</script>
+</body>
+</html>

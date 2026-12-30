@@ -63,6 +63,18 @@ window.PSSW_ONEAPP_CONFIG = {
       keywords: ['had', 'high alert', 'ยาฉีด', 'injection', 'ยาเสี่ยงสูง', 'บริหารยา', 'offline']
     },
     {
+      id: 'iv-fluid-calc',
+      name: 'IV Fluid Calculator',
+      shortName: 'IV Fluid',
+      category: 'clinical',
+      path: 'modules/iv-fluid-calc/index.html',
+      badge: 'Offline · บัญชียา 2568',
+      icon: 'droplet',
+      accent: 'sky',
+      description: 'คำนวณสูตรผสม Alligation, Maintenance, Dehydration และ Na Correction ตามบัญชียา 2568',
+      keywords: ['iv', 'fluid', 'alligation', 'maintenance', 'dehydration', 'sodium', 'na', 'น้ำเกลือ', 'สารน้ำ', 'offline']
+    },
+    {
       id: 'pssw-psychi',
       name: 'Clinical Pharmacy จิตเวช',
       shortName: 'จิตเวชคลินิก',

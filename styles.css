@@ -956,6 +956,7 @@ a {
 .accent-mint    { background: linear-gradient(160deg, #00c7be 0%, #009992 100%); }
 .accent-rose    { background: linear-gradient(160deg, #ff375f 0%, #d70015 100%); }
 .accent-sapphire { background: linear-gradient(160deg, #0071e3 0%, #5856d6 100%); }
+.accent-sky      { background: linear-gradient(160deg, #00a2ff 0%, #0066cc 100%); }
 
 .app-card-info {
   flex: 1;
