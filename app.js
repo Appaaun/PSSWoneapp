@@ -684,8 +684,27 @@
     });
   }
 
+  function initSplash() {
+    const splash = document.getElementById('splashScreen');
+    if (!splash) return;
+
+    let dismissed = false;
+    function dismissSplash() {
+      if (dismissed) return;
+      dismissed = true;
+      splash.classList.add('splash-hide');
+      setTimeout(() => {
+        splash.remove();
+      }, 560);
+    }
+
+    splash.addEventListener('click', dismissSplash);
+    setTimeout(dismissSplash, 2000);
+  }
+
   // Init
   initTheme();
+  initSplash();
   renderThaiDate();
   renderMarquee();
   renderSegmentedTabs();
