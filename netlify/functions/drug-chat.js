@@ -99,14 +99,14 @@ exports.handler = async function (event) {
 
   const payload = {
     model,
-    max_tokens: mode === 'balance' ? 1500 : 3500,
+    max_tokens: mode === 'balance' ? 6000 : 12000,
     system: SYSTEM_INSTRUCTION + modePrompt,
     messages,
     tools: [
       {
         type: 'web_search_20250305',
         name: 'web_search',
-        max_uses: mode === 'balance' ? 3 : 5
+        max_uses: mode === 'balance' ? 2 : 3
       }
     ]
   };
@@ -135,19 +135,21 @@ exports.handler = async function (event) {
 
     const blocks = Array.isArray(data.content) ? data.content : [];
     const textParts = [];
-    const seen = new Set();
-    const references = [];
+    const seenCited = new Set();
+    const citedRefs = [];
+    const seenSearch = new Set();
+    const searchRefs = [];
 
-    function addRef(url, title) {
-      if (!url || seen.has(url)) return;
-      seen.add(url);
+    function pushRef(targetArr, seenSet, url, title) {
+      if (!url || seenSet.has(url)) return;
+      seenSet.add(url);
       let domain = '';
       try {
         domain = new URL(url).hostname.replace(/^www\./, '');
       } catch {
         domain = '';
       }
-      references.push({
+      targetArr.push({
         title: title || domain || 'แหล่งอ้างอิง',
         url,
         domain
@@ -160,19 +162,21 @@ exports.handler = async function (event) {
         textParts.push(block.text);
         if (Array.isArray(block.citations)) {
           block.citations.forEach((c) => {
-            if (c && c.url) addRef(c.url, c.title);
+            if (c && c.url) pushRef(citedRefs, seenCited, c.url, c.title);
           });
         }
       } else if (block.type === 'web_search_tool_result' && Array.isArray(block.content)) {
         block.content.forEach((item) => {
           if (item && item.type === 'web_search_result' && item.url) {
-            addRef(item.url, item.title);
+            pushRef(searchRefs, seenSearch, item.url, item.title);
           }
         });
       }
     });
 
-    const answerText = textParts.join('\n').trim();
+    // Anthropic splits text blocks around inline citations — join with '' (not '\n') to avoid broken sentences
+    const answerText = textParts.join('').trim();
+    const references = (citedRefs.length > 0 ? citedRefs : searchRefs).slice(0, 8);
 
     return {
       statusCode: 200,

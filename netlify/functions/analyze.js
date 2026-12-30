@@ -64,7 +64,7 @@ exports.handler = async function (event) {
   const requestedModel = payload.model === 'claude-sonnet-4-5' ? 'claude-haiku-5-5' : payload.model;
   const requestBody = {
     model: process.env.ANTHROPIC_MODEL || requestedModel || 'claude-haiku-5-5',
-    max_tokens: Math.min(Number(payload.max_tokens) || 4096, 4096),
+    max_tokens: Math.min(Math.max(Number(payload.max_tokens) || 6000, 6000), 8192),
     messages: payload.messages
   };
   if (payload.system) {
