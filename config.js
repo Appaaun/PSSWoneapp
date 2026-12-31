@@ -121,6 +121,18 @@ window.PSSW_ONEAPP_CONFIG = {
       accent: 'mint',
       description: 'คำนวณคาดการณ์ระดับยา Sodium Valproate และการปรับขนาดยาตามเภสัชจลนศาสตร์',
       keywords: ['valproate', 'vpa', 'sodium', 'tdm', 'ระดับยา', 'กันชัก', 'offline']
+    },
+    {
+      id: 'rx-rush',
+      name: 'PSSW Rx Rush (เกมวิ่งเก็บยา 3D)',
+      shortName: 'เกมเก็บยา 3D',
+      category: 'clinical',
+      path: 'modules/rx-rush/index.html',
+      badge: 'Mini Game · Offline',
+      icon: 'gamepad',
+      accent: 'sunset',
+      description: 'เกมวิ่งเก็บยา 3 เลนสไตล์ Subway Surfers หลบสิ่งกีดขวาง สะสมเหรียญ Rx เล่นเพลินบนมือถือ',
+      keywords: ['game', 'เกม', 'เก็บยา', 'วิ่ง', 'rx rush', 'subway', 'พักสมอง', 'offline']
     }
   ],
 
