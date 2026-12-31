@@ -318,37 +318,40 @@ a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 6px 16px;
-  margin-bottom: 16px;
+  padding: 8px 18px;
+  margin-bottom: 14px;
   border-radius: var(--radius-pill);
-  background: linear-gradient(135deg, rgba(245, 158, 11, 0.16) 0%, rgba(15, 92, 78, 0.12) 100%);
-  border: 1px solid rgba(217, 119, 6, 0.32);
-  color: #9a4d09;
-  font-size: clamp(13px, 2vw, 15px);
+  background: linear-gradient(135deg, #0f5c4e 0%, #157a67 100%);
+  border: 1.5px solid rgba(251, 191, 36, 0.75);
+  color: #fef3c7;
+  font-size: clamp(14px, 2.2vw, 17px);
   font-weight: 700;
   letter-spacing: 0.01em;
+  box-shadow: 0 8px 20px rgba(15, 92, 78, 0.25);
 }
 
 [data-theme='dark'] .splash-ny-greeting {
-  background: linear-gradient(135deg, rgba(251, 191, 36, 0.2) 0%, rgba(56, 189, 248, 0.16) 100%);
-  border-color: rgba(251, 191, 36, 0.38);
-  color: #fcd34d;
+  background: linear-gradient(135deg, #134e4a 0%, #0f5c4e 100%);
+  border-color: rgba(251, 191, 36, 0.8);
+  color: #fde68a;
 }
 
 /* New Year 2570 / 2027 Scrolling Announcement Ticker */
 .ny-ticker {
+  position: sticky;
+  top: var(--topbar-height);
+  z-index: 25;
   width: 100%;
   overflow: hidden;
-  background: linear-gradient(90deg, rgba(255, 250, 235, 0.84) 0%, rgba(255, 255, 255, 0.82) 50%, rgba(240, 250, 247, 0.84) 100%);
-  backdrop-filter: saturate(180%) blur(16px);
-  -webkit-backdrop-filter: saturate(180%) blur(16px);
-  border-bottom: 1px solid rgba(217, 119, 6, 0.18);
-  padding: 8px 0;
+  background: linear-gradient(90deg, #0f5c4e 0%, #167a67 50%, #0f5c4e 100%);
+  border-bottom: 1.5px solid rgba(251, 191, 36, 0.55);
+  padding: 9px 0;
+  box-shadow: 0 4px 14px rgba(15, 92, 78, 0.18);
 }
 
 [data-theme='dark'] .ny-ticker {
-  background: linear-gradient(90deg, rgba(45, 34, 16, 0.78) 0%, rgba(24, 28, 34, 0.82) 50%, rgba(15, 40, 36, 0.78) 100%);
-  border-bottom-color: rgba(251, 191, 36, 0.2);
+  background: linear-gradient(90deg, #0b3d34 0%, #115e50 50%, #0b3d34 100%);
+  border-bottom-color: rgba(251, 191, 36, 0.45);
 }
 
 @keyframes nyTickerScroll {
@@ -361,7 +364,7 @@ a {
   align-items: center;
   gap: 56px;
   width: max-content;
-  animation: nyTickerScroll 28s linear infinite;
+  animation: nyTickerScroll 26s linear infinite;
   will-change: transform;
 }
 
@@ -370,9 +373,9 @@ a {
 }
 
 .ny-ticker-track span {
-  font-size: 13.5px;
+  font-size: 14px;
   font-weight: 600;
-  color: #854d0e;
+  color: #fef3c7;
   white-space: nowrap;
 }
 

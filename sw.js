@@ -2,7 +2,7 @@
  * PSSW One App — Service Worker
  * Enables native PWA installation and offline support for core shell & offline calculators
  */
-const CACHE_NAME = 'pssw-oneapp-v15';
+const CACHE_NAME = 'pssw-oneapp-v16';
 
 const PRECACHE_URLS = [
   './',
@@ -50,9 +50,9 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  // Network-first with cache fallback so updates arrive promptly while still working offline
+  // Always check network bypassing HTTP disk cache so deployments show up immediately
   event.respondWith(
-    fetch(req)
+    fetch(req, { cache: 'no-cache' })
       .then((res) => {
         if (res && res.status === 200) {
           const clone = res.clone();
