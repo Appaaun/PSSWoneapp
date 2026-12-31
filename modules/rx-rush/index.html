@@ -248,6 +248,101 @@
       box-shadow: 0 8px 22px rgba(0, 113, 227, 0.34);
     }
     .play-btn:active { transform: scale(0.96); }
+
+    /* Character Picker */
+    .char-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 8px;
+      text-align: left;
+    }
+
+    .char-picker {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .char-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      padding: 9px 6px 8px;
+      border-radius: 16px;
+      border: 2px solid #e6edf5;
+      background: #f6f8fb;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: border-color 160ms ease, background 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+    }
+
+    .char-card:active { transform: scale(0.95); }
+
+    .char-card.selected {
+      border-color: var(--blue);
+      background: #edf5ff;
+      box-shadow: 0 6px 16px rgba(0, 113, 227, 0.16);
+    }
+
+    .char-avatar {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #ffffff;
+      border: 1.5px solid rgba(0, 0, 0, 0.06);
+    }
+
+    .char-avatar svg { width: 52px; height: 52px; display: block; }
+
+    .char-card strong {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.15;
+    }
+
+    .char-card span {
+      font-size: 10.5px;
+      color: var(--muted);
+      line-height: 1.2;
+    }
+
+    .char-pill-hud {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--blue);
+      background: rgba(0, 113, 227, 0.1);
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .over-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .secondary-btn {
+      width: 100%;
+      height: 40px;
+      border: 1px solid #d5dfea;
+      border-radius: 999px;
+      background: #f5f7fa;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
   </style>
 </head>
 <body>
@@ -265,6 +360,7 @@
           <small>💊 ยาที่เก็บ</small>
           <strong id="pillsEl">0</strong>
         </div>
+        <span class="char-pill-hud" id="hudCharEl">Aun</span>
       </div>
       <div class="hud-actions">
         <button type="button" class="circle-btn" id="soundBtn" title="เปิด/ปิดเสียง">🔊</button>
@@ -291,28 +387,112 @@
       <div class="modal">
         <div class="badge">PSSW ONE APP · 3D RUNNER</div>
         <h1>PSSW Rx Rush 💊</h1>
-        <p class="sub">วิ่งเก็บยา 3 เลน สไตล์ Subway Surfers!</p>
+        <p class="sub">เลือกตัวละครแล้ววิ่งเก็บยา 3 เลน!</p>
+
+        <div class="char-label">เลือกตัวละคร</div>
+        <div class="char-picker" id="charPicker">
+          <button type="button" class="char-card selected" data-char="aun">
+            <div class="char-avatar">
+              <svg viewBox="0 0 64 64" fill="none">
+                <rect width="64" height="64" fill="#e6f2ff"/>
+                <!-- Shoulders / Lab Coat -->
+                <path d="M12 64c2-13 10-18 20-18s18 5 20 18" fill="#ffffff"/>
+                <path d="M25 47l7 10 7-10" fill="#0071e3"/>
+                <!-- Neck & Face -->
+                <rect x="27" y="38" width="10" height="9" rx="4" fill="#f3c19b"/>
+                <circle cx="32" cy="28" r="14" fill="#f7caa7"/>
+                <!-- Handsome Styled Hair -->
+                <path d="M17 26c0-11 7-17 16-17 8 0 15 5 15 16-3-5-8-8-14-7-5 1-11 2-17 8z" fill="#1e293b"/>
+                <path d="M22 14c4-3 11-4 17-1" stroke="#38bdf8" stroke-width="1.6" stroke-linecap="round" opacity="0.6"/>
+                <!-- Eyes & Confident Smile -->
+                <circle cx="27" cy="28" r="1.8" fill="#1e293b"/>
+                <circle cx="37" cy="28" r="1.8" fill="#1e293b"/>
+                <path d="M24 24.5l5-.6M35 23.9l5 .6" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+                <path d="M28 34.5c2.2 2 5.8 2 8 0" stroke="#9a5539" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <strong>Aun</strong>
+            <span>ผู้ชายหล่อ</span>
+          </button>
+
+          <button type="button" class="char-card" data-char="wang">
+            <div class="char-avatar">
+              <svg viewBox="0 0 64 64" fill="none">
+                <rect width="64" height="64" fill="#f3f1eb"/>
+                <!-- Classic Coat -->
+                <path d="M12 64c2-13 10-18 20-18s18 5 20 18" fill="#fdfbf7"/>
+                <path d="M26 47l6 10 6-10" fill="#334155"/>
+                <!-- Neck & Face -->
+                <rect x="27" y="38" width="10" height="9" rx="4" fill="#ecc09c"/>
+                <circle cx="32" cy="28" r="14" fill="#f2c8a7"/>
+                <!-- Distinguished Silver Hair -->
+                <path d="M18 26c0-10 6-16 14-16s14 6 14 16c-2-5-6-8-14-8s-12 3-14 8z" fill="#94a3b8"/>
+                <path d="M17 24c0 3 1 5 2 6M47 24c0 3-1 5-2 6" stroke="#cbd5e1" stroke-width="3" stroke-linecap="round"/>
+                <!-- Glasses -->
+                <rect x="21" y="24" width="9" height="7" rx="3" fill="rgba(255,255,255,0.45)" stroke="#334155" stroke-width="1.8"/>
+                <rect x="34" y="24" width="9" height="7" rx="3" fill="rgba(255,255,255,0.45)" stroke="#334155" stroke-width="1.8"/>
+                <line x1="30" y1="27.5" x2="34" y2="27.5" stroke="#334155" stroke-width="1.8"/>
+                <circle cx="25.5" cy="27.5" r="1.4" fill="#1e293b"/>
+                <circle cx="38.5" cy="27.5" r="1.4" fill="#1e293b"/>
+                <!-- Gentle Mustache & Smile -->
+                <path d="M26 34.5c2-1.2 4-1.2 6 0 2-1.2 4-1.2 6 0" stroke="#94a3b8" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M29 37c1.8 1.4 4.2 1.4 6 0" stroke="#8f533a" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <strong>Wang</strong>
+            <span>ผู้ชายแก่ใส่แว่น</span>
+          </button>
+
+          <button type="button" class="char-card" data-char="koong">
+            <div class="char-avatar">
+              <svg viewBox="0 0 64 64" fill="none">
+                <rect width="64" height="64" fill="#ffeff5"/>
+                <!-- Long Flowing Hair Back -->
+                <path d="M14 30c0-13 8-21 18-21s18 8 18 21v18c0 5-4 8-8 8H22c-4 0-8-3-8-8V30z" fill="#3b231d"/>
+                <!-- Shoulders / Coat with Pink Scrub -->
+                <path d="M13 64c2-12 9-17 19-17s17 5 19 17" fill="#ffffff"/>
+                <path d="M26 48l6 9 6-9" fill="#f43f5e"/>
+                <!-- Neck & Face -->
+                <rect x="28" y="38" width="8" height="9" rx="4" fill="#f7cab0"/>
+                <circle cx="32" cy="28" r="13" fill="#fde0cc"/>
+                <!-- Pretty Bangs & Ribbon -->
+                <path d="M19 26c1-9 6-14 13-14s12 5 13 14c-3-4-7-6-13-6s-10 2-13 6z" fill="#3b231d"/>
+                <circle cx="43" cy="16" r="4" fill="#fb7185"/>
+                <!-- Sparkling Eyes, Blush & Smile -->
+                <circle cx="27" cy="28" r="1.8" fill="#1f2937"/>
+                <circle cx="37" cy="28" r="1.8" fill="#1f2937"/>
+                <circle cx="23.5" cy="31.5" r="2.3" fill="#fda4af" opacity="0.65"/>
+                <circle cx="40.5" cy="31.5" r="2.3" fill="#fda4af" opacity="0.65"/>
+                <path d="M28.5 34.2c2 1.8 5 1.8 7 0" stroke="#e11d48" stroke-width="1.7" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <strong>Koong</strong>
+            <span>สาวสวย</span>
+          </button>
+        </div>
+
         <div class="guide-grid">
           <div class="guide-card"><strong>◀ ▶ ปัดซ้าย / ขวา</strong>เปลี่ยนเลนหลบรถพยาบาล</div>
           <div class="guide-card"><strong>▲ ▼ ปัดขึ้น / ลง</strong>กระโดดข้ามรั้ว / สไลด์ลอดป้าย</div>
-          <div class="guide-card"><strong>🧲 แม่เหล็กดูดยา</strong>ดูดยาทุกเลนอัตโนมัติ</div>
-          <div class="guide-card"><strong>🛡️ เกราะ Double-Check</strong>กันชนสิ่งกีดขวาง 1 ครั้ง</div>
         </div>
-        <button type="button" class="play-btn" id="startBtn">▶ แตะเพื่อเริ่มวิ่ง!</button>
+        <button type="button" class="play-btn" id="startBtn">▶ เริ่มวิ่งเป็น Aun!</button>
       </div>
     </div>
 
     <!-- Game Over Overlay -->
     <div class="overlay hidden" id="overOverlay">
       <div class="modal">
-        <div class="badge">จบภารกิจส่งยา!</div>
+        <div class="badge" id="overCharBadge">จบภารกิจส่งยา!</div>
         <h1>ชนสิ่งกีดขวาง!</h1>
         <div class="rank-tag" id="rankEl">เภสัชกรสายสปีด ⚡</div>
         <div class="score-grid">
           <div class="score-tile"><small>คะแนนรอบนี้</small><strong id="finalScoreEl">0</strong></div>
           <div class="score-tile"><small>สถิติสูงสุด</small><strong id="bestScoreEl">0</strong></div>
         </div>
-        <button type="button" class="play-btn" id="restartBtn">↻ วิ่งอีกครั้ง</button>
+        <div class="over-actions">
+          <button type="button" class="play-btn" id="restartBtn">↻ วิ่งอีกครั้ง</button>
+          <button type="button" class="secondary-btn" id="changeCharBtn">เปลี่ยนตัวละคร (Aun / Wang / Koong)</button>
+        </div>
       </div>
     </div>
   </div>
@@ -339,16 +519,84 @@
 
     const scoreEl = document.getElementById('scoreEl');
     const pillsEl = document.getElementById('pillsEl');
+    const hudCharEl = document.getElementById('hudCharEl');
     const powerBar = document.getElementById('powerBar');
     const startOverlay = document.getElementById('startOverlay');
     const overOverlay = document.getElementById('overOverlay');
+    const overCharBadge = document.getElementById('overCharBadge');
     const finalScoreEl = document.getElementById('finalScoreEl');
     const bestScoreEl = document.getElementById('bestScoreEl');
     const rankEl = document.getElementById('rankEl');
     const soundBtn = document.getElementById('soundBtn');
     const pauseBtn = document.getElementById('pauseBtn');
+    const startBtn = document.getElementById('startBtn');
+    const charPicker = document.getElementById('charPicker');
 
     const BEST_KEY = 'pssw_rx_rush_best_v1';
+    const CHAR_KEY = 'pssw_rx_rush_char_v1';
+
+    const CHARACTERS = {
+      aun: {
+        name: 'Aun',
+        title: 'ผู้ชายหล่อ',
+        pants: '#1d4ed8',
+        shoes: '#ffffff',
+        shoeTrim: '#38bdf8',
+        coat: '#ffffff',
+        coatBorder: '#bfdbfe',
+        collar: '#0071e3',
+        cross: '#0f8a72',
+        skin: '#f6c7a1',
+        hair: '#1e293b'
+      },
+      wang: {
+        name: 'Wang',
+        title: 'ผู้ชายแก่ใส่แว่น',
+        pants: '#334155',
+        shoes: '#78350f',
+        shoeTrim: '#a16207',
+        coat: '#fdfbf7',
+        coatBorder: '#d6d3d1',
+        collar: '#475569',
+        cross: '#0f5c4e',
+        skin: '#efc4a0',
+        hair: '#94a3b8'
+      },
+      koong: {
+        name: 'Koong',
+        title: 'สาวสวย',
+        pants: '#e11d48',
+        shoes: '#fff1f2',
+        shoeTrim: '#fb7185',
+        coat: '#ffffff',
+        coatBorder: '#fecdd3',
+        collar: '#f43f5e',
+        cross: '#0f8a72',
+        skin: '#fde0cc',
+        hair: '#3b231d'
+      }
+    };
+
+    let selectedChar = 'aun';
+    try {
+      const savedChar = localStorage.getItem(CHAR_KEY);
+      if (savedChar && CHARACTERS[savedChar]) selectedChar = savedChar;
+    } catch {}
+
+    function selectCharacter(id) {
+      if (!CHARACTERS[id]) return;
+      selectedChar = id;
+      try { localStorage.setItem(CHAR_KEY, id); } catch {}
+      const c = CHARACTERS[id];
+      if (hudCharEl) hudCharEl.textContent = c.name;
+      if (startBtn) startBtn.textContent = `▶ เริ่มวิ่งเป็น ${c.name}!`;
+      if (charPicker) {
+        charPicker.querySelectorAll('.char-card').forEach((card) => {
+          card.classList.toggle('selected', card.getAttribute('data-char') === id);
+        });
+      }
+    }
+
     let bestScore = 0;
     try { bestScore = parseInt(localStorage.getItem(BEST_KEY) || '0', 10) || 0; } catch {}
 
@@ -523,6 +771,8 @@
         bestScore = total;
         try { localStorage.setItem(BEST_KEY, String(bestScore)); } catch {}
       }
+      const ch = CHARACTERS[selectedChar] || CHARACTERS.aun;
+      if (overCharBadge) overCharBadge.textContent = `จบภารกิจของ ${ch.name} (${ch.title})`;
       finalScoreEl.textContent = total.toLocaleString();
       bestScoreEl.textContent = bestScore.toLocaleString();
       let rank = 'นักศึกษาเภสัชฝึกวิ่ง 🌱';
@@ -784,23 +1034,157 @@
     }
 
     function drawPlayer() {
+      const ch = CHARACTERS[selectedChar] || CHARACTERS.aun;
       const playerZ = 3.2, ground = project(player.x, 0, playerZ), p = project(player.x, player.y, playerZ), s = p.s;
       const stride = Math.sin(runTime * 15), shScale = Math.max(0.45, 1 - player.y * 0.22);
-      ctx.fillStyle = 'rgba(15,23,42,0.3)'; ctx.beginPath(); ctx.ellipse(ground.x, ground.y, s * 0.55 * shScale, s * 0.18 * shScale, 0, 0, Math.PI * 2); ctx.fill();
-      ctx.save(); ctx.translate(p.x, p.y);
+
+      // Ground Shadow
+      ctx.fillStyle = 'rgba(15,23,42,0.3)';
+      ctx.beginPath();
+      ctx.ellipse(ground.x, ground.y, s * 0.55 * shScale, s * 0.18 * shScale, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.save();
+      ctx.translate(p.x, p.y);
       if (player.invulnTimer > 0 && Math.floor(runTime * 18) % 2 === 0) ctx.globalAlpha = 0.5;
-      if (player.shield) { ctx.strokeStyle = 'rgba(52,199,89,0.85)'; ctx.fillStyle = 'rgba(52,199,89,0.16)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(0, -s * 0.85, s * 0.95, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); }
-      if (player.magnetTimer > 0) { const pr = s * (0.85 + ((runTime * 2) % 0.6)); ctx.strokeStyle = 'rgba(56,189,248,0.65)'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.arc(0, -s * 0.85, pr, 0, Math.PI * 2); ctx.stroke(); }
+      if (player.shield) {
+        ctx.strokeStyle = 'rgba(52,199,89,0.85)'; ctx.fillStyle = 'rgba(52,199,89,0.16)'; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.arc(0, -s * 0.85, s * 0.95, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      }
+      if (player.magnetTimer > 0) {
+        const pr = s * (0.85 + ((runTime * 2) % 0.6));
+        ctx.strokeStyle = 'rgba(56,189,248,0.65)'; ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.arc(0, -s * 0.85, pr, 0, Math.PI * 2); ctx.stroke();
+      }
       if (player.rollTimer > 0) ctx.scale(1.12, 0.55);
 
       const legSwing = player.y > 0.1 ? 0.25 : stride * 0.35;
-      ctx.fillStyle = '#0f766e'; ctx.beginPath(); ctx.roundRect(-s * 0.28, -s * 0.62 + legSwing * s * 0.35, s * 0.22, s * 0.55, s * 0.08); ctx.roundRect(s * 0.06, -s * 0.62 - legSwing * s * 0.35, s * 0.22, s * 0.55, s * 0.08); ctx.fill();
-      ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.roundRect(-s * 0.3, -s * 0.14 + legSwing * s * 0.35, s * 0.26, s * 0.14, s * 0.06); ctx.roundRect(s * 0.04, -s * 0.14 - legSwing * s * 0.35, s * 0.26, s * 0.14, s * 0.06); ctx.fill();
-      ctx.fillStyle = '#ffffff'; ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.roundRect(-s * 0.38, -s * 1.28, s * 0.76, s * 0.78, s * 0.18); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = '#0f8a72'; ctx.fillRect(-s * 0.055, -s * 1.06, s * 0.11, s * 0.32); ctx.fillRect(-s * 0.16, -s * 0.955, s * 0.32, s * 0.11);
-      ctx.fillStyle = '#f8fafc'; ctx.beginPath(); ctx.roundRect(-s * 0.52, -s * 1.2 - legSwing * s * 0.25, s * 0.16, s * 0.48, s * 0.08); ctx.roundRect(s * 0.36, -s * 1.2 + legSwing * s * 0.25, s * 0.16, s * 0.48, s * 0.08); ctx.fill();
-      ctx.fillStyle = '#f4c29f'; ctx.beginPath(); ctx.arc(0, -s * 1.52, s * 0.26, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = '#1e293b'; ctx.beginPath(); ctx.arc(0, -s * 1.56, s * 0.27, Math.PI * 0.9, Math.PI * 2.1); ctx.fill();
+
+      // Legs / Trousers
+      ctx.fillStyle = ch.pants;
+      ctx.beginPath();
+      ctx.roundRect(-s * 0.28, -s * 0.62 + legSwing * s * 0.35, s * 0.22, s * 0.55, s * 0.08);
+      ctx.roundRect(s * 0.06, -s * 0.62 - legSwing * s * 0.35, s * 0.22, s * 0.55, s * 0.08);
+      ctx.fill();
+
+      // Shoes
+      ctx.fillStyle = ch.shoes;
+      ctx.beginPath();
+      ctx.roundRect(-s * 0.3, -s * 0.14 + legSwing * s * 0.35, s * 0.26, s * 0.14, s * 0.06);
+      ctx.roundRect(s * 0.04, -s * 0.14 - legSwing * s * 0.35, s * 0.26, s * 0.14, s * 0.06);
+      ctx.fill();
+      ctx.fillStyle = ch.shoeTrim;
+      ctx.fillRect(-s * 0.29, -s * 0.05 + legSwing * s * 0.35, s * 0.24, s * 0.04);
+      ctx.fillRect(s * 0.05, -s * 0.05 - legSwing * s * 0.35, s * 0.24, s * 0.04);
+
+      // Lab Coat Body
+      ctx.fillStyle = ch.coat;
+      ctx.strokeStyle = ch.coatBorder;
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.roundRect(-s * 0.38, -s * 1.28, s * 0.76, s * 0.78, s * 0.18);
+      ctx.fill();
+      ctx.stroke();
+
+      // Collar Trim
+      ctx.fillStyle = ch.collar;
+      ctx.beginPath();
+      ctx.roundRect(-s * 0.24, -s * 1.31, s * 0.48, s * 0.12, s * 0.06);
+      ctx.fill();
+
+      // Medical Cross on Back
+      ctx.fillStyle = ch.cross;
+      ctx.fillRect(-s * 0.055, -s * 1.04, s * 0.11, s * 0.3);
+      ctx.fillRect(-s * 0.155, -s * 0.945, s * 0.31, s * 0.11);
+
+      // Swinging Arms
+      ctx.fillStyle = ch.coat;
+      ctx.strokeStyle = ch.coatBorder;
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.roundRect(-s * 0.52, -s * 1.2 - legSwing * s * 0.25, s * 0.16, s * 0.48, s * 0.08);
+      ctx.roundRect(s * 0.36, -s * 1.2 + legSwing * s * 0.25, s * 0.16, s * 0.48, s * 0.08);
+      ctx.fill();
+      ctx.stroke();
+
+      // Head
+      ctx.fillStyle = ch.skin;
+      ctx.beginPath();
+      ctx.arc(0, -s * 1.52, s * 0.26, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Character-Specific Hair & Signature Accessories
+      if (selectedChar === 'aun') {
+        // Aun: Handsome styled wavy dark hair with cool highlight
+        ctx.fillStyle = ch.hair;
+        ctx.beginPath();
+        ctx.arc(0, -s * 1.56, s * 0.275, Math.PI * 0.85, Math.PI * 2.15);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.roundRect(-s * 0.25, -s * 1.79, s * 0.5, s * 0.2, s * 0.1);
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(56, 189, 248, 0.55)';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(-s * 0.14, -s * 1.74);
+        ctx.quadraticCurveTo(0, -s * 1.82, s * 0.16, -s * 1.73);
+        ctx.stroke();
+      } else if (selectedChar === 'wang') {
+        // Wang: Distinguished silver-gray hair + visible glasses frame temples on both sides
+        ctx.fillStyle = ch.hair;
+        ctx.beginPath();
+        ctx.arc(0, -s * 1.55, s * 0.27, Math.PI * 0.88, Math.PI * 2.12);
+        ctx.fill();
+        // Silver side hair tufts
+        ctx.fillStyle = '#cbd5e1';
+        ctx.beginPath();
+        ctx.arc(-s * 0.24, -s * 1.50, s * 0.08, 0, Math.PI * 2);
+        ctx.arc(s * 0.24, -s * 1.50, s * 0.08, 0, Math.PI * 2);
+        ctx.fill();
+        // Signature Glasses Temples + Rim peeking out on sides so clearly recognizable while running
+        ctx.strokeStyle = '#1e293b';
+        ctx.lineWidth = Math.max(2, s * 0.045);
+        ctx.beginPath();
+        ctx.moveTo(-s * 0.34, -s * 1.52);
+        ctx.lineTo(-s * 0.18, -s * 1.52);
+        ctx.moveTo(s * 0.18, -s * 1.52);
+        ctx.lineTo(s * 0.34, -s * 1.52);
+        ctx.stroke();
+        ctx.fillStyle = 'rgba(224, 242, 254, 0.9)';
+        ctx.strokeStyle = '#334155';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.arc(-s * 0.33, -s * 1.52, s * 0.065, 0, Math.PI * 2);
+        ctx.arc(s * 0.33, -s * 1.52, s * 0.065, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+      } else if (selectedChar === 'koong') {
+        // Koong: Gorgeous glossy long hair + bouncy swaying ponytail & pink ribbon bow
+        const hairSway = stride * s * 0.1;
+        ctx.fillStyle = ch.hair;
+        ctx.beginPath();
+        ctx.arc(0, -s * 1.54, s * 0.28, 0, Math.PI * 2);
+        ctx.fill();
+        // Flowing back hair & bouncy ponytail
+        ctx.beginPath();
+        ctx.moveTo(-s * 0.22, -s * 1.46);
+        ctx.quadraticCurveTo(-s * 0.28 + hairSway, -s * 1.05, -s * 0.14 + hairSway, -s * 0.88);
+        ctx.lineTo(s * 0.14 + hairSway, -s * 0.88);
+        ctx.quadraticCurveTo(s * 0.28 + hairSway, -s * 1.05, s * 0.22, -s * 1.46);
+        ctx.closePath();
+        ctx.fill();
+        // Pink Ribbon Bow on Ponytail
+        ctx.fillStyle = '#fb7185';
+        ctx.beginPath();
+        ctx.ellipse(-s * 0.11, -s * 1.42, s * 0.1, s * 0.06, -0.3, 0, Math.PI * 2);
+        ctx.ellipse(s * 0.11, -s * 1.42, s * 0.1, s * 0.06, 0.3, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#e11d48';
+        ctx.beginPath();
+        ctx.arc(0, -s * 1.42, s * 0.055, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
       ctx.restore();
     }
 
@@ -865,8 +1249,24 @@
       else if (e.key === 'ArrowDown' || e.key === 's' || e.key === 'S') { e.preventDefault(); roll(); }
     });
 
-    // Reliable Start / Restart buttons (click + pointerup safe)
-    document.getElementById('startBtn').addEventListener('click', startGame);
+    // Character Picker Events
+    if (charPicker) {
+      charPicker.querySelectorAll('.char-card').forEach((card) => {
+        card.addEventListener('click', () => {
+          selectCharacter(card.getAttribute('data-char'));
+          playSound('lane');
+        });
+      });
+    }
+
+    document.getElementById('changeCharBtn').addEventListener('click', () => {
+      overOverlay.classList.add('hidden');
+      startOverlay.classList.remove('hidden');
+      state = 'start';
+    });
+
+    // Reliable Start / Restart buttons
+    startBtn.addEventListener('click', startGame);
     document.getElementById('restartBtn').addEventListener('click', startGame);
     soundBtn.addEventListener('click', () => { soundOn = !soundOn; soundBtn.textContent = soundOn ? '🔊' : '🔇'; });
     pauseBtn.addEventListener('click', () => {
@@ -875,6 +1275,7 @@
     });
 
     window.addEventListener('resize', resize);
+    selectCharacter(selectedChar);
     resize(); initProps(); requestAnimationFrame(frame);
   </script>
 </body>
