@@ -305,14 +305,6 @@
     const installBtn = document.getElementById('installAppBtn');
     if (installBtn) installBtn.title = dict.installAppTitle;
 
-    const nyCelebrateBtn = document.getElementById('nyCelebrateBtn');
-    if (nyCelebrateBtn) nyCelebrateBtn.title = dict.celebrateTitle;
-    const nyFireworksBtn = document.getElementById('nyFireworksBtn');
-    if (nyFireworksBtn) {
-      nyFireworksBtn.title = dict.celebrateTitle;
-      nyFireworksBtn.setAttribute('aria-label', dict.celebrateTitle);
-    }
-
     if (reloadModuleBtn) reloadModuleBtn.title = dict.reloadTitle;
     if (openExternalTabBtn) openExternalTabBtn.title = dict.newTabTitle;
     if (backHomeBtn) backHomeBtn.setAttribute('aria-label', dict.home);
@@ -1118,24 +1110,45 @@
       for (let i = 0; i < count; i++) {
         const angle = -Math.PI / 2 + (Math.random() - 0.5) * 1.9;
         const speed = 2.5 + Math.random() * 4.5;
-        confetti.push({
-          x: cx,
-          y: cy,
-          w: 6 + Math.random() * 5,
-          h: 3.5 + Math.random() * 4,
+        if (confetti.length < 95) {
+          confetti.push({
+            x: cx,
+            y: cy,
+            w: 6 + Math.random() * 5,
+            h: 3.5 + Math.random() * 4,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            rot: Math.random() * Math.PI * 2,
+            vrot: (Math.random() - 0.5) * 0.22,
+            wobble: Math.random() * Math.PI * 2,
+            color: PALETTE[Math.floor(Math.random() * PALETTE.length)],
+            alpha: 0.95,
+            isBurst: true
+          });
+        }
+      }
+    }
+
+    function spawnCursorSparkles(cx, cy) {
+      if (sparks.length > 420) return;
+      for (let i = 0; i < 3; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 0.5 + Math.random() * 1.9;
+        sparks.push({
+          x: cx + (Math.random() - 0.5) * 6,
+          y: cy + (Math.random() - 0.5) * 6,
           vx: Math.cos(angle) * speed,
-          vy: Math.sin(angle) * speed,
-          rot: Math.random() * Math.PI * 2,
-          vrot: (Math.random() - 0.5) * 0.22,
-          wobble: Math.random() * Math.PI * 2,
+          vy: Math.sin(angle) * speed - 0.35,
+          life: 0.85,
+          decay: 0.028 + Math.random() * 0.022,
+          size: 1.5 + Math.random() * 1.9,
           color: PALETTE[Math.floor(Math.random() * PALETTE.length)],
-          alpha: 0.95,
-          isBurst: true
+          trail: []
         });
       }
     }
 
-    launchCelebrationVolley = (showWishToast) => {
+    launchCelebrationVolley = () => {
       if (document.body.classList.contains('module-open')) return;
       const points = [
         [width * 0.18, height * 0.22],
@@ -1150,20 +1163,44 @@
           if (idx === 2) spawnConfettiPop(x, y + 20, 26);
         }, idx * 170);
       });
-
-      if (showWishToast) {
-        const wishes = t().nyWishes || [];
-        if (wishes.length) {
-          showToast(wishes[wishIdx % wishes.length]);
-          wishIdx++;
-        }
-      }
     };
 
-    const nyCelebrateBtn = document.getElementById('nyCelebrateBtn');
-    const nyFireworksBtn = document.getElementById('nyFireworksBtn');
-    if (nyCelebrateBtn) nyCelebrateBtn.addEventListener('click', () => launchCelebrationVolley(true));
-    if (nyFireworksBtn) nyFireworksBtn.addEventListener('click', () => launchCelebrationVolley(true));
+    // Fireworks & glittering sparkle trail wherever the mouse / finger moves
+    let lastMoveX = -999;
+    let lastMoveY = -999;
+    let lastMoveBurstTime = 0;
+    let lastSparkleTime = 0;
+
+    window.addEventListener('pointermove', (e) => {
+      if (document.hidden || document.body.classList.contains('module-open')) return;
+      const now = performance.now();
+      const x = e.clientX;
+      const y = e.clientY;
+      const dist = Math.hypot(x - lastMoveX, y - lastMoveY);
+
+      // Continuous glittering spark trail
+      if (now - lastSparkleTime > 26 && dist > 6) {
+        lastSparkleTime = now;
+        spawnCursorSparkles(x, y);
+      }
+
+      // Pop a mini firework burst as the pointer glides across the page
+      if (dist > 72 && now - lastMoveBurstTime > 150 && sparks.length < 380) {
+        lastMoveX = x;
+        lastMoveY = y;
+        lastMoveBurstTime = now;
+        spawnFireworkBurst(x, y, 16, 2.7);
+      }
+    }, { passive: true });
+
+    // Bigger celebratory firework burst wherever the user clicks / taps
+    window.addEventListener('pointerdown', (e) => {
+      if (document.hidden || document.body.classList.contains('module-open')) return;
+      if (sparks.length < 380) {
+        spawnFireworkBurst(e.clientX, e.clientY, 26, 3.8);
+        spawnConfettiPop(e.clientX, e.clientY, 10);
+      }
+    }, { passive: true });
 
     let lastAmbientBurst = performance.now();
 
@@ -1177,14 +1214,14 @@
       ctx.clearRect(0, 0, width, height);
 
       // Periodic gentle ambient fireworks on left/right upper sky flanks
-      if (now - lastAmbientBurst > 3600) {
+      if (now - lastAmbientBurst > 3800 && sparks.length < 320) {
         lastAmbientBurst = now;
         const onLeft = Math.random() < 0.5;
         const fx = onLeft
           ? width * (0.08 + Math.random() * 0.2)
           : width * (0.72 + Math.random() * 0.2);
         const fy = height * (0.14 + Math.random() * 0.2);
-        spawnFireworkBurst(fx, fy, 26, 3.4);
+        spawnFireworkBurst(fx, fy, 24, 3.3);
       }
 
       // Draw & update confetti
