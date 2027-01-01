@@ -81,6 +81,15 @@ function sanitizeText(val, maxLen = 2000) {
   return String(val == null ? '' : val).trim().slice(0, maxLen);
 }
 
+function sanitizeImageUrl(val) {
+  const s = String(val == null ? '' : val).trim();
+  if (!s) return '';
+  if (s.length > 350000) return '';
+  if (/^https?:\/\/\S+$/i.test(s)) return s;
+  if (/^data:image\/(jpeg|jpg|png|webp);base64,[A-Za-z0-9+/=]+$/i.test(s)) return s;
+  return '';
+}
+
 async function readPosts(store) {
   const saved = await store.get(POSTS_KEY, { type: 'json' });
   if (Array.isArray(saved)) {
@@ -161,6 +170,7 @@ export default async function handler(req) {
         body: content,
         alternativeDrug: sanitizeText(body.alternativeDrug, 400),
         expectedRestock: sanitizeText(body.expectedRestock, 160),
+        imageUrl: sanitizeImageUrl(body.imageUrl),
         author: sanitizeText(body.author, 120) || 'Admin กลุ่มงานเภสัชกรรม',
         pinned: Boolean(body.pinned),
         createdAt: now,
@@ -187,6 +197,7 @@ export default async function handler(req) {
         body: body.body !== undefined ? sanitizeText(body.body, 4000) : prev.body,
         alternativeDrug: body.alternativeDrug !== undefined ? sanitizeText(body.alternativeDrug, 400) : prev.alternativeDrug,
         expectedRestock: body.expectedRestock !== undefined ? sanitizeText(body.expectedRestock, 160) : prev.expectedRestock,
+        imageUrl: body.imageUrl !== undefined ? sanitizeImageUrl(body.imageUrl) : (prev.imageUrl || ''),
         author: body.author !== undefined ? (sanitizeText(body.author, 120) || prev.author) : prev.author,
         pinned: body.pinned !== undefined ? Boolean(body.pinned) : prev.pinned,
         updatedAt: now
