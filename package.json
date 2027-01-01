@@ -1,0 +1,9 @@
+{
+  "name": "pssw-oneapp",
+  "version": "1.0.0",
+  "private": true,
+  "description": "PSSW One App — Pho Si Suwan Hospital Clinical Pharmacy & KPI Hub",
+  "dependencies": {
+    "@netlify/blobs": "^11.1.15"
+  }
+}

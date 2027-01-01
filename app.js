@@ -173,6 +173,7 @@
     chatplus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path><path d="M12 7v6"></path><path d="M9 10h6"></path></svg>',
     droplet: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path></svg>',
     gamepad: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="12" x2="10" y2="12"></line><line x1="8" y1="10" x2="8" y2="14"></line><line x1="15" y1="13" x2="15.01" y2="13"></line><line x1="18" y1="11" x2="18.01" y2="11"></line><rect x="2" y="6" width="20" height="12" rx="4"></rect></svg>',
+    megaphone: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l18-5v12L3 14v-3z"></path><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"></path></svg>',
     sun: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>',
     moon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>'
   };
@@ -332,6 +333,7 @@
     }
 
     applyStaticTranslations();
+    renderNewsBulletin();
     renderDate();
     renderMarquee();
     renderSegmentedTabs();
@@ -1334,11 +1336,114 @@
     setTimeout(dismissSplash, 2500);
   }
 
+  // =========================================================================
+  // Live Pharmacy News & Drug Shortage Bulletin Strip on Main Hub
+  // =========================================================================
+  let latestNewsPosts = [];
+
+  function renderNewsBulletin() {
+    const card = document.getElementById('newsAlertBanner');
+    const pill = document.getElementById('newsBannerPill');
+    const titleEl = document.getElementById('newsBannerTitle');
+    const subEl = document.getElementById('newsBannerSub');
+    const ctaEl = document.getElementById('newsBannerCta');
+    if (!card || !pill || !titleEl || !subEl || !ctaEl) return;
+
+    const isEn = currentLang === 'en';
+    const shortages = latestNewsPosts.filter((p) => p.category === 'shortage');
+    const lowStock = latestNewsPosts.filter((p) => p.category === 'low_stock');
+    const urgent = shortages[0] || lowStock[0] || latestNewsPosts[0] || null;
+
+    ctaEl.textContent = isEn ? 'View / Admin →' : 'ดูข่าว / Admin →';
+
+    if (shortages.length > 0) {
+      card.classList.add('has-shortage');
+      pill.textContent = isEn
+        ? `🚨 ${shortages.length} Drug Shortage${shortages.length > 1 ? 's' : ''}`
+        : `🚨 ยาขาดคราว ${shortages.length} รายการ`;
+      titleEl.textContent = urgent.title;
+      subEl.textContent = urgent.alternativeDrug
+        ? (isEn ? `Alternative: ${urgent.alternativeDrug}` : `ยาทางเลือก: ${urgent.alternativeDrug}`)
+        : (lowStock.length > 0
+          ? (isEn ? `Plus ${lowStock.length} low-stock alert(s) · Tap to view all` : `และยาใกล้หมดอีก ${lowStock.length} รายการ · แตะเพื่อดูทั้งหมด`)
+          : (isEn ? 'Tap to view clinical details and alternatives' : 'แตะเพื่อดูรายละเอียดและแนวทางปฏิบัติ'));
+    } else if (lowStock.length > 0) {
+      card.classList.add('has-shortage');
+      pill.textContent = isEn
+        ? `⚠️ ${lowStock.length} Low Stock`
+        : `⚠️ ยาใกล้หมด ${lowStock.length} รายการ`;
+      titleEl.textContent = urgent.title;
+      subEl.textContent = urgent.alternativeDrug
+        ? (isEn ? `Alternative: ${urgent.alternativeDrug}` : `ยาทางเลือก: ${urgent.alternativeDrug}`)
+        : (isEn ? 'Tap to view pharmacy inventory alerts' : 'แตะเพื่อดูรายละเอียดและเงื่อนไขการจ่ายยา');
+    } else if (urgent) {
+      card.classList.remove('has-shortage');
+      pill.textContent = isEn ? '📢 Pharmacy News' : '📢 ข่าวสารล่าสุด';
+      titleEl.textContent = urgent.title;
+      subEl.textContent = isEn
+        ? `${latestNewsPosts.length} announcement(s) · Tap to view or post as Admin`
+        : `มีประกาศทั้งหมด ${latestNewsPosts.length} รายการ · แตะเพื่อดูข่าวหรือแจ้งยาขาดแคลน`;
+    } else {
+      card.classList.remove('has-shortage');
+      pill.textContent = isEn ? '📢 News & Shortages' : '📢 ข่าวสาร & ยาขาดแคลน';
+      titleEl.textContent = isEn
+        ? 'Check Hospital Pharmacy Announcements & Drug Shortages'
+        : 'ตรวจสอบประกาศกลุ่มงานเภสัชกรรมและรายการยาขาดแคลนล่าสุด';
+      subEl.textContent = isEn
+        ? 'Tap to open bulletin board or sign in as Admin to post updates'
+        : 'คลิกเพื่อดูรายละเอียดทั้งหมด หรือเข้าสู่โหมด Admin เพื่ออัปเดตข่าว';
+    }
+  }
+
+  async function refreshNewsBulletin() {
+    try {
+      const res = await fetch('/.netlify/functions/news', { cache: 'no-store' });
+      const ct = res.headers.get('content-type') || '';
+      if (res.ok && ct.includes('application/json')) {
+        const data = await res.json();
+        if (Array.isArray(data.posts)) {
+          latestNewsPosts = data.posts;
+          renderNewsBulletin();
+          return;
+        }
+      }
+    } catch {
+      // fallback to local preview posts
+    }
+    try {
+      const localRaw = localStorage.getItem('pssw_news_local_posts_v1');
+      if (localRaw) {
+        const parsed = JSON.parse(localRaw);
+        if (Array.isArray(parsed)) latestNewsPosts = parsed;
+      }
+    } catch {
+      // ignore
+    }
+    renderNewsBulletin();
+  }
+
+  function initNewsBulletin() {
+    const card = document.getElementById('newsAlertBanner');
+    if (card) {
+      card.addEventListener('click', () => navigateTo('news-board'));
+    }
+
+    window.addEventListener('message', (e) => {
+      if (e.data && e.data.type === 'pssw-news-updated' && Array.isArray(e.data.posts)) {
+        latestNewsPosts = e.data.posts;
+        renderNewsBulletin();
+      }
+    });
+
+    refreshNewsBulletin();
+  }
+
   // Init
   initLanguage();
   initTheme();
   initNewYearCelebration();
   initSplash();
+  initNewsBulletin();
   renderDate();
   renderMarquee();
   renderSegmentedTabs();

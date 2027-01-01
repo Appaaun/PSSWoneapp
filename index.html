@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="styles.css?v=20">
+  <link rel="stylesheet" href="styles.css?v=21">
 </head>
 <body class="ny-festive">
   <!-- New Year 2570 / 2027 Interactive Fireworks & Golden Confetti Canvas -->
@@ -108,6 +108,20 @@
           <input type="search" id="moduleSearchInput" class="spotlight-input" placeholder="ค้นหา เช่น ภาระงาน, KPI, จิตเวช, ยาเด็ก, TDM..." autocomplete="off" aria-label="ค้นหาเครื่องมือ">
           <span class="spotlight-kbd">/</span>
         </div>
+      </section>
+
+      <!-- Live Pharmacy News & Drug Shortage Bulletin Strip -->
+      <section class="news-bulletin-wrap" aria-label="ข่าวสารและแจ้งเตือนยาขาดแคลน">
+        <button type="button" class="news-bulletin-card" id="newsAlertBanner">
+          <div class="news-bulletin-left">
+            <span class="news-bulletin-pill" id="newsBannerPill">📢 ข่าวสาร & ยาขาดแคลน</span>
+            <div class="news-bulletin-text">
+              <strong id="newsBannerTitle">ตรวจสอบประกาศกลุ่มงานเภสัชกรรมและรายการยาขาดแคลนล่าสุด</strong>
+              <span id="newsBannerSub">คลิกเพื่อดูรายละเอียดทั้งหมด หรือเข้าสู่โหมด Admin เพื่ออัปเดตข่าว</span>
+            </div>
+          </div>
+          <span class="news-bulletin-cta" id="newsBannerCta">ดูข่าว / Admin →</span>
+        </button>
       </section>
 
       <!-- Apple-style Continuous Infinite Marquee Showcase -->
@@ -277,7 +291,7 @@
 
   <div class="toast" id="appToast" role="status" aria-live="polite"></div>
 
-  <script src="config.js?v=20"></script>
-  <script src="app.js?v=20"></script>
+  <script src="config.js?v=21"></script>
+  <script src="app.js?v=21"></script>
 </body>
 </html>

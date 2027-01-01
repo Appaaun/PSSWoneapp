@@ -16,6 +16,22 @@ window.PSSW_ONEAPP_CONFIG = {
 
   modules: [
     {
+      id: 'news-board',
+      name: 'ข่าวสาร & แจ้งยาขาดแคลน',
+      nameEn: 'News & Drug Shortages',
+      shortName: 'ข่าวสาร/ยาขาด',
+      shortNameEn: 'News & Shortages',
+      category: 'operations',
+      path: 'modules/news-board/index.html',
+      badge: 'Live · Admin',
+      badgeEn: 'Live · Admin',
+      icon: 'megaphone',
+      accent: 'rose',
+      description: 'บอร์ดแจ้งรายการยาขาดคราว ยาใกล้หมด ยาทางเลือกทดแทน และประกาศ PTC พร้อมโหมด Admin อัปเดตเรียลไทม์',
+      descriptionEn: 'Live hospital board for drug shortages, low-stock alerts, alternatives, and PTC news with Admin posting',
+      keywords: ['ข่าว', 'ข่าวสาร', 'ประกาศ', 'ยาขาด', 'ยาขาดแคลน', 'ยาขาดคราว', 'ยาหมด', 'admin', 'ptc', 'news', 'shortage', 'bulletin']
+    },
+    {
       id: 'pharmacy-workload',
       name: 'ภาระงานเภสัชกรรายวัน',
       nameEn: 'Daily Pharmacy Workload',

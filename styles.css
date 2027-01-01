@@ -1009,6 +1009,126 @@ body.ny-festive .app-card:hover {
   color: var(--ink-secondary);
 }
 
+/* Live Pharmacy News & Drug Shortage Bulletin Strip */
+.news-bulletin-wrap {
+  max-width: 780px;
+  margin: 0 auto 24px;
+}
+
+.news-bulletin-card {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 13px 16px;
+  border-radius: 18px;
+  border: 1px solid var(--hairline-subtle);
+  background-color: var(--bg-card);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  box-shadow: var(--shadow-card);
+  text-align: left;
+  cursor: pointer;
+  transition: transform 200ms var(--ease-spring), box-shadow 200ms var(--ease-apple), border-color 180ms var(--ease-apple);
+}
+
+.news-bulletin-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-card-hover);
+  border-color: rgba(225, 29, 72, 0.35);
+}
+
+.news-bulletin-card.has-shortage {
+  border-color: rgba(225, 29, 72, 0.35);
+  box-shadow: var(--shadow-card), inset 3px 0 0 #e11d48;
+}
+
+.news-bulletin-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  flex: 1;
+}
+
+.news-bulletin-pill {
+  flex-shrink: 0;
+  padding: 5px 11px;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 700;
+  background: rgba(0, 113, 227, 0.12);
+  color: var(--apple-blue);
+  white-space: nowrap;
+}
+
+.news-bulletin-card.has-shortage .news-bulletin-pill {
+  background: rgba(225, 29, 72, 0.13);
+  color: #e11d48;
+}
+
+[data-theme='dark'] .news-bulletin-card.has-shortage .news-bulletin-pill {
+  background: rgba(244, 63, 94, 0.2);
+  color: #fb7185;
+}
+
+.news-bulletin-text {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.news-bulletin-text strong {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.news-bulletin-text span {
+  font-size: 12.5px;
+  color: var(--ink-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.news-bulletin-cta {
+  flex-shrink: 0;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--apple-blue-soft);
+  color: var(--apple-blue);
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+@media (max-width: 680px) {
+  .news-bulletin-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .news-bulletin-left {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 7px;
+    width: 100%;
+  }
+  .news-bulletin-text {
+    width: 100%;
+  }
+  .news-bulletin-text strong,
+  .news-bulletin-text span {
+    white-space: normal;
+  }
+}
+
 /* Spotlight Search Bar */
 .search-row {
   max-width: 520px;
@@ -1724,7 +1844,13 @@ body.ny-festive .app-card:hover {
   border-radius: var(--radius-pill);
   background-color: var(--bg-segment);
   overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
   max-width: 100%;
+}
+
+.quick-tabs::-webkit-scrollbar {
+  display: none;
 }
 
 .quick-tab-btn {
