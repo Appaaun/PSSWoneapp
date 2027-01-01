@@ -1,5 +1,5 @@
 /**
- * PSSW One App — Apple Interactive Hub (Sliding Tabs, Dark Mode, Specular Sheen, Toast & Cached Workspace)
+ * PSSW One App — Apple Interactive Hub (Bilingual TH/EN, Sliding Tabs, Dark Mode, Specular Sheen, Toast & Cached Workspace)
  */
 (function () {
   'use strict';
@@ -11,6 +11,142 @@
   const STORAGE_RECENT = 'pssw_oneapp_recent_v1';
   const STORAGE_EXTERNAL = 'pssw_oneapp_external_urls_v1';
   const STORAGE_THEME = 'pssw_oneapp_theme_v1';
+  const STORAGE_LANG = 'pssw_oneapp_lang_v1';
+
+  const I18N = {
+    th: {
+      splashGreeting: '✨ สวัสดีปีใหม่ 2570 · Happy New Year 2027 ✨',
+      splashMotto: '“ใส่ใจบริการ ทำงานซื่อตรง ก้าวอย่างมั่นคง ประชาชนแข็งแรง”',
+      splashTitle: 'แตะเพื่อเข้าสู่หน้าหลักทันที',
+      hospitalName: CONFIG.hospitalName,
+      installApp: 'ติดตั้งแอป',
+      installAppTitle: 'ติดตั้งแอปลงหน้าจอมือถือ',
+      contactDev: 'ติดต่อผู้พัฒนา',
+      supportDev: 'สมทบทุนผู้พัฒนา',
+      settingsLinks: 'ตั้งค่าลิงก์',
+      ticker1: '✨ สวัสดีปีใหม่ 2570 · Happy New Year 2027 🎉 ขอให้ทุกท่านมีสุขภาพแข็งแรง มีความสุข และประสบความสำเร็จตลอดปี · รพ.โพธิ์ศรีสุวรรณ',
+      ticker2: '✨ สวัสดีปีใหม่ 2570 · Happy New Year 2027 🎉 ใส่ใจบริการ ทำงานซื่อตรง ก้าวอย่างมั่นคง ประชาชนแข็งแรง · PSSW One App',
+      heroTitle: 'เครื่องมือทั้งหมดในที่เดียว',
+      heroSubtitle: 'โรงพยาบาลโพธิ์ศรีสุวรรณ — เลือกใช้งานระบบภาระงาน ตัวชี้วัด และคำนวณยาได้ทันทีโดยไม่เสียข้อมูลที่กรอกค้างไว้',
+      searchPlaceholder: 'ค้นหา เช่น ภาระงาน, KPI, จิตเวช, ยาเด็ก, TDM...',
+      searchAria: 'ค้นหาเครื่องมือ',
+      recentlyUsed: 'ใช้งานล่าสุด',
+      externalSystemsTitle: 'ระบบเชื่อมต่อภายนอก (Backend แยก)',
+      configureUrl: 'กำหนด URL',
+      footerCredit: 'จัดทำโดย <strong>ภก.เมธี แสนการุณ</strong> · โรงพยาบาลโพธิ์ศรีสุวรรณ',
+      home: 'หน้าหลัก',
+      reload: 'รีโหลด',
+      reloadTitle: 'โหลดโมดูลนี้ใหม่',
+      newTab: 'แท็บใหม่',
+      newTabLink: 'แท็บใหม่ ↗',
+      newTabTitle: 'เปิดในแท็บใหม่',
+      openBtn: 'เปิด',
+      liveSession: 'เปิดค้างอยู่',
+      favTitle: 'รายการโปรด',
+      openModuleAria: (name) => `เปิด ${name}`,
+      favAria: (name) => `บันทึกรายการโปรด ${name}`,
+      favAdded: (name) => `เพิ่ม "${name}" ในรายการโปรดแล้ว`,
+      favRemoved: (name) => `นำ "${name}" ออกจากรายการโปรดแล้ว`,
+      emptyFavs: 'ยังไม่มีรายการโปรด — แตะไอคอนหัวใจที่การ์ดเครื่องมือเพื่อบันทึกไว้ใช้งานด่วน',
+      emptySearch: 'ไม่พบเครื่องมือที่ตรงกับคำค้นหา',
+      openSystem: 'เปิดระบบ ↗',
+      viewRepo: 'ดู Repo ↗',
+      openingModule: (name) => `กำลังเปิด ${name}...`,
+      reloadingModule: (name) => `กำลังรีโหลด ${name}...`,
+      settingsModalTitle: 'ตั้งค่าลิงก์ระบบภายนอก',
+      settingsHint: 'เว้นว่างไว้เพื่อเปิดลิงก์ GitHub repository แทน',
+      cancel: 'ยกเลิก',
+      save: 'บันทึก',
+      settingsSaved: 'บันทึกการตั้งค่าลิงก์เรียบร้อยแล้ว',
+      installModalTitle: 'ติดตั้ง PSSW One App ลงมือถือ',
+      installIosSteps: '1. แตะปุ่ม <strong>แชร์ (Share ⬆︎)</strong> ด้านล่างของเบราว์เซอร์ Safari<br>2. เลื่อนลงแล้วเลือก <strong>เพิ่มไปยังหน้าจอโฮม (Add to Home Screen)</strong><br>3. กด <strong>เพิ่ม (Add)</strong> เพื่อสร้างไอคอนแอปบนหน้าจอ',
+      installAndroidSteps: '1. แตะเมนู <strong>⋮</strong> มุมขวาบนของ Chrome<br>2. เลือก <strong>ติดตั้งแอป (Install app)</strong> หรือ <strong>เพิ่มลงหน้าจอหลัก</strong>',
+      gotIt: 'เข้าใจแล้ว',
+      installingToast: 'กำลังติดตั้ง PSSW One App...',
+      installedToast: 'ติดตั้ง PSSW One App ลงเครื่องเรียบร้อยแล้ว',
+      devName: 'เภสัชกรเมธี แสนการุณ',
+      devRole: 'กลุ่มงานเภสัชกรรม · โรงพยาบาลโพธิ์ศรีสุวรรณ',
+      openLinkedin: 'เปิด LinkedIn ↗',
+      copy: 'คัดลอก',
+      sendEmail: 'ส่งอีเมล',
+      emailCopied: 'คัดลอกอีเมล m.saenkarun@gmail.com แล้ว',
+      supportBoxTitle: '☕ สมทบทุนสนับสนุนผู้พัฒนา',
+      supportBoxDesc: 'สแกน QR พร้อมเพย์เพื่อสนับสนุนค่าดูแลระบบและพัฒนาเครื่องมือเพิ่มเติม',
+      saveQr: 'บันทึก QR Code',
+      close: 'ปิด',
+      themeToLight: 'เปลี่ยนเป็นโหมดสว่าง',
+      themeToDark: 'เปลี่ยนเป็นโหมดมืด',
+      themeDarkToast: 'เปลี่ยนเป็นโหมดมืดแล้ว',
+      themeLightToast: 'เปลี่ยนเป็นโหมดสว่างแล้ว',
+      langSwitched: 'เปลี่ยนเป็นภาษาไทยแล้ว'
+    },
+    en: {
+      splashGreeting: '✨ Happy New Year 2027 · สวัสดีปีใหม่ 2570 ✨',
+      splashMotto: '“Caring Service, Honest Work, Steady Growth, Healthy Community”',
+      splashTitle: 'Tap anywhere to enter immediately',
+      hospitalName: CONFIG.hospitalNameEn || 'Pho Si Suwan Hospital',
+      installApp: 'Install App',
+      installAppTitle: 'Install PSSW One App to your home screen',
+      contactDev: 'Developer',
+      supportDev: 'Support Developer',
+      settingsLinks: 'Links',
+      ticker1: '✨ Happy New Year 2027 🎉 Wishing everyone good health, happiness, and success all year round · Pho Si Suwan Hospital',
+      ticker2: '✨ Happy New Year 2027 🎉 Caring Service, Honest Work, Steady Growth, Healthy Community · PSSW One App',
+      heroTitle: 'All Clinical Tools in One Place',
+      heroSubtitle: 'Pho Si Suwan Hospital — Access workload, KPI, and drug calculators seamlessly without losing your active work',
+      searchPlaceholder: 'Search e.g. Workload, KPI, Psychiatry, Pediatric, TDM...',
+      searchAria: 'Search clinical tools',
+      recentlyUsed: 'Recently Used',
+      externalSystemsTitle: 'External Systems (Separate Backend)',
+      configureUrl: 'Set URLs',
+      footerCredit: 'Developed by <strong>Pharm. Metee Saenkarun</strong> · Pho Si Suwan Hospital',
+      home: 'Home',
+      reload: 'Reload',
+      reloadTitle: 'Reload this module',
+      newTab: 'New Tab',
+      newTabLink: 'New Tab ↗',
+      newTabTitle: 'Open in new tab',
+      openBtn: 'Open',
+      liveSession: 'Active',
+      favTitle: 'Favorite',
+      openModuleAria: (name) => `Open ${name}`,
+      favAria: (name) => `Toggle favorite for ${name}`,
+      favAdded: (name) => `Added "${name}" to Favorites`,
+      favRemoved: (name) => `Removed "${name}" from Favorites`,
+      emptyFavs: 'No favorites yet — tap the heart icon on any tool card to pin it here',
+      emptySearch: 'No tools match your search query',
+      openSystem: 'Open App ↗',
+      viewRepo: 'View Repo ↗',
+      openingModule: (name) => `Opening ${name}...`,
+      reloadingModule: (name) => `Reloading ${name}...`,
+      settingsModalTitle: 'External System Links',
+      settingsHint: 'Leave blank to open the GitHub repository instead',
+      cancel: 'Cancel',
+      save: 'Save',
+      settingsSaved: 'External link settings saved',
+      installModalTitle: 'Install PSSW One App on Mobile',
+      installIosSteps: '1. Tap the <strong>Share (⬆︎)</strong> button at the bottom of Safari<br>2. Scroll down and select <strong>Add to Home Screen</strong><br>3. Tap <strong>Add</strong> to place the app icon on your Home Screen',
+      installAndroidSteps: '1. Tap the <strong>⋮</strong> menu in the top-right corner of Chrome<br>2. Select <strong>Install app</strong> or <strong>Add to Home screen</strong>',
+      gotIt: 'Got It',
+      installingToast: 'Installing PSSW One App...',
+      installedToast: 'PSSW One App installed successfully',
+      devName: 'Pharm. Metee Saenkarun',
+      devRole: 'Pharmacy Department · Pho Si Suwan Hospital',
+      openLinkedin: 'Open LinkedIn ↗',
+      copy: 'Copy',
+      sendEmail: 'Send Email',
+      emailCopied: 'Copied m.saenkarun@gmail.com to clipboard',
+      supportBoxTitle: '☕ Support the Developer',
+      supportBoxDesc: 'Scan the PromptPay QR code to support hosting costs and future clinical tools',
+      saveQr: 'Save QR Code',
+      close: 'Close',
+      themeToLight: 'Switch to Light Mode',
+      themeToDark: 'Switch to Dark Mode',
+      themeDarkToast: 'Switched to Dark Mode',
+      themeLightToast: 'Switched to Light Mode',
+      langSwitched: 'Switched to English'
+    }
+  };
 
   const ICONS = {
     clipboard: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect><line x1="9" y1="12" x2="15" y2="12"></line><line x1="9" y1="16" x2="13" y2="16"></line></svg>',
@@ -31,6 +167,7 @@
   const hubPage = document.getElementById('hubPage');
   const moduleWorkspace = document.getElementById('moduleWorkspace');
   const thaiDateDisplay = document.getElementById('thaiDateDisplay');
+  const langToggleBtn = document.getElementById('langToggleBtn');
   const themeToggleBtn = document.getElementById('themeToggleBtn');
   const moduleSearchInput = document.getElementById('moduleSearchInput');
   const segmentedTabs = document.getElementById('segmentedTabs');
@@ -60,11 +197,40 @@
   const cancelSettingsBtn = document.getElementById('cancelSettingsBtn');
 
   // State
+  let currentLang = 'th';
   let activeTab = 'all';
   let searchQuery = '';
   let activeModuleId = null;
   let toastTimer = null;
   const mountedFrames = new Map();
+
+  function t() {
+    return I18N[currentLang] || I18N.th;
+  }
+
+  function modName(mod) {
+    return currentLang === 'en' && mod.nameEn ? mod.nameEn : mod.name;
+  }
+
+  function modShortName(mod) {
+    return currentLang === 'en' && mod.shortNameEn ? mod.shortNameEn : mod.shortName;
+  }
+
+  function modBadge(mod) {
+    return currentLang === 'en' && mod.badgeEn ? mod.badgeEn : mod.badge;
+  }
+
+  function modDesc(mod) {
+    return currentLang === 'en' && mod.descriptionEn ? mod.descriptionEn : mod.description;
+  }
+
+  function tabLabel(tab) {
+    return currentLang === 'en' && tab.labelEn ? tab.labelEn : tab.label;
+  }
+
+  function sysSubtitle(sys) {
+    return currentLang === 'en' && sys.subtitleEn ? sys.subtitleEn : sys.subtitle;
+  }
 
   function loadSet(key) {
     try {
@@ -85,12 +251,123 @@
     toastTimer = setTimeout(() => appToast.classList.remove('show'), 2200);
   }
 
+  function updateDocumentTitle() {
+    if (activeModuleId) {
+      const mod = CONFIG.modules.find((m) => m.id === activeModuleId);
+      if (mod) {
+        document.title = `${modShortName(mod)} · ${CONFIG.appName}`;
+        return;
+      }
+    }
+    document.title = `${CONFIG.appName} — ${t().hospitalName}`;
+  }
+
+  function applyStaticTranslations() {
+    const dict = t();
+    document.documentElement.lang = currentLang;
+
+    document.querySelectorAll('[data-i18n]').forEach((el) => {
+      const key = el.getAttribute('data-i18n');
+      if (key && typeof dict[key] === 'string') {
+        el.textContent = dict[key];
+      }
+    });
+
+    document.querySelectorAll('[data-i18n-html]').forEach((el) => {
+      const key = el.getAttribute('data-i18n-html');
+      if (key && typeof dict[key] === 'string') {
+        el.innerHTML = dict[key];
+      }
+    });
+
+    const splash = document.getElementById('splashScreen');
+    if (splash) splash.title = dict.splashTitle;
+
+    if (moduleSearchInput) {
+      moduleSearchInput.placeholder = dict.searchPlaceholder;
+      moduleSearchInput.setAttribute('aria-label', dict.searchAria);
+    }
+
+    const installBtn = document.getElementById('installAppBtn');
+    if (installBtn) installBtn.title = dict.installAppTitle;
+
+    if (reloadModuleBtn) reloadModuleBtn.title = dict.reloadTitle;
+    if (openExternalTabBtn) openExternalTabBtn.title = dict.newTabTitle;
+    if (backHomeBtn) backHomeBtn.setAttribute('aria-label', dict.home);
+
+    if (langToggleBtn) {
+      langToggleBtn.querySelectorAll('[data-lang-opt]').forEach((opt) => {
+        opt.classList.toggle('active', opt.getAttribute('data-lang-opt') === currentLang);
+      });
+    }
+
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    if (themeToggleBtn) {
+      themeToggleBtn.title = isDark ? dict.themeToLight : dict.themeToDark;
+    }
+
+    updateDocumentTitle();
+  }
+
+  function setLanguage(lang, notify) {
+    currentLang = lang === 'en' ? 'en' : 'th';
+    try {
+      localStorage.setItem(STORAGE_LANG, currentLang);
+    } catch {
+      // ignore
+    }
+
+    applyStaticTranslations();
+    renderDate();
+    renderMarquee();
+    renderSegmentedTabs();
+    renderRecent();
+    renderApps();
+    renderExternalSystems();
+    renderWorkspaceSwitchers();
+
+    // Notify any mounted module frames about language preference
+    mountedFrames.forEach((iframe) => {
+      try {
+        if (iframe.contentWindow) {
+          iframe.contentWindow.postMessage({ type: 'pssw-lang', lang: currentLang }, '*');
+        }
+      } catch {
+        // ignore cross-origin frames
+      }
+    });
+
+    if (notify) {
+      showToast(t().langSwitched);
+    }
+  }
+
+  function initLanguage() {
+    let initial = 'th';
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const qLang = (params.get('lang') || '').toLowerCase();
+      if (qLang === 'en' || qLang === 'th') {
+        initial = qLang;
+      } else {
+        const saved = localStorage.getItem(STORAGE_LANG);
+        if (saved === 'en' || saved === 'th') {
+          initial = saved;
+        }
+      }
+    } catch {
+      initial = 'th';
+    }
+    currentLang = initial;
+    applyStaticTranslations();
+  }
+
   function applyTheme(theme) {
     const isDark = theme === 'dark';
     document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
     if (themeToggleBtn) {
       themeToggleBtn.innerHTML = isDark ? ICONS.sun : ICONS.moon;
-      themeToggleBtn.title = isDark ? 'เปลี่ยนเป็นโหมดสว่าง' : 'เปลี่ยนเป็นโหมดมืด';
+      themeToggleBtn.title = isDark ? t().themeToLight : t().themeToDark;
     }
     try {
       localStorage.setItem(STORAGE_THEME, isDark ? 'dark' : 'light');
@@ -153,10 +430,11 @@
     }
   }
 
-  function renderThaiDate() {
+  function renderDate() {
     if (!thaiDateDisplay) return;
     try {
-      const formatted = new Intl.DateTimeFormat('th-TH-u-ca-buddhist', {
+      const locale = currentLang === 'en' ? 'en-US' : 'th-TH-u-ca-buddhist';
+      const formatted = new Intl.DateTimeFormat(locale, {
         weekday: 'short',
         day: 'numeric',
         month: 'short',
@@ -164,7 +442,7 @@
       }).format(new Date());
       thaiDateDisplay.textContent = formatted;
     } catch {
-      thaiDateDisplay.textContent = new Date().toLocaleDateString('th-TH');
+      thaiDateDisplay.textContent = new Date().toLocaleDateString(currentLang === 'en' ? 'en-US' : 'th-TH');
     }
   }
 
@@ -185,9 +463,10 @@
       const isActive = activeTab === tab.id;
       btn.className = `segment-btn${isActive ? ' active' : ''}`;
       btn.setAttribute('aria-selected', String(isActive));
+      const label = tabLabel(tab);
       btn.textContent = tab.id === 'favorites' && favoriteSet.size > 0
-        ? `${tab.label} (${favoriteSet.size})`
-        : tab.label;
+        ? `${label} (${favoriteSet.size})`
+        : label;
       btn.addEventListener('click', () => {
         if (activeTab === tab.id) return;
         activeTab = tab.id;
@@ -223,7 +502,7 @@
       pill.className = 'recent-pill';
       pill.innerHTML = `
         <span class="mini-squircle accent-${mod.accent}">${ICONS[mod.icon] || ICONS.clipboard}</span>
-        <span>${mod.shortName}</span>
+        <span>${modShortName(mod)}</span>
       `;
       pill.addEventListener('click', () => navigateTo(mod.id));
       recentRow.appendChild(pill);
@@ -236,7 +515,18 @@
       if (activeTab === 'favorites' && !favoriteSet.has(mod.id)) return false;
       if (activeTab !== 'all' && activeTab !== 'favorites' && mod.category !== activeTab) return false;
       if (q) {
-        const hay = [mod.name, mod.shortName, mod.description, mod.badge, ...(mod.keywords || [])]
+        const hay = [
+          mod.name,
+          mod.nameEn,
+          mod.shortName,
+          mod.shortNameEn,
+          mod.description,
+          mod.descriptionEn,
+          mod.badge,
+          mod.badgeEn,
+          ...(mod.keywords || [])
+        ]
+          .filter(Boolean)
           .join(' ')
           .toLowerCase();
         if (!hay.includes(q)) return false;
@@ -249,10 +539,10 @@
     const mod = CONFIG.modules.find((m) => m.id === moduleId);
     if (favoriteSet.has(moduleId)) {
       favoriteSet.delete(moduleId);
-      if (mod) showToast(`นำ "${mod.shortName}" ออกจากรายการโปรดแล้ว`);
+      if (mod) showToast(t().favRemoved(modShortName(mod)));
     } else {
       favoriteSet.add(moduleId);
-      if (mod) showToast(`เพิ่ม "${mod.shortName}" ในรายการโปรดแล้ว`);
+      if (mod) showToast(t().favAdded(modShortName(mod)));
     }
     saveFavorites();
     renderSegmentedTabs();
@@ -260,15 +550,14 @@
   }
 
   function renderApps() {
+    const dict = t();
     const list = getFilteredModules();
     appsGrid.innerHTML = '';
 
     if (list.length === 0) {
       const empty = document.createElement('div');
       empty.className = 'empty-state';
-      empty.textContent = activeTab === 'favorites'
-        ? 'ยังไม่มีรายการโปรด — แตะไอคอนหัวใจที่การ์ดเครื่องมือเพื่อบันทึกไว้ใช้งานด่วน'
-        : 'ไม่พบเครื่องมือที่ตรงกับคำค้นหา';
+      empty.textContent = activeTab === 'favorites' ? dict.emptyFavs : dict.emptySearch;
       appsGrid.appendChild(empty);
       return;
     }
@@ -276,13 +565,14 @@
     list.forEach((mod, index) => {
       const isFav = favoriteSet.has(mod.id);
       const isOpen = mountedFrames.has(mod.id);
+      const name = modName(mod);
       const card = document.createElement('article');
       card.className = 'app-card';
       card.id = `card-${mod.id}`;
       card.style.animationDelay = `${index * 35}ms`;
       card.tabIndex = 0;
       card.setAttribute('role', 'button');
-      card.setAttribute('aria-label', `เปิด ${mod.name}`);
+      card.setAttribute('aria-label', dict.openModuleAria(name));
 
       card.innerHTML = `
         <div class="app-card-top">
@@ -291,24 +581,24 @@
           </div>
           <div class="app-card-info">
             <div class="app-card-title-row">
-              <h3 class="app-card-title">${mod.name}</h3>
-              <button type="button" class="fav-btn${isFav ? ' is-fav' : ''}" data-fav-id="${mod.id}" aria-label="บันทึกรายการโปรด ${mod.name}" title="รายการโปรด">
+              <h3 class="app-card-title">${name}</h3>
+              <button type="button" class="fav-btn${isFav ? ' is-fav' : ''}" data-fav-id="${mod.id}" aria-label="${dict.favAria(name)}" title="${dict.favTitle}">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
                 </svg>
               </button>
             </div>
-            <p class="app-card-desc">${mod.description}</p>
+            <p class="app-card-desc">${modDesc(mod)}</p>
           </div>
         </div>
         <div class="app-card-footer">
           <div class="badge-group">
-            <span class="app-badge">${mod.badge}</span>
-            ${isOpen ? '<span class="live-session-tag">เปิดค้างอยู่</span>' : ''}
+            <span class="app-badge">${modBadge(mod)}</span>
+            ${isOpen ? `<span class="live-session-tag">${dict.liveSession}</span>` : ''}
           </div>
           <div class="card-actions">
-            <a href="${mod.path}" target="_blank" rel="noopener" class="open-tab-link" data-external="true">แท็บใหม่ ↗</a>
-            <button type="button" class="open-pill-btn">เปิด</button>
+            <a href="${mod.path}" target="_blank" rel="noopener" class="open-tab-link" data-external="true">${dict.newTabLink}</a>
+            <button type="button" class="open-pill-btn">${dict.openBtn}</button>
           </div>
         </div>
       `;
@@ -342,20 +632,21 @@
   }
 
   function renderExternalSystems() {
+    const dict = t();
     const saved = getSavedExternalUrls();
     externalSystemsList.innerHTML = '';
 
     (CONFIG.externalSystems || []).forEach((sys) => {
       const customUrl = (saved[sys.id] || sys.url || '').trim();
       const targetUrl = customUrl || sys.repoUrl;
-      const label = customUrl ? 'เปิดระบบ ↗' : 'ดู Repo ↗';
+      const label = customUrl ? dict.openSystem : dict.viewRepo;
 
       const row = document.createElement('div');
       row.className = 'grouped-row';
       row.innerHTML = `
         <div>
           <strong>${sys.name}</strong>
-          <span>${customUrl || sys.subtitle}</span>
+          <span>${customUrl || sysSubtitle(sys)}</span>
         </div>
         <a href="${targetUrl}" target="_blank" rel="noopener" class="grouped-link">${label}</a>
       `;
@@ -371,13 +662,13 @@
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = `quick-tab-btn${activeModuleId === mod.id ? ' active' : ''}`;
-      btn.textContent = mod.shortName;
+      btn.textContent = modShortName(mod);
       btn.addEventListener('click', () => navigateTo(mod.id));
       quickTabs.appendChild(btn);
 
       const opt = document.createElement('option');
       opt.value = mod.id;
-      opt.textContent = mod.name;
+      opt.textContent = modName(mod);
       mobileSwitcher.appendChild(opt);
     });
 
@@ -391,7 +682,7 @@
     document.body.classList.remove('module-open');
     hubPage.classList.remove('hidden');
     moduleWorkspace.classList.add('hidden');
-    document.title = `${CONFIG.appName} — ${CONFIG.hospitalName}`;
+    updateDocumentTitle();
     renderRecent();
     renderApps();
     requestAnimationFrame(positionSegmentThumb);
@@ -405,22 +696,29 @@
 
     renderWorkspaceSwitchers();
     openExternalTabBtn.href = mod.path;
-    document.title = `${mod.shortName} · ${CONFIG.appName}`;
+    updateDocumentTitle();
 
     mountedFrames.forEach((frame) => frame.classList.add('hidden'));
 
     let iframe = mountedFrames.get(mod.id);
     if (!iframe) {
-      frameLoaderText.textContent = `กำลังเปิด ${mod.shortName}...`;
+      frameLoaderText.textContent = t().openingModule(modShortName(mod));
       frameLoader.classList.remove('hidden');
 
       iframe = document.createElement('iframe');
       iframe.className = 'module-frame';
-      iframe.title = mod.name;
+      iframe.title = modName(mod);
       iframe.src = mod.path;
       iframe.addEventListener('load', () => {
         if (activeModuleId === mod.id) {
           frameLoader.classList.add('hidden');
+        }
+        try {
+          if (iframe.contentWindow) {
+            iframe.contentWindow.postMessage({ type: 'pssw-lang', lang: currentLang }, '*');
+          }
+        } catch {
+          // ignore
         }
       });
 
@@ -458,6 +756,7 @@
   }
 
   function openSettingsModal() {
+    const dict = t();
     const saved = getSavedExternalUrls();
     settingsFields.innerHTML = '';
 
@@ -468,7 +767,7 @@
       group.innerHTML = `
         <label for="ext-url-${sys.id}">${sys.name}</label>
         <input type="url" id="ext-url-${sys.id}" value="${val}" placeholder="https://...">
-        <div class="field-hint">เว้นว่างไว้เพื่อเปิดลิงก์ GitHub repository แทน</div>
+        <div class="field-hint">${dict.settingsHint}</div>
       `;
       settingsFields.appendChild(group);
     });
@@ -481,12 +780,18 @@
   }
 
   // Events
+  if (langToggleBtn) {
+    langToggleBtn.addEventListener('click', () => {
+      setLanguage(currentLang === 'th' ? 'en' : 'th', true);
+    });
+  }
+
   if (themeToggleBtn) {
     themeToggleBtn.addEventListener('click', () => {
       const current = document.documentElement.getAttribute('data-theme');
       const next = current === 'dark' ? 'light' : 'dark';
       applyTheme(next);
-      showToast(next === 'dark' ? 'เปลี่ยนเป็นโหมดมืดแล้ว' : 'เปลี่ยนเป็นโหมดสว่างแล้ว');
+      showToast(next === 'dark' ? t().themeDarkToast : t().themeLightToast);
     });
   }
 
@@ -529,7 +834,7 @@
     const mod = CONFIG.modules.find((m) => m.id === activeModuleId);
     const iframe = mountedFrames.get(activeModuleId);
     if (!mod || !iframe) return;
-    frameLoaderText.textContent = `กำลังรีโหลด ${mod.shortName}...`;
+    frameLoaderText.textContent = t().reloadingModule(modShortName(mod));
     frameLoader.classList.remove('hidden');
     iframe.src = mod.path;
   });
@@ -552,7 +857,7 @@
     saveExternalUrls(next);
     renderExternalSystems();
     closeSettingsModal();
-    showToast('บันทึกการตั้งค่าลิงก์เรียบร้อยแล้ว');
+    showToast(t().settingsSaved);
   });
 
   // PWA Service Worker & Install Prompt
@@ -585,7 +890,7 @@
   window.addEventListener('appinstalled', () => {
     deferredInstallPrompt = null;
     if (installAppBtn) installAppBtn.classList.add('hidden');
-    showToast('ติดตั้ง PSSW One App ลงเครื่องเรียบร้อยแล้ว');
+    showToast(t().installedToast);
   });
 
   function closeInstallModal() {
@@ -598,7 +903,7 @@
         deferredInstallPrompt.prompt();
         const choice = await deferredInstallPrompt.userChoice;
         if (choice && choice.outcome === 'accepted') {
-          showToast('กำลังติดตั้ง PSSW One App...');
+          showToast(t().installingToast);
         }
         deferredInstallPrompt = null;
       } else if (installModal) {
@@ -639,7 +944,7 @@
 
   if (openContactBtn) openContactBtn.addEventListener('click', () => openContactModal(false));
   if (footerContactBtn) footerContactBtn.addEventListener('click', () => openContactModal(false));
-  if (footerSupportBtn) footerSupportBtn.addEventListener('click', () => openContactModal(true));
+  if (footerSupportBtn) footerContactBtn.addEventListener('click', () => openContactModal(true));
   if (closeContactBtn) closeContactBtn.addEventListener('click', closeContactModal);
   if (doneContactBtn) doneContactBtn.addEventListener('click', closeContactModal);
   if (contactModal) {
@@ -652,7 +957,7 @@
       const email = 'm.saenkarun@gmail.com';
       try {
         await navigator.clipboard.writeText(email);
-        showToast('คัดลอกอีเมล m.saenkarun@gmail.com แล้ว');
+        showToast(t().emailCopied);
       } catch {
         showToast(email);
       }
@@ -680,8 +985,8 @@
       btn.innerHTML = `
         <span class="marquee-squircle accent-${mod.accent}">${ICONS[mod.icon] || ICONS.clipboard}</span>
         <span class="marquee-text">
-          <strong>${mod.name}</strong>
-          <span>${mod.badge}</span>
+          <strong>${modName(mod)}</strong>
+          <span>${modBadge(mod)}</span>
         </span>
       `;
       btn.addEventListener('click', () => navigateTo(mod.id));
@@ -708,9 +1013,10 @@
   }
 
   // Init
+  initLanguage();
   initTheme();
   initSplash();
-  renderThaiDate();
+  renderDate();
   renderMarquee();
   renderSegmentedTabs();
   renderRecent();

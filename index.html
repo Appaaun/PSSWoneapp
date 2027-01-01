@@ -15,13 +15,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="styles.css?v=17">
+  <link rel="stylesheet" href="styles.css?v=18">
 </head>
 <body>
   <!-- Launch Splash Screen -->
   <div class="splash-screen" id="splashScreen" role="status" aria-live="polite" title="แตะเพื่อเข้าสู่หน้าหลักทันที">
     <div class="splash-inner">
-      <div class="splash-ny-greeting">✨ สวัสดีปีใหม่ 2570 · Happy New Year 2027 ✨</div>
+      <div class="splash-ny-greeting" data-i18n="splashGreeting">✨ สวัสดีปีใหม่ 2570 · Happy New Year 2027 ✨</div>
       <div class="splash-hero-frame">
         <img src="assets/pssw-hospital-splash.jpg" alt="โรงพยาบาลโพธิ์ศรีสุวรรณ" class="splash-hero-img">
       </div>
@@ -29,8 +29,8 @@
         <img src="assets/pssw-mark.svg" alt="โลโก้ PSSW One App" class="splash-logo-sm">
         <div class="splash-brand">PSSW ONE APP</div>
       </div>
-      <p class="splash-motto">“ใส่ใจบริการ ทำงานซื่อตรง ก้าวอย่างมั่นคง ประชาชนแข็งแรง”</p>
-      <div class="splash-hospital">โรงพยาบาลโพธิ์ศรีสุวรรณ</div>
+      <p class="splash-motto" data-i18n="splashMotto">“ใส่ใจบริการ ทำงานซื่อตรง ก้าวอย่างมั่นคง ประชาชนแข็งแรง”</p>
+      <div class="splash-hospital" data-i18n="hospitalName">โรงพยาบาลโพธิ์ศรีสุวรรณ</div>
       <div class="splash-progress" aria-hidden="true">
         <div class="splash-progress-bar"></div>
       </div>
@@ -48,28 +48,32 @@
 
         <div class="nav-right">
           <span class="date-caption" id="thaiDateDisplay"></span>
-          <button type="button" class="nav-pill-btn install-pill-btn" id="installAppBtn" title="ติดตั้งแอปลงหน้าจอมือถือ">ติดตั้งแอป</button>
-          <button type="button" class="nav-pill-btn" id="openContactBtn">ติดต่อผู้พัฒนา</button>
+          <button type="button" class="nav-pill-btn install-pill-btn" id="installAppBtn" title="ติดตั้งแอปลงหน้าจอมือถือ" data-i18n="installApp">ติดตั้งแอป</button>
+          <button type="button" class="nav-pill-btn" id="openContactBtn" data-i18n="contactDev">ติดต่อผู้พัฒนา</button>
+          <button type="button" class="lang-toggle-btn" id="langToggleBtn" aria-label="Switch Language (TH / EN)" title="เปลี่ยนภาษา / Switch Language">
+            <span class="lang-opt active" data-lang-opt="th">TH</span>
+            <span class="lang-opt" data-lang-opt="en">EN</span>
+          </button>
           <button type="button" class="theme-toggle-btn" id="themeToggleBtn" aria-label="สลับโหมดสว่าง/มืด" title="สลับโหมดสว่าง / โหมดมืด"></button>
-          <button type="button" class="nav-pill-btn" id="openSettingsBtn">ตั้งค่าลิงก์</button>
+          <button type="button" class="nav-pill-btn" id="openSettingsBtn" data-i18n="settingsLinks">ตั้งค่าลิงก์</button>
         </div>
       </div>
     </header>
 
     <!-- New Year 2570 / 2027 Scrolling Marquee Banner -->
-    <div class="ny-ticker" aria-label="ข้อความอวยพรปีใหม่ 2570">
-      <div class="ny-ticker-track">
-        <span>✨ สวัสดีปีใหม่ 2570 · Happy New Year 2027 🎉 ขอให้ทุกท่านมีสุขภาพแข็งแรง มีความสุข และประสบความสำเร็จตลอดปี · รพ.โพธิ์ศรีสุวรรณ</span>
-        <span>✨ สวัสดีปีใหม่ 2570 · Happy New Year 2027 🎉 ใส่ใจบริการ ทำงานซื่อตรง ก้าวอย่างมั่นคง ประชาชนแข็งแรง · PSSW One App</span>
-        <span aria-hidden="true">✨ สวัสดีปีใหม่ 2570 · Happy New Year 2027 🎉 ขอให้ทุกท่านมีสุขภาพแข็งแรง มีความสุข และประสบความสำเร็จตลอดปี · รพ.โพธิ์ศรีสุวรรณ</span>
-        <span aria-hidden="true">✨ สวัสดีปีใหม่ 2570 · Happy New Year 2027 🎉 ใส่ใจบริการ ทำงานซื่อตรง ก้าวอย่างมั่นคง ประชาชนแข็งแรง · PSSW One App</span>
+    <div class="ny-ticker" id="nyTicker" aria-label="ข้อความอวยพรปีใหม่ 2570">
+      <div class="ny-ticker-track" id="nyTickerTrack">
+        <span data-i18n="ticker1">✨ สวัสดีปีใหม่ 2570 · Happy New Year 2027 🎉 ขอให้ทุกท่านมีสุขภาพแข็งแรง มีความสุข และประสบความสำเร็จตลอดปี · รพ.โพธิ์ศรีสุวรรณ</span>
+        <span data-i18n="ticker2">✨ สวัสดีปีใหม่ 2570 · Happy New Year 2027 🎉 ใส่ใจบริการ ทำงานซื่อตรง ก้าวอย่างมั่นคง ประชาชนแข็งแรง · PSSW One App</span>
+        <span aria-hidden="true" data-i18n="ticker1">✨ สวัสดีปีใหม่ 2570 · Happy New Year 2027 🎉 ขอให้ทุกท่านมีสุขภาพแข็งแรง มีความสุข และประสบความสำเร็จตลอดปี · รพ.โพธิ์ศรีสุวรรณ</span>
+        <span aria-hidden="true" data-i18n="ticker2">✨ สวัสดีปีใหม่ 2570 · Happy New Year 2027 🎉 ใส่ใจบริการ ทำงานซื่อตรง ก้าวอย่างมั่นคง ประชาชนแข็งแรง · PSSW One App</span>
       </div>
     </div>
 
     <main class="hub-main">
       <section class="hub-hero">
-        <h1>เครื่องมือทั้งหมดในที่เดียว</h1>
-        <p>โรงพยาบาลโพธิ์ศรีสุวรรณ — เลือกใช้งานระบบภาระงาน ตัวชี้วัด และคำนวณยาได้ทันทีโดยไม่เสียข้อมูลที่กรอกค้างไว้</p>
+        <h1 data-i18n="heroTitle">เครื่องมือทั้งหมดในที่เดียว</h1>
+        <p data-i18n="heroSubtitle">โรงพยาบาลโพธิ์ศรีสุวรรณ — เลือกใช้งานระบบภาระงาน ตัวชี้วัด และคำนวณยาได้ทันทีโดยไม่เสียข้อมูลที่กรอกค้างไว้</p>
 
         <div class="search-row">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -95,7 +99,7 @@
 
       <!-- Recently Used Quick Dock -->
       <section class="recent-block hidden" id="recentBlock" aria-label="ใช้งานล่าสุด">
-        <h2 class="section-label">ใช้งานล่าสุด</h2>
+        <h2 class="section-label" data-i18n="recentlyUsed">ใช้งานล่าสุด</h2>
         <div class="recent-row" id="recentRow"></div>
       </section>
 
@@ -107,14 +111,14 @@
       <!-- External Systems Grouped List -->
       <section class="external-block" aria-label="ระบบเชื่อมต่อภายนอก">
         <div class="external-header">
-          <h2 class="section-label" style="margin: 0;">ระบบเชื่อมต่อภายนอก (Backend แยก)</h2>
-          <button type="button" class="text-link-btn" id="configureExternalBtn">กำหนด URL</button>
+          <h2 class="section-label" style="margin: 0;" data-i18n="externalSystemsTitle">ระบบเชื่อมต่อภายนอก (Backend แยก)</h2>
+          <button type="button" class="text-link-btn" id="configureExternalBtn" data-i18n="configureUrl">กำหนด URL</button>
         </div>
         <div class="grouped-list" id="externalSystemsList"></div>
       </section>
 
       <footer class="app-footer">
-        <p>จัดทำโดย <strong>ภก.เมธี แสนการุณ</strong> · โรงพยาบาลโพธิ์ศรีสุวรรณ <button type="button" class="footer-contact-btn" id="footerContactBtn">ติดต่อผู้พัฒนา</button> · <button type="button" class="footer-contact-btn" id="footerSupportBtn">สมทบทุนผู้พัฒนา</button></p>
+        <p><span data-i18n-html="footerCredit">จัดทำโดย <strong>ภก.เมธี แสนการุณ</strong> · โรงพยาบาลโพธิ์ศรีสุวรรณ</span> <button type="button" class="footer-contact-btn" id="footerContactBtn" data-i18n="contactDev">ติดต่อผู้พัฒนา</button> · <button type="button" class="footer-contact-btn" id="footerSupportBtn" data-i18n="supportDev">สมทบทุนผู้พัฒนา</button></p>
       </footer>
     </main>
   </div>
@@ -126,7 +130,7 @@
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <polyline points="15 18 9 12 15 6"></polyline>
         </svg>
-        <span>หน้าหลัก</span>
+        <span data-i18n="home">หน้าหลัก</span>
       </button>
 
       <!-- Desktop 1-Click Quick Switcher -->
@@ -136,10 +140,10 @@
 
       <div class="module-tools">
         <button type="button" class="tool-icon-btn" id="reloadModuleBtn" title="โหลดโมดูลนี้ใหม่">
-          ↻ <span>รีโหลด</span>
+          ↻ <span data-i18n="reload">รีโหลด</span>
         </button>
         <a href="#" target="_blank" rel="noopener" class="tool-icon-btn" id="openExternalTabBtn" title="เปิดในแท็บใหม่">
-          ↗ <span>แท็บใหม่</span>
+          ↗ <span data-i18n="newTab">แท็บใหม่</span>
         </a>
       </div>
     </header>
@@ -156,14 +160,14 @@
   <div class="modal-backdrop hidden" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle">
     <div class="modal-sheet">
       <div class="modal-header">
-        <h3 id="settingsModalTitle">ตั้งค่าลิงก์ระบบภายนอก</h3>
+        <h3 id="settingsModalTitle" data-i18n="settingsModalTitle">ตั้งค่าลิงก์ระบบภายนอก</h3>
         <button type="button" class="modal-close" id="closeSettingsBtn" aria-label="ปิดหน้าต่าง">×</button>
       </div>
       <form id="settingsForm">
         <div class="modal-body" id="settingsFields"></div>
         <div class="modal-footer">
-          <button type="button" class="sheet-btn" id="cancelSettingsBtn">ยกเลิก</button>
-          <button type="submit" class="sheet-btn primary">บันทึก</button>
+          <button type="button" class="sheet-btn" id="cancelSettingsBtn" data-i18n="cancel">ยกเลิก</button>
+          <button type="submit" class="sheet-btn primary" data-i18n="save">บันทึก</button>
         </div>
       </form>
     </div>
@@ -173,21 +177,21 @@
   <div class="modal-backdrop hidden" id="installModal" role="dialog" aria-modal="true" aria-labelledby="installModalTitle">
     <div class="modal-sheet">
       <div class="modal-header">
-        <h3 id="installModalTitle">ติดตั้ง PSSW One App ลงมือถือ</h3>
+        <h3 id="installModalTitle" data-i18n="installModalTitle">ติดตั้ง PSSW One App ลงมือถือ</h3>
         <button type="button" class="modal-close" id="closeInstallBtn" aria-label="ปิดหน้าต่าง">×</button>
       </div>
       <div class="modal-body" id="installGuideBody">
         <div class="install-step">
           <strong>iPhone / iPad (Safari)</strong>
-          <p>1. แตะปุ่ม <strong>แชร์ (Share ⬆︎)</strong> ด้านล่างของเบราว์เซอร์ Safari<br>2. เลื่อนลงแล้วเลือก <strong>เพิ่มไปยังหน้าจอโฮม (Add to Home Screen)</strong><br>3. กด <strong>เพิ่ม (Add)</strong> เพื่อสร้างไอคอนแอปบนหน้าจอ</p>
+          <p data-i18n-html="installIosSteps">1. แตะปุ่ม <strong>แชร์ (Share ⬆︎)</strong> ด้านล่างของเบราว์เซอร์ Safari<br>2. เลื่อนลงแล้วเลือก <strong>เพิ่มไปยังหน้าจอโฮม (Add to Home Screen)</strong><br>3. กด <strong>เพิ่ม (Add)</strong> เพื่อสร้างไอคอนแอปบนหน้าจอ</p>
         </div>
         <div class="install-step">
           <strong>Android (Chrome)</strong>
-          <p>1. แตะเมนู <strong>⋮</strong> มุมขวาบนของ Chrome<br>2. เลือก <strong>ติดตั้งแอป (Install app)</strong> หรือ <strong>เพิ่มลงหน้าจอหลัก</strong></p>
+          <p data-i18n-html="installAndroidSteps">1. แตะเมนู <strong>⋮</strong> มุมขวาบนของ Chrome<br>2. เลือก <strong>ติดตั้งแอป (Install app)</strong> หรือ <strong>เพิ่มลงหน้าจอหลัก</strong></p>
         </div>
       </div>
       <div class="modal-footer">
-        <button type="button" class="sheet-btn primary" id="doneInstallBtn">เข้าใจแล้ว</button>
+        <button type="button" class="sheet-btn primary" id="doneInstallBtn" data-i18n="gotIt">เข้าใจแล้ว</button>
       </div>
     </div>
   </div>
@@ -196,15 +200,15 @@
   <div class="modal-backdrop hidden" id="contactModal" role="dialog" aria-modal="true" aria-labelledby="contactModalTitle">
     <div class="modal-sheet">
       <div class="modal-header">
-        <h3 id="contactModalTitle">ติดต่อผู้พัฒนา</h3>
+        <h3 id="contactModalTitle" data-i18n="contactDev">ติดต่อผู้พัฒนา</h3>
         <button type="button" class="modal-close" id="closeContactBtn" aria-label="ปิดหน้าต่าง">×</button>
       </div>
       <div class="modal-body modal-body-scroll">
         <div class="dev-profile">
           <img src="assets/dev-avatar.jpg" alt="เภสัชกรเมธี แสนการุณ" class="dev-avatar-img">
           <div class="dev-info">
-            <strong>เภสัชกรเมธี แสนการุณ</strong>
-            <span>กลุ่มงานเภสัชกรรม · โรงพยาบาลโพธิ์ศรีสุวรรณ</span>
+            <strong data-i18n="devName">เภสัชกรเมธี แสนการุณ</strong>
+            <span data-i18n="devRole">กลุ่มงานเภสัชกรรม · โรงพยาบาลโพธิ์ศรีสุวรรณ</span>
           </div>
         </div>
 
@@ -215,7 +219,7 @@
               <span>metee-saenkarun-213657264</span>
             </div>
             <div class="contact-actions">
-              <a href="https://www.linkedin.com/in/metee-saenkarun-213657264" target="_blank" rel="noopener" class="contact-chip-btn primary">เปิด LinkedIn ↗</a>
+              <a href="https://www.linkedin.com/in/metee-saenkarun-213657264" target="_blank" rel="noopener" class="contact-chip-btn primary" data-i18n="openLinkedin">เปิด LinkedIn ↗</a>
             </div>
           </div>
 
@@ -225,30 +229,30 @@
               <span>m.saenkarun@gmail.com</span>
             </div>
             <div class="contact-actions">
-              <button type="button" class="contact-chip-btn" id="copyEmailBtn">คัดลอก</button>
-              <a href="mailto:m.saenkarun@gmail.com" class="contact-chip-btn primary">ส่งอีเมล</a>
+              <button type="button" class="contact-chip-btn" id="copyEmailBtn" data-i18n="copy">คัดลอก</button>
+              <a href="mailto:m.saenkarun@gmail.com" class="contact-chip-btn primary" data-i18n="sendEmail">ส่งอีเมล</a>
             </div>
           </div>
         </div>
 
         <div class="support-box" id="supportBox">
-          <p class="support-box-title">☕ สมทบทุนสนับสนุนผู้พัฒนา</p>
-          <p class="support-box-desc">สแกน QR พร้อมเพย์เพื่อสนับสนุนค่าดูแลระบบและพัฒนาเครื่องมือเพิ่มเติม</p>
+          <p class="support-box-title" data-i18n="supportBoxTitle">☕ สมทบทุนสนับสนุนผู้พัฒนา</p>
+          <p class="support-box-desc" data-i18n="supportBoxDesc">สแกน QR พร้อมเพย์เพื่อสนับสนุนค่าดูแลระบบและพัฒนาเครื่องมือเพิ่มเติม</p>
           <div class="qr-frame">
             <img src="assets/support-qr.png" alt="PromptPay QR Code สมทบทุนผู้พัฒนา">
           </div>
-          <a href="assets/support-qr.png" download="PSSW-OneApp-PromptPay-QR.png" class="contact-chip-btn">บันทึก QR Code</a>
+          <a href="assets/support-qr.png" download="PSSW-OneApp-PromptPay-QR.png" class="contact-chip-btn" data-i18n="saveQr">บันทึก QR Code</a>
         </div>
       </div>
       <div class="modal-footer">
-        <button type="button" class="sheet-btn primary" id="doneContactBtn">ปิด</button>
+        <button type="button" class="sheet-btn primary" id="doneContactBtn" data-i18n="close">ปิด</button>
       </div>
     </div>
   </div>
 
   <div class="toast" id="appToast" role="status" aria-live="polite"></div>
 
-  <script src="config.js"></script>
-  <script src="app.js"></script>
+  <script src="config.js?v=18"></script>
+  <script src="app.js?v=18"></script>
 </body>
 </html>
