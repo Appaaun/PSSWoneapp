@@ -15,7 +15,7 @@
 
   const I18N = {
     th: {
-      splashGreeting: '✨ สวัสดีปีใหม่ 2570 · Happy New Year 2027 ✨',
+      splashGreeting: '🎆 สวัสดีปีใหม่ 2570 · Happy New Year 2027 🥂',
       splashMotto: '“ใส่ใจบริการ ทำงานซื่อตรง ก้าวอย่างมั่นคง ประชาชนแข็งแรง”',
       splashTitle: 'แตะเพื่อเข้าสู่หน้าหลักทันที',
       hospitalName: CONFIG.hospitalName,
@@ -24,8 +24,15 @@
       contactDev: 'ติดต่อผู้พัฒนา',
       supportDev: 'สมทบทุนผู้พัฒนา',
       settingsLinks: 'ตั้งค่าลิงก์',
-      ticker1: '✨ สวัสดีปีใหม่ 2570 · Happy New Year 2027 🎉 ขอให้ทุกท่านมีสุขภาพแข็งแรง มีความสุข และประสบความสำเร็จตลอดปี · รพ.โพธิ์ศรีสุวรรณ',
-      ticker2: '✨ สวัสดีปีใหม่ 2570 · Happy New Year 2027 🎉 ใส่ใจบริการ ทำงานซื่อตรง ก้าวอย่างมั่นคง ประชาชนแข็งแรง · PSSW One App',
+      ticker1: '🎆 สวัสดีปีใหม่ 2570 · Happy New Year 2027 🥂 ขอให้ทุกท่านมีสุขภาพแข็งแรง มีความสุข และประสบความสำเร็จตลอดปี · รพ.โพธิ์ศรีสุวรรณ',
+      ticker2: '🎊 สวัสดีปีใหม่ 2570 · Happy New Year 2027 ✨ ใส่ใจบริการ ทำงานซื่อตรง ก้าวอย่างมั่นคง ประชาชนแข็งแรง · PSSW One App',
+      heroNyBadge: 'สวัสดีปีใหม่ 2570 · แตะจุดพลุฉลอง',
+      celebrateTitle: 'จุดพลุฉลองปีใหม่ 2570 🎆',
+      nyWishes: [
+        '🎆 สวัสดีปีใหม่ 2570! ขอให้ทุกท่านสุขภาพแข็งแรงและมีความสุขตลอดปี',
+        '🥂 Happy New Year 2027! ใส่ใจบริการ ทำงานซื่อตรง ก้าวอย่างมั่นคง',
+        '🎊 ขอให้ปี 2570 เต็มไปด้วยรอยยิ้ม พลังใจ และความสำเร็จ · รพ.โพธิ์ศรีสุวรรณ'
+      ],
       heroTitle: 'เครื่องมือทั้งหมดในที่เดียว',
       heroSubtitle: 'โรงพยาบาลโพธิ์ศรีสุวรรณ — เลือกใช้งานระบบภาระงาน ตัวชี้วัด และคำนวณยาได้ทันทีโดยไม่เสียข้อมูลที่กรอกค้างไว้',
       searchPlaceholder: 'ค้นหา เช่น ภาระงาน, KPI, จิตเวช, ยาเด็ก, TDM...',
@@ -81,7 +88,7 @@
       langSwitched: 'เปลี่ยนเป็นภาษาไทยแล้ว'
     },
     en: {
-      splashGreeting: '✨ Happy New Year 2027 · สวัสดีปีใหม่ 2570 ✨',
+      splashGreeting: '🎆 Happy New Year 2027 · สวัสดีปีใหม่ 2570 🥂',
       splashMotto: '“Caring Service, Honest Work, Steady Growth, Healthy Community”',
       splashTitle: 'Tap anywhere to enter immediately',
       hospitalName: CONFIG.hospitalNameEn || 'Pho Si Suwan Hospital',
@@ -90,8 +97,15 @@
       contactDev: 'Developer',
       supportDev: 'Support Developer',
       settingsLinks: 'Links',
-      ticker1: '✨ Happy New Year 2027 🎉 Wishing everyone good health, happiness, and success all year round · Pho Si Suwan Hospital',
-      ticker2: '✨ Happy New Year 2027 🎉 Caring Service, Honest Work, Steady Growth, Healthy Community · PSSW One App',
+      ticker1: '🎆 Happy New Year 2027 🥂 Wishing everyone good health, happiness, and success all year round · Pho Si Suwan Hospital',
+      ticker2: '🎊 Happy New Year 2027 ✨ Caring Service, Honest Work, Steady Growth, Healthy Community · PSSW One App',
+      heroNyBadge: 'Happy New Year · Tap for Fireworks',
+      celebrateTitle: 'Launch New Year 2027 Fireworks 🎆',
+      nyWishes: [
+        '🎆 Happy New Year 2027! Wishing you health, joy, and bright moments ahead',
+        '🥂 Cheers to 2027! Caring Service, Honest Work, Steady Growth',
+        '🎊 May 2027 bring prosperity and wellness to all · Pho Si Suwan Hospital'
+      ],
       heroTitle: 'All Clinical Tools in One Place',
       heroSubtitle: 'Pho Si Suwan Hospital — Access workload, KPI, and drug calculators seamlessly without losing your active work',
       searchPlaceholder: 'Search e.g. Workload, KPI, Psychiatry, Pediatric, TDM...',
@@ -290,6 +304,14 @@
 
     const installBtn = document.getElementById('installAppBtn');
     if (installBtn) installBtn.title = dict.installAppTitle;
+
+    const nyCelebrateBtn = document.getElementById('nyCelebrateBtn');
+    if (nyCelebrateBtn) nyCelebrateBtn.title = dict.celebrateTitle;
+    const nyFireworksBtn = document.getElementById('nyFireworksBtn');
+    if (nyFireworksBtn) {
+      nyFireworksBtn.title = dict.celebrateTitle;
+      nyFireworksBtn.setAttribute('aria-label', dict.celebrateTitle);
+    }
 
     if (reloadModuleBtn) reloadModuleBtn.title = dict.reloadTitle;
     if (openExternalTabBtn) openExternalTabBtn.title = dict.newTabTitle;
@@ -994,15 +1016,278 @@
     });
   }
 
+  // =========================================================================
+  // New Year 2570 / 2027 Celebratory Fireworks & Floating Golden Confetti
+  // =========================================================================
+  let launchCelebrationVolley = () => {};
+
+  function initNewYearCelebration() {
+    const canvas = document.getElementById('nyFireworksCanvas');
+    if (!canvas) return;
+    const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reducedMotion) return;
+
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    const PALETTE = [
+      '#fbbf24', // champagne gold
+      '#f59e0b', // warm amber
+      '#f43f5e', // festive rose
+      '#10b981', // PSSW emerald
+      '#38bdf8', // sky sparkle
+      '#fde68a', // soft gold
+      '#fb7185'  // coral pink
+    ];
+
+    let width = window.innerWidth;
+    let height = window.innerHeight;
+    let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    function resize() {
+      width = window.innerWidth;
+      height = window.innerHeight;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    resize();
+    window.addEventListener('resize', resize);
+
+    const sparks = [];
+    const confetti = [];
+    let wishIdx = 0;
+
+    function createConfettiPiece(fromTop) {
+      return {
+        x: Math.random() * width,
+        y: fromTop ? -12 - Math.random() * 60 : Math.random() * height,
+        w: 5 + Math.random() * 5,
+        h: 3 + Math.random() * 4,
+        vx: (Math.random() - 0.5) * 0.55,
+        vy: 0.45 + Math.random() * 0.85,
+        rot: Math.random() * Math.PI * 2,
+        vrot: (Math.random() - 0.5) * 0.08,
+        wobble: Math.random() * Math.PI * 2,
+        color: PALETTE[Math.floor(Math.random() * PALETTE.length)],
+        alpha: 0.55 + Math.random() * 0.35,
+        isBurst: false
+      };
+    }
+
+    const baseConfettiCount = width < 640 ? 14 : 24;
+    for (let i = 0; i < baseConfettiCount; i++) {
+      confetti.push(createConfettiPiece(false));
+    }
+
+    function spawnFireworkBurst(cx, cy, count, power) {
+      const primary = PALETTE[Math.floor(Math.random() * PALETTE.length)];
+      const secondary = PALETTE[Math.floor(Math.random() * PALETTE.length)];
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.16;
+        const speed = (1.6 + Math.random() * power) * (0.72 + Math.random() * 0.45);
+        sparks.push({
+          x: cx,
+          y: cy,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          life: 1,
+          decay: 0.013 + Math.random() * 0.014,
+          size: 1.8 + Math.random() * 2.4,
+          color: i % 3 === 0 ? secondary : primary,
+          trail: []
+        });
+      }
+      // Subtle ring flash
+      sparks.push({
+        x: cx,
+        y: cy,
+        vx: 0,
+        vy: 0,
+        life: 0.75,
+        decay: 0.045,
+        size: 12,
+        color: '#fef3c7',
+        isFlash: true,
+        trail: []
+      });
+    }
+
+    function spawnConfettiPop(cx, cy, count) {
+      for (let i = 0; i < count; i++) {
+        const angle = -Math.PI / 2 + (Math.random() - 0.5) * 1.9;
+        const speed = 2.5 + Math.random() * 4.5;
+        confetti.push({
+          x: cx,
+          y: cy,
+          w: 6 + Math.random() * 5,
+          h: 3.5 + Math.random() * 4,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          rot: Math.random() * Math.PI * 2,
+          vrot: (Math.random() - 0.5) * 0.22,
+          wobble: Math.random() * Math.PI * 2,
+          color: PALETTE[Math.floor(Math.random() * PALETTE.length)],
+          alpha: 0.95,
+          isBurst: true
+        });
+      }
+    }
+
+    launchCelebrationVolley = (showWishToast) => {
+      if (document.body.classList.contains('module-open')) return;
+      const points = [
+        [width * 0.18, height * 0.22],
+        [width * 0.82, height * 0.21],
+        [width * 0.5, height * 0.17],
+        [width * 0.28, height * 0.3],
+        [width * 0.72, height * 0.28]
+      ];
+      points.forEach(([x, y], idx) => {
+        setTimeout(() => {
+          spawnFireworkBurst(x, y, 36, 4.4);
+          if (idx === 2) spawnConfettiPop(x, y + 20, 26);
+        }, idx * 170);
+      });
+
+      if (showWishToast) {
+        const wishes = t().nyWishes || [];
+        if (wishes.length) {
+          showToast(wishes[wishIdx % wishes.length]);
+          wishIdx++;
+        }
+      }
+    };
+
+    const nyCelebrateBtn = document.getElementById('nyCelebrateBtn');
+    const nyFireworksBtn = document.getElementById('nyFireworksBtn');
+    if (nyCelebrateBtn) nyCelebrateBtn.addEventListener('click', () => launchCelebrationVolley(true));
+    if (nyFireworksBtn) nyFireworksBtn.addEventListener('click', () => launchCelebrationVolley(true));
+
+    let lastAmbientBurst = performance.now();
+
+    function tick(now) {
+      requestAnimationFrame(tick);
+
+      if (document.hidden || document.body.classList.contains('module-open')) {
+        return;
+      }
+
+      ctx.clearRect(0, 0, width, height);
+
+      // Periodic gentle ambient fireworks on left/right upper sky flanks
+      if (now - lastAmbientBurst > 3600) {
+        lastAmbientBurst = now;
+        const onLeft = Math.random() < 0.5;
+        const fx = onLeft
+          ? width * (0.08 + Math.random() * 0.2)
+          : width * (0.72 + Math.random() * 0.2);
+        const fy = height * (0.14 + Math.random() * 0.2);
+        spawnFireworkBurst(fx, fy, 26, 3.4);
+      }
+
+      // Draw & update confetti
+      for (let i = confetti.length - 1; i >= 0; i--) {
+        const c = confetti[i];
+        c.wobble += 0.04;
+        c.x += c.vx + Math.sin(c.wobble) * 0.35;
+        c.y += c.vy;
+        c.rot += c.vrot;
+
+        if (c.isBurst) {
+          c.vy += 0.085;
+          c.vx *= 0.985;
+          c.alpha -= 0.0065;
+          if (c.alpha <= 0 || c.y > height + 24) {
+            confetti.splice(i, 1);
+            continue;
+          }
+        } else if (c.y > height + 16) {
+          confetti[i] = createConfettiPiece(true);
+          continue;
+        }
+
+        ctx.save();
+        ctx.translate(c.x, c.y);
+        ctx.rotate(c.rot);
+        ctx.globalAlpha = c.alpha;
+        ctx.fillStyle = c.color;
+        ctx.fillRect(-c.w / 2, -c.h / 2, c.w, c.h);
+        ctx.restore();
+      }
+
+      // Draw & update firework sparks
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      for (let i = sparks.length - 1; i >= 0; i--) {
+        const s = sparks[i];
+        s.life -= s.decay;
+        if (s.life <= 0) {
+          sparks.splice(i, 1);
+          continue;
+        }
+
+        if (s.isFlash) {
+          ctx.save();
+          ctx.globalAlpha = s.life * (isDark ? 0.55 : 0.38);
+          const grad = ctx.createRadialGradient(s.x, s.y, 1, s.x, s.y, s.size * 4.5);
+          grad.addColorStop(0, s.color);
+          grad.addColorStop(1, 'rgba(251, 191, 36, 0)');
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.size * 4.5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+          continue;
+        }
+
+        s.trail.push({ x: s.x, y: s.y });
+        if (s.trail.length > 5) s.trail.shift();
+
+        s.vx *= 0.968;
+        s.vy = s.vy * 0.968 + 0.045;
+        s.x += s.vx;
+        s.y += s.vy;
+
+        ctx.save();
+        if (s.trail.length > 1) {
+          ctx.beginPath();
+          ctx.moveTo(s.trail[0].x, s.trail[0].y);
+          for (let j = 1; j < s.trail.length; j++) {
+            ctx.lineTo(s.trail[j].x, s.trail[j].y);
+          }
+          ctx.strokeStyle = s.color;
+          ctx.globalAlpha = Math.max(0, s.life * (isDark ? 0.65 : 0.52));
+          ctx.lineWidth = s.size * 0.7;
+          ctx.lineCap = 'round';
+          ctx.stroke();
+        }
+
+        ctx.globalAlpha = Math.max(0, s.life * (isDark ? 0.95 : 0.85));
+        ctx.fillStyle = s.color;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.size * (0.45 + s.life * 0.55), 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    requestAnimationFrame(tick);
+  }
+
   function initSplash() {
     const splash = document.getElementById('splashScreen');
-    if (!splash) return;
+    if (!splash) {
+      setTimeout(() => launchCelebrationVolley(false), 300);
+      return;
+    }
 
     let dismissed = false;
     function dismissSplash() {
       if (dismissed) return;
       dismissed = true;
       splash.classList.add('splash-hide');
+      setTimeout(() => launchCelebrationVolley(false), 180);
       setTimeout(() => {
         splash.remove();
       }, 560);
@@ -1015,6 +1300,7 @@
   // Init
   initLanguage();
   initTheme();
+  initNewYearCelebration();
   initSplash();
   renderDate();
   renderMarquee();

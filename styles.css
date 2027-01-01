@@ -315,25 +315,123 @@ a {
 }
 
 .splash-ny-greeting {
+  position: relative;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 8px 18px;
+  padding: 9px 20px;
   margin-bottom: 14px;
   border-radius: var(--radius-pill);
-  background: linear-gradient(135deg, #0f5c4e 0%, #157a67 100%);
-  border: 1.5px solid rgba(251, 191, 36, 0.75);
-  color: #fef3c7;
+  background: linear-gradient(135deg, #0b4a3e 0%, #157a67 50%, #b45309 100%);
+  border: 1.5px solid rgba(253, 224, 71, 0.85);
+  color: #fef9c3;
   font-size: clamp(14px, 2.2vw, 17px);
   font-weight: 700;
-  letter-spacing: 0.01em;
-  box-shadow: 0 8px 20px rgba(15, 92, 78, 0.25);
+  letter-spacing: 0.015em;
+  box-shadow: 0 10px 28px rgba(180, 83, 9, 0.28), 0 0 0 4px rgba(251, 191, 36, 0.14);
+}
+
+.splash-ny-greeting::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 20%, rgba(255, 255, 255, 0.34) 50%, transparent 80%);
+  transform: translateX(-120%);
+  animation: nySheenSweep 2.8s ease-in-out infinite;
+}
+
+.splash-festive-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 22% 24%, rgba(251, 191, 36, 0.22), transparent 40%),
+    radial-gradient(circle at 78% 22%, rgba(244, 63, 94, 0.15), transparent 38%),
+    radial-gradient(circle at 50% 82%, rgba(16, 185, 129, 0.18), transparent 44%);
+}
+
+.splash-inner {
+  position: relative;
+  z-index: 2;
+}
+
+.splash-hero-frame {
+  border: 2px solid rgba(251, 191, 36, 0.65);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.16), 0 0 0 5px rgba(251, 191, 36, 0.14);
 }
 
 [data-theme='dark'] .splash-ny-greeting {
-  background: linear-gradient(135deg, #134e4a 0%, #0f5c4e 100%);
-  border-color: rgba(251, 191, 36, 0.8);
-  color: #fde68a;
+  background: linear-gradient(135deg, #0b3d34 0%, #0f5c4e 52%, #92400e 100%);
+  border-color: rgba(253, 224, 71, 0.85);
+  color: #fef08a;
+}
+
+@keyframes nySheenSweep {
+  0%, 35% { transform: translateX(-120%); }
+  70%, 100% { transform: translateX(130%); }
+}
+
+/* Fireworks & Confetti Canvas Overlay */
+.ny-fireworks-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 24;
+  pointer-events: none;
+  transition: opacity 280ms var(--ease-apple);
+}
+
+body.module-open .ny-fireworks-canvas {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* Brand 2027 Festive Pill */
+.brand-ny-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+  color: #fffbeb;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  box-shadow: 0 2px 8px rgba(217, 119, 6, 0.35);
+}
+
+/* Navbar Fireworks Trigger Button */
+.ny-burst-nav-btn {
+  width: 34px;
+  height: 34px;
+  border: 1px solid rgba(217, 119, 6, 0.45);
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgba(254, 243, 199, 0.92), rgba(253, 230, 138, 0.82));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  line-height: 1;
+  cursor: pointer;
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(217, 119, 6, 0.18);
+  transition: transform 200ms var(--ease-spring), box-shadow 200ms var(--ease-apple);
+}
+
+[data-theme='dark'] .ny-burst-nav-btn {
+  background: linear-gradient(135deg, rgba(146, 64, 14, 0.65), rgba(180, 83, 9, 0.55));
+  border-color: rgba(251, 191, 36, 0.55);
+}
+
+.ny-burst-nav-btn:hover {
+  transform: scale(1.1) rotate(-8deg);
+  box-shadow: 0 4px 14px rgba(245, 158, 11, 0.36);
+}
+
+.ny-burst-nav-btn:active {
+  transform: scale(0.92);
 }
 
 /* New Year 2570 / 2027 Scrolling Announcement Ticker */
@@ -343,15 +441,15 @@ a {
   z-index: 25;
   width: 100%;
   overflow: hidden;
-  background: linear-gradient(90deg, #0f5c4e 0%, #167a67 50%, #0f5c4e 100%);
-  border-bottom: 1.5px solid rgba(251, 191, 36, 0.55);
+  background: linear-gradient(90deg, #0b4a3e 0%, #146c5c 35%, #9a5b13 50%, #146c5c 65%, #0b4a3e 100%);
+  border-bottom: 1.5px solid rgba(253, 224, 71, 0.72);
   padding: 9px 0;
-  box-shadow: 0 4px 14px rgba(15, 92, 78, 0.18);
+  box-shadow: 0 4px 18px rgba(15, 92, 78, 0.24), 0 1px 0 rgba(251, 191, 36, 0.3);
 }
 
 [data-theme='dark'] .ny-ticker {
-  background: linear-gradient(90deg, #0b3d34 0%, #115e50 50%, #0b3d34 100%);
-  border-bottom-color: rgba(251, 191, 36, 0.45);
+  background: linear-gradient(90deg, #072e27 0%, #0f5246 35%, #78350f 50%, #0f5246 65%, #072e27 100%);
+  border-bottom-color: rgba(253, 224, 71, 0.58);
 }
 
 @keyframes nyTickerScroll {
@@ -375,16 +473,193 @@ a {
 .ny-ticker-track span {
   font-size: 14px;
   font-weight: 600;
-  color: #fef3c7;
+  color: #fef9c3;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
   white-space: nowrap;
 }
 
 [data-theme='dark'] .ny-ticker-track span {
-  color: #fde68a;
+  color: #fef08a;
+}
+
+/* Twinkling Festive Fairy Light Garland */
+.ny-garland {
+  position: relative;
+  z-index: 23;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-around;
+  max-width: 1200px;
+  margin: -1px auto 0;
+  padding: 0 18px;
+  height: 18px;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.ny-garland::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent 0%, rgba(217, 119, 6, 0.45) 15%, rgba(251, 191, 36, 0.65) 50%, rgba(217, 119, 6, 0.45) 85%, transparent 100%);
+}
+
+@keyframes nyBulbTwinkle {
+  0%, 100% {
+    opacity: 0.95;
+    transform: translateY(0) scale(1);
+    filter: brightness(1.08);
+  }
+  50% {
+    opacity: 0.48;
+    transform: translateY(1px) scale(0.86);
+    filter: brightness(0.85);
+  }
+}
+
+.ny-bulb {
+  position: relative;
+  width: 8px;
+  height: 10px;
+  margin-top: 3px;
+  border-radius: 50% 50% 55% 55%;
+  animation: nyBulbTwinkle 2.4s ease-in-out infinite;
+}
+
+.ny-bulb::before {
+  content: '';
+  position: absolute;
+  top: -3px;
+  left: 2px;
+  width: 4px;
+  height: 3px;
+  border-radius: 1px;
+  background-color: rgba(120, 53, 15, 0.65);
+}
+
+.ny-bulb:nth-child(2n) { animation-delay: 0.55s; animation-duration: 2.1s; }
+.ny-bulb:nth-child(3n) { animation-delay: 1.15s; animation-duration: 2.8s; }
+.ny-bulb:nth-child(5n) { animation-delay: 0.25s; animation-duration: 1.9s; }
+
+.ny-bulb.b-gold {
+  background: radial-gradient(circle at 35% 30%, #fef9c3, #f59e0b 75%);
+  box-shadow: 0 2px 10px rgba(245, 158, 11, 0.85);
+}
+
+.ny-bulb.b-rose {
+  background: radial-gradient(circle at 35% 30%, #ffe4e6, #f43f5e 75%);
+  box-shadow: 0 2px 10px rgba(244, 63, 94, 0.78);
+}
+
+.ny-bulb.b-emerald {
+  background: radial-gradient(circle at 35% 30%, #d1fae5, #10b981 75%);
+  box-shadow: 0 2px 10px rgba(16, 185, 129, 0.8);
+}
+
+.ny-bulb.b-champagne {
+  background: radial-gradient(circle at 35% 30%, #ffffff, #fde68a 75%);
+  box-shadow: 0 2px 10px rgba(251, 191, 36, 0.85);
+}
+
+.ny-bulb.b-sky {
+  background: radial-gradient(circle at 35% 30%, #e0f2fe, #38bdf8 75%);
+  box-shadow: 0 2px 10px rgba(56, 189, 248, 0.8);
+}
+
+/* Interactive Festive New Year Hero Pill */
+.ny-hero-badge {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px 6px 14px;
+  margin-bottom: 14px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid rgba(217, 119, 6, 0.45);
+  background: linear-gradient(135deg, rgba(255, 251, 235, 0.92), rgba(254, 243, 199, 0.84));
+  color: #78350f;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  backdrop-filter: saturate(180%) blur(14px);
+  -webkit-backdrop-filter: saturate(180%) blur(14px);
+  box-shadow: 0 6px 20px rgba(217, 119, 6, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  transition: transform 220ms var(--ease-spring), box-shadow 220ms var(--ease-apple), border-color 200ms var(--ease-apple);
+}
+
+.ny-hero-badge::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.55) 50%, transparent 75%);
+  transform: translateX(-120%);
+  animation: nySheenSweep 4.2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.ny-hero-badge:hover {
+  transform: translateY(-2px) scale(1.025);
+  border-color: rgba(217, 119, 6, 0.72);
+  box-shadow: 0 10px 26px rgba(217, 119, 6, 0.25);
+}
+
+.ny-hero-badge:active {
+  transform: scale(0.97);
+}
+
+[data-theme='dark'] .ny-hero-badge {
+  background: linear-gradient(135deg, rgba(120, 53, 15, 0.72), rgba(69, 26, 3, 0.76));
+  border-color: rgba(251, 191, 36, 0.55);
+  color: #fef3c7;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35), 0 0 16px rgba(251, 191, 36, 0.16);
+}
+
+.ny-badge-spark {
+  font-size: 15px;
+  line-height: 1;
+}
+
+.ny-badge-year {
+  padding: 2px 9px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
+  color: #fffbeb;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  box-shadow: 0 2px 6px rgba(180, 83, 9, 0.3);
+}
+
+[data-theme='dark'] .ny-badge-year {
+  background: linear-gradient(135deg, #fbbf24 0%, #d97706 100%);
+  color: #451a03;
+}
+
+/* Subtle Golden Festive Hover Polish on App Cards */
+body.ny-festive .app-card:hover {
+  border-color: rgba(217, 119, 6, 0.38);
+  box-shadow: var(--shadow-card-hover), 0 0 0 1px rgba(251, 191, 36, 0.18);
+}
+
+[data-theme='dark'] body.ny-festive .app-card:hover,
+[data-theme='dark'] .ny-festive .app-card:hover {
+  border-color: rgba(251, 191, 36, 0.42);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ny-ticker-track { animation: none; }
+  .ny-ticker-track,
+  .ny-bulb,
+  .ny-hero-badge::after,
+  .splash-ny-greeting::after {
+    animation: none;
+  }
+  .ny-fireworks-canvas {
+    display: none;
+  }
 }
 
 /* ==========================================================================

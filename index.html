@@ -15,13 +15,17 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="styles.css?v=18">
+  <link rel="stylesheet" href="styles.css?v=19">
 </head>
-<body>
+<body class="ny-festive">
+  <!-- New Year 2570 / 2027 Interactive Fireworks & Golden Confetti Canvas -->
+  <canvas id="nyFireworksCanvas" class="ny-fireworks-canvas" aria-hidden="true"></canvas>
+
   <!-- Launch Splash Screen -->
   <div class="splash-screen" id="splashScreen" role="status" aria-live="polite" title="แตะเพื่อเข้าสู่หน้าหลักทันที">
+    <div class="splash-festive-glow" aria-hidden="true"></div>
     <div class="splash-inner">
-      <div class="splash-ny-greeting" data-i18n="splashGreeting">✨ สวัสดีปีใหม่ 2570 · Happy New Year 2027 ✨</div>
+      <div class="splash-ny-greeting" data-i18n="splashGreeting">🎆 สวัสดีปีใหม่ 2570 · Happy New Year 2027 🥂</div>
       <div class="splash-hero-frame">
         <img src="assets/pssw-hospital-splash.jpg" alt="โรงพยาบาลโพธิ์ศรีสุวรรณ" class="splash-hero-img">
       </div>
@@ -44,6 +48,7 @@
         <a href="#/" class="brand-lockup" id="brandHomeLink">
           <img src="assets/pssw-mark.svg" alt="โลโก้ PSSW One App" class="brand-mark">
           <span>PSSW One App</span>
+          <span class="brand-ny-tag" aria-hidden="true">2027</span>
         </a>
 
         <div class="nav-right">
@@ -54,6 +59,7 @@
             <span class="lang-opt active" data-lang-opt="th">TH</span>
             <span class="lang-opt" data-lang-opt="en">EN</span>
           </button>
+          <button type="button" class="ny-burst-nav-btn" id="nyFireworksBtn" aria-label="จุดพลุฉลองปีใหม่ 2570" title="จุดพลุฉลองปีใหม่ 2570 🎆">🎆</button>
           <button type="button" class="theme-toggle-btn" id="themeToggleBtn" aria-label="สลับโหมดสว่าง/มืด" title="สลับโหมดสว่าง / โหมดมืด"></button>
           <button type="button" class="nav-pill-btn" id="openSettingsBtn" data-i18n="settingsLinks">ตั้งค่าลิงก์</button>
         </div>
@@ -63,15 +69,40 @@
     <!-- New Year 2570 / 2027 Scrolling Marquee Banner -->
     <div class="ny-ticker" id="nyTicker" aria-label="ข้อความอวยพรปีใหม่ 2570">
       <div class="ny-ticker-track" id="nyTickerTrack">
-        <span data-i18n="ticker1">✨ สวัสดีปีใหม่ 2570 · Happy New Year 2027 🎉 ขอให้ทุกท่านมีสุขภาพแข็งแรง มีความสุข และประสบความสำเร็จตลอดปี · รพ.โพธิ์ศรีสุวรรณ</span>
-        <span data-i18n="ticker2">✨ สวัสดีปีใหม่ 2570 · Happy New Year 2027 🎉 ใส่ใจบริการ ทำงานซื่อตรง ก้าวอย่างมั่นคง ประชาชนแข็งแรง · PSSW One App</span>
-        <span aria-hidden="true" data-i18n="ticker1">✨ สวัสดีปีใหม่ 2570 · Happy New Year 2027 🎉 ขอให้ทุกท่านมีสุขภาพแข็งแรง มีความสุข และประสบความสำเร็จตลอดปี · รพ.โพธิ์ศรีสุวรรณ</span>
-        <span aria-hidden="true" data-i18n="ticker2">✨ สวัสดีปีใหม่ 2570 · Happy New Year 2027 🎉 ใส่ใจบริการ ทำงานซื่อตรง ก้าวอย่างมั่นคง ประชาชนแข็งแรง · PSSW One App</span>
+        <span data-i18n="ticker1">🎆 สวัสดีปีใหม่ 2570 · Happy New Year 2027 🥂 ขอให้ทุกท่านมีสุขภาพแข็งแรง มีความสุข และประสบความสำเร็จตลอดปี · รพ.โพธิ์ศรีสุวรรณ</span>
+        <span data-i18n="ticker2">🎊 สวัสดีปีใหม่ 2570 · Happy New Year 2027 ✨ ใส่ใจบริการ ทำงานซื่อตรง ก้าวอย่างมั่นคง ประชาชนแข็งแรง · PSSW One App</span>
+        <span aria-hidden="true" data-i18n="ticker1">🎆 สวัสดีปีใหม่ 2570 · Happy New Year 2027 🥂 ขอให้ทุกท่านมีสุขภาพแข็งแรง มีความสุข และประสบความสำเร็จตลอดปี · รพ.โพธิ์ศรีสุวรรณ</span>
+        <span aria-hidden="true" data-i18n="ticker2">🎊 สวัสดีปีใหม่ 2570 · Happy New Year 2027 ✨ ใส่ใจบริการ ทำงานซื่อตรง ก้าวอย่างมั่นคง ประชาชนแข็งแรง · PSSW One App</span>
       </div>
+    </div>
+
+    <!-- Twinkling Festive Light Garland -->
+    <div class="ny-garland" aria-hidden="true">
+      <span class="ny-bulb b-gold"></span>
+      <span class="ny-bulb b-rose"></span>
+      <span class="ny-bulb b-emerald"></span>
+      <span class="ny-bulb b-champagne"></span>
+      <span class="ny-bulb b-sky"></span>
+      <span class="ny-bulb b-gold"></span>
+      <span class="ny-bulb b-rose"></span>
+      <span class="ny-bulb b-emerald"></span>
+      <span class="ny-bulb b-champagne"></span>
+      <span class="ny-bulb b-sky"></span>
+      <span class="ny-bulb b-gold"></span>
+      <span class="ny-bulb b-rose"></span>
+      <span class="ny-bulb b-emerald"></span>
+      <span class="ny-bulb b-champagne"></span>
+      <span class="ny-bulb b-sky"></span>
+      <span class="ny-bulb b-gold"></span>
     </div>
 
     <main class="hub-main">
       <section class="hub-hero">
+        <button type="button" class="ny-hero-badge" id="nyCelebrateBtn" title="แตะเพื่อจุดพลุฉลองปีใหม่ 2570">
+          <span class="ny-badge-spark" aria-hidden="true">🎆</span>
+          <span data-i18n="heroNyBadge">สวัสดีปีใหม่ 2570 · แตะจุดพลุฉลอง</span>
+          <span class="ny-badge-year">2027</span>
+        </button>
         <h1 data-i18n="heroTitle">เครื่องมือทั้งหมดในที่เดียว</h1>
         <p data-i18n="heroSubtitle">โรงพยาบาลโพธิ์ศรีสุวรรณ — เลือกใช้งานระบบภาระงาน ตัวชี้วัด และคำนวณยาได้ทันทีโดยไม่เสียข้อมูลที่กรอกค้างไว้</p>
 
@@ -252,7 +283,7 @@
 
   <div class="toast" id="appToast" role="status" aria-live="polite"></div>
 
-  <script src="config.js?v=18"></script>
-  <script src="app.js?v=18"></script>
+  <script src="config.js?v=19"></script>
+  <script src="app.js?v=19"></script>
 </body>
 </html>
