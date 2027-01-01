@@ -360,6 +360,10 @@
           <small>💊 ยาที่เก็บ</small>
           <strong id="pillsEl">0</strong>
         </div>
+        <div class="stat">
+          <small>พลังชีวิต</small>
+          <strong id="heartsEl" style="font-size:15px; letter-spacing:1px;">❤️❤️❤️</strong>
+        </div>
         <span class="char-pill-hud" id="hudCharEl">Aun</span>
       </div>
       <div class="hud-actions">
@@ -385,9 +389,9 @@
     <!-- Start Overlay -->
     <div class="overlay" id="startOverlay">
       <div class="modal">
-        <div class="badge">PSSW ONE APP · 3D RUNNER</div>
+        <div class="badge">🎉 PSSW FUN RUN · เล่นง่าย สบายๆ</div>
         <h1>PSSW Rx Rush 💊</h1>
-        <p class="sub">เลือกตัวละครแล้ววิ่งเก็บยา 3 เลน!</p>
+        <p class="sub">วิ่งเก็บยาคลายเครียด! มีหัวใจ 3 ดวง ชนได้ไม่จบเกมทันที ✨</p>
 
         <div class="char-label">เลือกตัวละคร</div>
         <div class="char-picker" id="charPicker">
@@ -472,25 +476,25 @@
         </div>
 
         <div class="guide-grid">
-          <div class="guide-card"><strong>◀ ▶ ปัดซ้าย / ขวา</strong>เปลี่ยนเลนหลบรถพยาบาล</div>
-          <div class="guide-card"><strong>▲ ▼ ปัดขึ้น / ลง</strong>กระโดดข้ามรั้ว / สไลด์ลอดป้าย</div>
+          <div class="guide-card"><strong>◀ ▶ ซ้าย / ขวา</strong>เปลี่ยนเลนชิลล์ๆ เก็บยาเพียบ</div>
+          <div class="guide-card"><strong>▲ ▼ โดด / สไลด์</strong>มีหัวใจ 3 ดวง + 🧲 ดูดยา!</div>
         </div>
-        <button type="button" class="play-btn" id="startBtn">▶ เริ่มวิ่งเป็น Aun!</button>
+        <button type="button" class="play-btn" id="startBtn">▶ เริ่มวิ่งสนุกๆ เป็น Aun!</button>
       </div>
     </div>
 
     <!-- Game Over Overlay -->
     <div class="overlay hidden" id="overOverlay">
       <div class="modal">
-        <div class="badge" id="overCharBadge">จบภารกิจส่งยา!</div>
-        <h1>ชนสิ่งกีดขวาง!</h1>
+        <div class="badge" id="overCharBadge">🎉 จบภารกิจส่งยาสุดสนุก!</div>
+        <h1>เก่งมาก! พักเหนื่อยแป๊บ 😄</h1>
         <div class="rank-tag" id="rankEl">เภสัชกรสายสปีด ⚡</div>
         <div class="score-grid">
           <div class="score-tile"><small>คะแนนรอบนี้</small><strong id="finalScoreEl">0</strong></div>
           <div class="score-tile"><small>สถิติสูงสุด</small><strong id="bestScoreEl">0</strong></div>
         </div>
         <div class="over-actions">
-          <button type="button" class="play-btn" id="restartBtn">↻ วิ่งอีกครั้ง</button>
+          <button type="button" class="play-btn" id="restartBtn">↻ วิ่งสนุกต่ออีกรอบ!</button>
           <button type="button" class="secondary-btn" id="changeCharBtn">เปลี่ยนตัวละคร (Aun / Wang / Koong)</button>
         </div>
       </div>
@@ -519,6 +523,7 @@
 
     const scoreEl = document.getElementById('scoreEl');
     const pillsEl = document.getElementById('pillsEl');
+    const heartsEl = document.getElementById('heartsEl');
     const hudCharEl = document.getElementById('hudCharEl');
     const powerBar = document.getElementById('powerBar');
     const startOverlay = document.getElementById('startOverlay');
@@ -577,6 +582,16 @@
       }
     };
 
+    const FUN_SIGNS = [
+      { text: 'สู้ๆ นะ! 💪', bg: '#fbbf24', fg: '#78350f' },
+      { text: 'พักสมองแป๊บ ✨', bg: '#38bdf8', fg: '#0c4a6e' },
+      { text: 'เก็บยาเพียบ! 💊', bg: '#34d399', fg: '#064e3b' },
+      { text: 'FUN RUN 2027 🎉', bg: '#fb7185', fg: '#881337' },
+      { text: 'ทีมเภสัชสู้ๆ ❤️', bg: '#a78bfa', fg: '#3b0764' }
+    ];
+
+    const COMBO_PRAISE = ['เยี่ยมมาก! ✨', 'สุดปัง! 🌟', 'วิ่งพริ้วมาก! 🎉', 'เก่งสุดๆ! 💊'];
+
     let selectedChar = 'aun';
     try {
       const savedChar = localStorage.getItem(CHAR_KEY);
@@ -589,7 +604,7 @@
       try { localStorage.setItem(CHAR_KEY, id); } catch {}
       const c = CHARACTERS[id];
       if (hudCharEl) hudCharEl.textContent = c.name;
-      if (startBtn) startBtn.textContent = `▶ เริ่มวิ่งเป็น ${c.name}!`;
+      if (startBtn) startBtn.textContent = `▶ เริ่มวิ่งสนุกๆ เป็น ${c.name}!`;
       if (charPicker) {
         charPicker.querySelectorAll('.char-card').forEach((card) => {
           card.classList.toggle('selected', card.getAttribute('data-char') === id);
@@ -611,12 +626,24 @@
     const TRACK_HALF_WIDTH = 3.0;
     const LANE_POS = [-2.0, 0, 2.0];
     const MAX_Z = 58;
+    const MAX_HEARTS = 3;
 
-    let speed = 22, distance = 0, pillCount = 0, bonusScore = 0, runTime = 0, shake = 0, camTilt = 0, nextWaveZ = 22;
+    let speed = 14.5, distance = 0, pillCount = 0, bonusScore = 0, runTime = 0, shake = 0, camTilt = 0, nextWaveZ = 24;
 
-    const player = { lane: 1, x: 0, y: 0, vy: 0, rollTimer: 0, magnetTimer: 0, shield: false, invulnTimer: 0 };
+    const player = { lane: 1, x: 0, y: 0, vy: 0, rollTimer: 0, magnetTimer: 0, shield: false, invulnTimer: 0, hearts: MAX_HEARTS };
     let entities = [], props = [], particles = [], floats = [];
-    const clouds = [{ x: 0.15, y: 0.10, s: 1.0 }, { x: 0.55, y: 0.07, s: 1.3 }, { x: 0.85, y: 0.14, s: 0.85 }];
+    const clouds = [{ x: 0.14, y: 0.09, s: 1.0 }, { x: 0.54, y: 0.06, s: 1.25 }, { x: 0.86, y: 0.12, s: 0.85 }];
+    const balloons = [
+      { x: 0.12, y: 0.19, c: '#fb7185', p: 0.2 },
+      { x: 0.21, y: 0.15, c: '#fbbf24', p: 1.4 },
+      { x: 0.80, y: 0.16, c: '#38bdf8', p: 2.3 },
+      { x: 0.89, y: 0.20, c: '#34d399', p: 3.7 }
+    ];
+
+    function renderHearts() {
+      if (!heartsEl) return;
+      heartsEl.textContent = '❤️'.repeat(Math.max(0, player.hearts)) + '🤍'.repeat(Math.max(0, MAX_HEARTS - player.hearts));
+    }
 
     function playSound(type) {
       if (!soundOn) return;
@@ -648,13 +675,13 @@
           gain.gain.setValueAtTime(0.1, t); gain.gain.exponentialRampToValueAtTime(0.001, t + 0.26);
           osc.start(t); osc.stop(t + 0.26);
         } else if (type === 'shield') {
-          osc.type = 'sawtooth'; osc.frequency.setValueAtTime(400, t); osc.frequency.exponentialRampToValueAtTime(180, t + 0.18);
-          gain.gain.setValueAtTime(0.08, t); gain.gain.exponentialRampToValueAtTime(0.001, t + 0.2);
-          osc.start(t); osc.stop(t + 0.2);
+          osc.type = 'sine'; osc.frequency.setValueAtTime(440, t); osc.frequency.exponentialRampToValueAtTime(240, t + 0.16);
+          gain.gain.setValueAtTime(0.08, t); gain.gain.exponentialRampToValueAtTime(0.001, t + 0.18);
+          osc.start(t); osc.stop(t + 0.18);
         } else if (type === 'crash') {
-          osc.type = 'sawtooth'; osc.frequency.setValueAtTime(190, t); osc.frequency.exponentialRampToValueAtTime(55, t + 0.3);
-          gain.gain.setValueAtTime(0.12, t); gain.gain.exponentialRampToValueAtTime(0.001, t + 0.32);
-          osc.start(t); osc.stop(t + 0.32);
+          osc.type = 'triangle'; osc.frequency.setValueAtTime(220, t); osc.frequency.exponentialRampToValueAtTime(80, t + 0.28);
+          gain.gain.setValueAtTime(0.11, t); gain.gain.exponentialRampToValueAtTime(0.001, t + 0.3);
+          osc.start(t); osc.stop(t + 0.3);
         }
       } catch {}
     }
@@ -680,47 +707,54 @@
 
     function initProps() {
       props = [];
-      for (let z = 4; z <= MAX_Z; z += 5.5) {
-        props.push({ side: -1, z, kind: Math.random() < 0.32 ? 'lamp' : 'tree' });
-        props.push({ side: 1, z: z + 2.6, kind: Math.random() < 0.32 ? 'lamp' : 'tree' });
+      let signIdx = 0;
+      for (let z = 5; z <= MAX_Z; z += 6.2) {
+        const leftKind = signIdx % 4 === 0 ? 'sign' : (Math.random() < 0.3 ? 'lamp' : 'tree');
+        props.push({ side: -1, z, kind: leftKind, sign: FUN_SIGNS[signIdx % FUN_SIGNS.length] });
+        signIdx++;
+        const rightKind = signIdx % 4 === 2 ? 'sign' : (Math.random() < 0.3 ? 'lamp' : 'tree');
+        props.push({ side: 1, z: z + 3.0, kind: rightKind, sign: FUN_SIGNS[signIdx % FUN_SIGNS.length] });
+        signIdx++;
       }
     }
 
+    // Chill, fair, enjoyable obstacle waves (mostly 2 open lanes + generous pills & power-ups)
     function spawnWave(startZ) {
       const safeLane = Math.floor(Math.random() * 3);
       const pattern = Math.random();
-      if (pattern < 0.36) {
+      if (pattern < 0.42) {
+        // 1 ambulance cart (or 2 only later when speed > 22) + generous pill line
         const blockedLanes = [0, 1, 2].filter((l) => l !== safeLane);
-        const count = Math.random() < 0.55 ? 2 : 1;
+        const count = speed > 22 && Math.random() < 0.35 ? 2 : 1;
         for (let i = 0; i < count; i++) {
           const lane = blockedLanes[i];
-          entities.push({ kind: 'cart', lane, x: LANE_POS[lane], y: 0, z: startZ, len: 5.5 });
+          entities.push({ kind: 'cart', lane, x: LANE_POS[lane], y: 0, z: startZ, len: 4.5 });
         }
-        for (let p = 0; p < 5; p++) {
-          entities.push({ kind: 'pill', lane: safeLane, x: LANE_POS[safeLane], y: 0.55, z: startZ - 2 + p * 2.1, rare: p === 4 });
+        for (let p = 0; p < 6; p++) {
+          entities.push({ kind: 'pill', lane: safeLane, x: LANE_POS[safeLane], y: 0.55, z: startZ - 2.5 + p * 2.0, rare: p === 5 });
         }
-      } else if (pattern < 0.68) {
+      } else if (pattern < 0.74) {
+        // Easy jump fence with high rainbow arc of pills (and other 2 lanes wide open!)
         const lane = Math.floor(Math.random() * 3);
         entities.push({ kind: 'low', lane, x: LANE_POS[lane], y: 0, z: startZ });
         for (let p = -2; p <= 2; p++) {
-          const arcY = 0.55 + Math.cos((p / 2) * (Math.PI / 2)) * 1.45;
-          entities.push({ kind: 'pill', lane, x: LANE_POS[lane], y: arcY, z: startZ + p * 1.7, rare: p === 0 });
-        }
-        const other = (lane + 1) % 3;
-        if (Math.random() < 0.55) {
-          entities.push({ kind: 'cart', lane: other, x: LANE_POS[other], y: 0, z: startZ + 1.5, len: 5.0 });
+          const arcY = 0.6 + Math.cos((p / 2) * (Math.PI / 2)) * 1.45;
+          entities.push({ kind: 'pill', lane, x: LANE_POS[lane], y: arcY, z: startZ + p * 1.75, rare: p === 0 });
         }
       } else {
+        // Easy slide banner with fun pill row underneath (and other 2 lanes open!)
         const lane = Math.floor(Math.random() * 3);
         entities.push({ kind: 'high', lane, x: LANE_POS[lane], y: 0, z: startZ });
-        for (let p = -1; p <= 2; p++) {
-          entities.push({ kind: 'pill', lane, x: LANE_POS[lane], y: 0.45, z: startZ + p * 1.9, rare: p === 1 });
+        for (let p = -1; p <= 3; p++) {
+          entities.push({ kind: 'pill', lane, x: LANE_POS[lane], y: 0.45, z: startZ + p * 1.9, rare: p === 2 });
         }
-        const other = (lane + 2) % 3;
-        entities.push({ kind: 'low', lane: other, x: LANE_POS[other], y: 0, z: startZ + 2 });
       }
-      if (Math.random() < 0.16) {
-        entities.push({ kind: Math.random() < 0.55 ? 'magnet' : 'shield', lane: safeLane, x: LANE_POS[safeLane], y: 0.85, z: startZ + 8.5 });
+
+      // Generous fun power-ups: Magnet, Shield, or Bonus Heart if missing a heart!
+      if (Math.random() < 0.28) {
+        let pKind = Math.random() < 0.58 ? 'magnet' : 'shield';
+        if (player.hearts < MAX_HEARTS && Math.random() < 0.45) pKind = 'heart';
+        entities.push({ kind: pKind, lane: safeLane, x: LANE_POS[safeLane], y: 0.85, z: startZ + 9.2 });
       }
     }
 
@@ -733,13 +767,13 @@
     }
 
     function addFloat(sx, sy, text, color) {
-      floats.push({ x: sx, y: sy, text, color, life: 0.75 });
+      floats.push({ x: sx, y: sy, text, color, life: 0.85 });
     }
 
     function renderPowerBar() {
       let html = '';
       if (player.magnetTimer > 0) {
-        const pct = Math.max(0, Math.min(100, (player.magnetTimer / 7.5) * 100));
+        const pct = Math.max(0, Math.min(100, (player.magnetTimer / 10) * 100));
         html += `<div class="power-chip">🧲 แม่เหล็ก <span class="power-meter"><i style="width:${pct}%"></i></span></div>`;
       }
       if (player.shield) {
@@ -749,13 +783,15 @@
     }
 
     function startGame() {
-      speed = 22; distance = 0; pillCount = 0; bonusScore = 0; runTime = 0; shake = 0; camTilt = 0;
+      speed = 14.5; distance = 0; pillCount = 0; bonusScore = 0; runTime = 0; shake = 0; camTilt = 0;
       entities = []; particles = []; floats = [];
       player.lane = 1; player.x = 0; player.y = 0; player.vy = 0;
       player.rollTimer = 0; player.magnetTimer = 0; player.shield = false; player.invulnTimer = 0;
+      player.hearts = MAX_HEARTS;
+      renderHearts();
       initProps();
-      for (let z = 18; z <= MAX_Z; z += 15) spawnWave(z);
-      nextWaveZ = 14;
+      for (let z = 24; z <= MAX_Z; z += 21) spawnWave(z);
+      nextWaveZ = 20;
       state = 'playing';
       pauseBtn.textContent = '⏸';
       startOverlay.classList.add('hidden');
@@ -772,13 +808,13 @@
         try { localStorage.setItem(BEST_KEY, String(bestScore)); } catch {}
       }
       const ch = CHARACTERS[selectedChar] || CHARACTERS.aun;
-      if (overCharBadge) overCharBadge.textContent = `จบภารกิจของ ${ch.name} (${ch.title})`;
+      if (overCharBadge) overCharBadge.textContent = `🎉 จบภารกิจสนุกๆ ของ ${ch.name} (${ch.title})`;
       finalScoreEl.textContent = total.toLocaleString();
       bestScoreEl.textContent = bestScore.toLocaleString();
-      let rank = 'นักศึกษาเภสัชฝึกวิ่ง 🌱';
+      let rank = 'นักวิ่งเภสัชสายชิลล์ 🌱';
       if (total >= 2500) rank = 'ตำนานเภสัชสายฟ้าแห่ง PSSW 🏆';
       else if (total >= 1400) rank = 'หัวหน้าเวรสายสปีด ⚡';
-      else if (total >= 700) rank = 'เภสัชกรคลินิกคล่องแคล่ว 💊';
+      else if (total >= 600) rank = 'เภสัชกรคลินิกคล่องแคล่ว 💊';
       rankEl.textContent = rank;
       overOverlay.classList.remove('hidden');
       playSound('crash');
@@ -786,35 +822,36 @@
 
     function moveLeft() {
       if (state !== 'playing') return;
-      if (player.lane > 0) { player.lane--; camTilt = -0.025; playSound('lane'); }
+      if (player.lane > 0) { player.lane--; camTilt = -0.02; playSound('lane'); }
     }
     function moveRight() {
       if (state !== 'playing') return;
-      if (player.lane < 2) { player.lane++; camTilt = 0.025; playSound('lane'); }
+      if (player.lane < 2) { player.lane++; camTilt = 0.02; playSound('lane'); }
     }
     function jump() {
       if (state !== 'playing') return;
-      if (player.y <= 0.05) { player.vy = 11.8; player.rollTimer = 0; playSound('jump'); }
+      if (player.y <= 0.08) { player.vy = 12.6; player.rollTimer = 0; playSound('jump'); }
     }
     function roll() {
       if (state !== 'playing') return;
       if (player.y > 0.1) player.vy = -19;
-      player.rollTimer = 0.65; playSound('lane');
+      player.rollTimer = 0.95; playSound('lane');
     }
 
     function update(dt) {
       if (state !== 'playing') return;
       runTime += dt;
-      speed = Math.min(44, 22 + runTime * 0.42);
+      // Gentle, easy-to-control speed curve
+      speed = Math.min(27, 14.5 + runTime * 0.16);
       const dz = speed * dt;
-      distance += dz * 0.7;
+      distance += dz * 0.75;
 
-      player.x += (LANE_POS[player.lane] - player.x) * Math.min(1, dt * 15);
+      player.x += (LANE_POS[player.lane] - player.x) * Math.min(1, dt * 18);
       camTilt += (0 - camTilt) * Math.min(1, dt * 7);
 
       if (player.y > 0 || player.vy !== 0) {
         player.y += player.vy * dt;
-        player.vy -= 32 * dt;
+        player.vy -= 26 * dt;
         if (player.y <= 0) { player.y = 0; player.vy = 0; }
       }
       if (player.rollTimer > 0) player.rollTimer = Math.max(0, player.rollTimer - dt);
@@ -826,35 +863,43 @@
       nextWaveZ -= dz;
       if (nextWaveZ <= 0) {
         spawnWave(MAX_Z);
-        nextWaveZ = Math.max(11.5, 16.5 - (speed - 22) * 0.16);
+        nextWaveZ = Math.max(16.5, 22 - (speed - 14.5) * 0.35);
       }
 
       const playerZ = 3.2;
       for (let i = entities.length - 1; i >= 0; i--) {
         const e = entities[i];
         e.z -= dz;
-        if (e.kind === 'pill' && player.magnetTimer > 0 && e.z < 18 && e.z > 1.2) {
-          e.x += (player.x - e.x) * Math.min(1, dt * 11);
-          e.y += (player.y + 0.7 - e.y) * Math.min(1, dt * 11);
+        if (e.kind === 'pill' && player.magnetTimer > 0 && e.z < 22 && e.z > 1.0) {
+          e.x += (player.x - e.x) * Math.min(1, dt * 13);
+          e.y += (player.y + 0.7 - e.y) * Math.min(1, dt * 13);
         }
         if (e.z < -4) { entities.splice(i, 1); continue; }
 
         const dx = Math.abs(e.x - player.x);
-        if (e.kind === 'pill' || e.kind === 'magnet' || e.kind === 'shield') {
-          if (Math.abs(e.z - playerZ) < 1.35 && dx < 1.05 && Math.abs(e.y - (player.y + 0.7)) < 1.2) {
+        if (e.kind === 'pill' || e.kind === 'magnet' || e.kind === 'shield' || e.kind === 'heart') {
+          if (Math.abs(e.z - playerZ) < 1.65 && dx < 1.3 && Math.abs(e.y - (player.y + 0.7)) < 1.45) {
             const p = project(e.x, e.y, Math.max(1.5, e.z));
             if (e.kind === 'pill') {
               pillCount++;
               bonusScore += e.rare ? 50 : 15;
               burst(p.x, p.y, e.rare ? '#f59e0b' : '#10b981', e.rare ? 14 : 7);
-              if (e.rare) addFloat(p.x, p.y - 16, '+50 ⭐', '#f59e0b');
+              if (e.rare) {
+                addFloat(p.x, p.y - 16, '+50 ⭐', '#f59e0b');
+              } else if (pillCount % 15 === 0) {
+                addFloat(p.x, p.y - 20, COMBO_PRAISE[(pillCount / 15) % COMBO_PRAISE.length | 0], '#ec4899');
+              }
               playSound(e.rare ? 'star' : 'pill');
             } else if (e.kind === 'magnet') {
-              player.magnetTimer = 7.5; renderPowerBar();
-              burst(p.x, p.y, '#38bdf8', 14); addFloat(p.x, p.y - 18, '🧲 แม่เหล็กดูดยา!', '#0284c7'); playSound('power');
+              player.magnetTimer = 10.0; renderPowerBar();
+              burst(p.x, p.y, '#38bdf8', 14); addFloat(p.x, p.y - 18, '🧲 ดูดยาอัตโนมัติ!', '#0284c7'); playSound('power');
             } else if (e.kind === 'shield') {
               player.shield = true; renderPowerBar();
-              burst(p.x, p.y, '#34c759', 14); addFloat(p.x, p.y - 18, '🛡️ เกราะ Double-Check!', '#15803d'); playSound('power');
+              burst(p.x, p.y, '#34c759', 14); addFloat(p.x, p.y - 18, '🛡️ เกราะกันชน!', '#15803d'); playSound('power');
+            } else if (e.kind === 'heart') {
+              if (player.hearts < MAX_HEARTS) { player.hearts++; renderHearts(); }
+              else { bonusScore += 100; }
+              burst(p.x, p.y, '#f43f5e', 16); addFloat(p.x, p.y - 18, '❤️ +1 พลังชีวิต!', '#e11d48'); playSound('power');
             }
             entities.splice(i, 1);
           }
@@ -862,19 +907,34 @@
         }
 
         if (player.invulnTimer > 0) continue;
+        // Forgiving hitboxes so dodging feels super smooth and fair
         let hit = false;
-        if (e.kind === 'cart' && e.z - e.len * 0.5 < playerZ + 0.6 && e.z + e.len * 0.5 > playerZ - 0.6 && dx < 0.92 && player.y < 1.9) hit = true;
-        else if (e.kind === 'low' && Math.abs(e.z - playerZ) < 0.85 && dx < 0.92 && player.y < 0.92) hit = true;
-        else if (e.kind === 'high' && Math.abs(e.z - playerZ) < 0.85 && dx < 0.92 && player.rollTimer <= 0 && player.y < 1.8) hit = true;
+        if (e.kind === 'cart' && e.z - e.len * 0.45 < playerZ + 0.45 && e.z + e.len * 0.45 > playerZ - 0.45 && dx < 0.72 && player.y < 1.75) hit = true;
+        else if (e.kind === 'low' && Math.abs(e.z - playerZ) < 0.65 && dx < 0.72 && player.y < 0.78) hit = true;
+        else if (e.kind === 'high' && Math.abs(e.z - playerZ) < 0.65 && dx < 0.72 && player.rollTimer <= 0 && player.y < 1.65) hit = true;
 
         if (hit) {
           if (player.shield) {
-            player.shield = false; player.invulnTimer = 1.1; shake = 0.22; renderPowerBar();
+            player.shield = false; player.invulnTimer = 1.5; shake = 0.2; renderPowerBar();
             const p = project(player.x, 1.1, playerZ);
-            burst(p.x, p.y, '#34c759', 18); addFloat(p.x, p.y - 24, '🛡️ เกราะป้องกันไว้ได้!', '#16a34a');
+            burst(p.x, p.y, '#34c759', 18); addFloat(p.x, p.y - 24, '🛡️ เกราะช่วยไว้!', '#16a34a');
             entities.splice(i, 1); playSound('shield');
+          } else if (player.hearts > 1) {
+            player.hearts--;
+            renderHearts();
+            player.invulnTimer = 1.6;
+            shake = 0.22;
+            const p = project(player.x, 1.1, playerZ);
+            burst(p.x, p.y, '#fb7185', 16);
+            addFloat(p.x, p.y - 24, 'ฮึบ! สู้ต่อนะ ❤️', '#e11d48');
+            entities.splice(i, 1);
+            playSound('shield');
           } else {
-            shake = 0.35; gameOver(); return;
+            player.hearts = 0;
+            renderHearts();
+            shake = 0.3;
+            gameOver();
+            return;
           }
         }
       }
@@ -891,13 +951,30 @@
 
     function drawSkyAndScenery() {
       const horizonY = H * HORIZON_RATIO;
+      // Vibrant cheerful festival sky
       const sky = ctx.createLinearGradient(0, 0, 0, horizonY);
-      sky.addColorStop(0, '#2a8ee0'); sky.addColorStop(0.65, '#77ccf9'); sky.addColorStop(1, '#d9f2ff');
-      ctx.fillStyle = sky; ctx.fillRect(0, 0, W, horizonY + 2);
+      sky.addColorStop(0, '#38bdf8');
+      sky.addColorStop(0.55, '#93e1ff');
+      sky.addColorStop(1, '#fef9c3');
+      ctx.fillStyle = sky;
+      ctx.fillRect(0, 0, W, horizonY + 2);
 
+      // Cheerful soft pastel rainbow arc in the sky
+      const rCx = W * 0.5 - player.x * 3;
+      const rCy = horizonY + 12;
+      const rainbowColors = ['rgba(251,113,133,0.32)', 'rgba(251,191,36,0.32)', 'rgba(52,211,153,0.32)', 'rgba(56,189,248,0.32)'];
+      rainbowColors.forEach((col, idx) => {
+        ctx.strokeStyle = col;
+        ctx.lineWidth = 7;
+        ctx.beginPath();
+        ctx.arc(rCx, rCy, W * 0.44 - idx * 8, Math.PI, Math.PI * 2);
+        ctx.stroke();
+      });
+
+      // Fluffy Clouds
       clouds.forEach((c) => {
         const cx = c.x * W, cy = c.y * H, r = 20 * c.s;
-        ctx.fillStyle = 'rgba(255,255,255,0.88)';
+        ctx.fillStyle = 'rgba(255,255,255,0.92)';
         ctx.beginPath();
         ctx.arc(cx, cy, r, 0, Math.PI * 2);
         ctx.arc(cx + r * 0.9, cy - r * 0.25, r * 0.82, 0, Math.PI * 2);
@@ -905,22 +982,58 @@
         ctx.fill();
       });
 
-      const bx = W * 0.5 - player.x * 6;
-      ctx.fillStyle = '#e7f0ec'; ctx.fillRect(bx - 72, horizonY - 42, 144, 42);
-      ctx.fillStyle = '#c5dbd4'; ctx.fillRect(bx - 60, horizonY - 52, 120, 11);
-      ctx.fillStyle = '#0f8a72';
-      ctx.fillRect(bx - 4, horizonY - 34, 8, 20);
-      ctx.fillRect(bx - 10, horizonY - 28, 20, 8);
+      // Floating Festival Balloons
+      balloons.forEach((b) => {
+        const bx = b.x * W - player.x * 4;
+        const by = b.y * H + Math.sin(runTime * 2.2 + b.p) * 5;
+        ctx.strokeStyle = 'rgba(100,116,139,0.55)';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(bx, by + 11);
+        ctx.lineTo(bx, by + 26);
+        ctx.stroke();
+        ctx.fillStyle = b.c;
+        ctx.beginPath();
+        ctx.ellipse(bx, by, 9, 11.5, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = 'rgba(255,255,255,0.45)';
+        ctx.beginPath();
+        ctx.ellipse(bx - 3, by - 4, 2.2, 3.6, -0.3, 0, Math.PI * 2);
+        ctx.fill();
+      });
 
-      ctx.fillStyle = '#6ec27b';
+      // Fun PSSW Festival Banner Arch over Hospital
+      const bx = W * 0.5 - player.x * 6;
+      ctx.fillStyle = '#fef3c7';
+      ctx.beginPath();
+      ctx.roundRect(bx - 82, horizonY - 46, 164, 46, 8);
+      ctx.fill();
+      ctx.fillStyle = '#0f8a72';
+      ctx.fillRect(bx - 82, horizonY - 46, 164, 15);
+
+      // Cheerful Banner Text
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '800 10px "Google Sans", "Noto Sans Thai", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('🎉 PSSW FUN RUN · สู้ๆ! 💊', bx, horizonY - 38.5);
+
+      ctx.fillStyle = '#0f8a72';
+      ctx.fillRect(bx - 4, horizonY - 27, 8, 18);
+      ctx.fillRect(bx - 9, horizonY - 22, 18, 8);
+
+      // Rolling sunny green hills
+      ctx.fillStyle = '#6ee787';
       ctx.beginPath();
       ctx.ellipse(W * 0.14, horizonY + 6, W * 0.34, 28, 0, Math.PI, Math.PI * 2);
       ctx.ellipse(W * 0.86, horizonY + 6, W * 0.36, 30, 0, Math.PI, Math.PI * 2);
       ctx.fill();
 
       const grass = ctx.createLinearGradient(0, horizonY, 0, H);
-      grass.addColorStop(0, '#5db96c'); grass.addColorStop(1, '#2f8a4b');
-      ctx.fillStyle = grass; ctx.fillRect(0, horizonY, W, H - horizonY);
+      grass.addColorStop(0, '#5fd076');
+      grass.addColorStop(1, '#2d9352');
+      ctx.fillStyle = grass;
+      ctx.fillRect(0, horizonY, W, H - horizonY);
     }
 
     function drawTrack() {
@@ -947,14 +1060,14 @@
           const xIn = side * TRACK_HALF_WIDTH, xOut = side * (TRACK_HALF_WIDTH + cW);
           const c1 = project(xIn, 0, Math.max(0.4, z1)), c2 = project(xOut, 0, Math.max(0.4, z1));
           const c3 = project(xOut, 0, Math.max(0.4, z2)), c4 = project(xIn, 0, Math.max(0.4, z2));
-          ctx.fillStyle = isRedCurb ? '#ef4444' : '#ffffff';
+          ctx.fillStyle = isRedCurb ? '#fb7185' : '#fef08a';
           ctx.beginPath(); ctx.moveTo(c1.x, c1.y); ctx.lineTo(c2.x, c2.y); ctx.lineTo(c3.x, c3.y); ctx.lineTo(c4.x, c4.y); ctx.closePath(); ctx.fill();
         });
       }
 
       [-1.0, 1.0].forEach((lx) => {
         const pf = project(lx, 0, MAX_Z), pn = project(lx, 0, 0.4);
-        ctx.strokeStyle = 'rgba(255,255,255,0.72)'; ctx.lineWidth = 2;
+        ctx.strokeStyle = 'rgba(255,255,255,0.75)'; ctx.lineWidth = 2;
         ctx.setLineDash([14, 16]); ctx.lineDashOffset = -(distance * 18) % 30;
         ctx.beginPath(); ctx.moveTo(pf.x, pf.y); ctx.lineTo(pn.x, pn.y); ctx.stroke();
       });
@@ -965,7 +1078,26 @@
       const base = project(prop.side * (TRACK_HALF_WIDTH + 1.55), 0, prop.z);
       const s = base.s;
       if (s < 2) return;
-      if (prop.kind === 'tree') {
+      if (prop.kind === 'sign' && prop.sign) {
+        // Fun colorful roadside cheering billboard!
+        const bw = s * 1.9, bh = s * 0.72, poleH = s * 1.8;
+        ctx.fillStyle = '#475569';
+        ctx.fillRect(base.x - s * 0.08, base.y - poleH, s * 0.16, poleH);
+        ctx.fillStyle = prop.sign.bg;
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = Math.max(1.5, s * 0.06);
+        ctx.beginPath();
+        ctx.roundRect(base.x - bw * 0.5, base.y - poleH - bh * 0.5, bw, bh, Math.max(4, s * 0.16));
+        ctx.fill();
+        ctx.stroke();
+        if (bw > 44) {
+          ctx.fillStyle = prop.sign.fg;
+          ctx.font = `800 ${Math.max(8, Math.round(bh * 0.4))}px "Google Sans", "Noto Sans Thai", sans-serif`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(prop.sign.text, base.x, base.y - poleH);
+        }
+      } else if (prop.kind === 'tree') {
         ctx.fillStyle = '#7c4a2d'; ctx.fillRect(base.x - s * 0.16, base.y - s * 1.4, s * 0.32, s * 1.4);
         ctx.fillStyle = '#2d8a4e'; ctx.beginPath(); ctx.arc(base.x, base.y - s * 1.85, s * 0.85, 0, Math.PI * 2); ctx.fill();
         ctx.fillStyle = '#48b86c'; ctx.beginPath(); ctx.arc(base.x - s * 0.2, base.y - s * 2.05, s * 0.56, 0, Math.PI * 2); ctx.fill();
@@ -997,13 +1129,16 @@
           ctx.beginPath(); ctx.roundRect(-r * 1.05, -r * 0.55, r * 2.1, r * 1.1, r * 0.55); ctx.stroke();
         }
         ctx.restore();
-      } else if (e.kind === 'magnet' || e.kind === 'shield') {
+      } else if (e.kind === 'magnet' || e.kind === 'shield' || e.kind === 'heart') {
         const p = project(e.x, e.y + Math.sin(runTime * 5) * 0.16, e.z);
-        const r = Math.max(6, p.s * 0.48);
-        ctx.save(); ctx.fillStyle = e.kind === 'magnet' ? '#0284c7' : '#16a34a'; ctx.strokeStyle = '#fff'; ctx.lineWidth = Math.max(2, r * 0.14);
+        const r = Math.max(6, p.s * 0.5);
+        ctx.save();
+        ctx.fillStyle = e.kind === 'magnet' ? '#0284c7' : e.kind === 'heart' ? '#e11d48' : '#16a34a';
+        ctx.strokeStyle = '#fff'; ctx.lineWidth = Math.max(2, r * 0.14);
         ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
         ctx.font = `${Math.round(r * 1.1)}px sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-        ctx.fillText(e.kind === 'magnet' ? '🧲' : '🛡️', p.x, p.y + 1); ctx.restore();
+        ctx.fillText(e.kind === 'magnet' ? '🧲' : e.kind === 'heart' ? '❤️' : '🛡️', p.x, p.y + 1);
+        ctx.restore();
       } else if (e.kind === 'low') {
         const b = project(e.x, 0, e.z), w = b.s * 1.65, h = b.s * 0.85;
         ctx.fillStyle = '#334155'; ctx.fillRect(b.x - w * 0.44, b.y - h, w * 0.1, h); ctx.fillRect(b.x + w * 0.34, b.y - h, w * 0.1, h);

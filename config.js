@@ -177,19 +177,19 @@ window.PSSW_ONEAPP_CONFIG = {
     },
     {
       id: 'rx-rush',
-      name: 'PSSW Rx Rush (เกมวิ่งเก็บยา 3D)',
-      nameEn: 'PSSW Rx Rush (3D Pharmacy Runner)',
+      name: 'PSSW Rx Rush 🎮 วิ่งเก็บยาคลายเครียด!',
+      nameEn: 'PSSW Rx Rush 🎮 Fun Pharmacy Runner!',
       shortName: 'เกมเก็บยา 3D',
       shortNameEn: 'Rx Rush 3D',
       category: 'clinical',
       path: 'modules/rx-rush/index.html',
-      badge: 'Mini Game · Offline',
-      badgeEn: 'Mini Game · Offline',
+      badge: '🎉 เล่นง่าย · หัวใจ 3 ดวง',
+      badgeEn: '🎉 Easy Mode · 3 Hearts',
       icon: 'gamepad',
       accent: 'sunset',
-      description: 'เกมวิ่งเก็บยา 3 เลนสไตล์ Subway Surfers หลบสิ่งกีดขวาง สะสมเหรียญ Rx เล่นเพลินบนมือถือ',
-      descriptionEn: '3-lane Subway Surfers-style pharmacy runner game — collect Rx coins, dodge obstacles, play on mobile',
-      keywords: ['game', 'เกม', 'เก็บยา', 'วิ่ง', 'rx rush', 'subway', 'runner', 'พักสมอง', 'offline']
+      description: 'ชวน Aun, Wang & Koong วิ่งเก็บยาชิลล์ๆ พักสมองคลายเครียด มีหัวใจ 3 ดวง เล่นเพลินบนมือถือ ✨',
+      descriptionEn: 'Run & collect pills with Aun, Wang & Koong! Easy chill mode with 3 hearts — fun stress-relief on mobile ✨',
+      keywords: ['game', 'เกม', 'เก็บยา', 'วิ่ง', 'rx rush', 'subway', 'runner', 'พักสมอง', 'aun', 'wang', 'koong', 'fun', 'offline']
     }
   ],
 
